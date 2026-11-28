@@ -1,0 +1,23 @@
+---
+title: "Por que construí meu próprio agregador"
+summary: "O portfólio que documenta o próprio processo de automação."
+publishedAt: 2026-11-05
+tags: ["automação", "astro", "infra"]
+source: "original"
+pinned: true
+placeholder: true
+---
+
+> Exemplo de post — substituir pelo conteúdo real.
+
+## O problema
+
+Publicar em várias redes e ainda manter o portfólio atualizado gera trabalho repetido. Em vez de resolver isso manualmente, o próprio site passou a coletar o conteúdo externo.
+
+## A decisão
+
+Um microsserviço separado coleta, normaliza e grava rascunhos no repositório. O site continua estático; o agregador é um produtor de conteúdo, não uma dependência de runtime.
+
+## O que aprendi
+
+Automação só é útil quando falha de forma segura: se o agregador parar, o site continua no ar.

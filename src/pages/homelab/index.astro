@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavBar from "../../components/NavBar.astro";
+import Footer from "../../components/Footer.astro";
+import { getCollection } from "astro:content";
+
+const cases = (await getCollection("homelab")).sort(
+  (a, b) =>
+    a.data.order - b.data.order ||
+    b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Homelab — Ivan PSG"
+  description="Serviços reais documentados como case studies: contexto, processo e desafios."
+>
+  <NavBar />
+
+  <main id="main" class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
+    <p class="font-mono text-label uppercase text-accent">Homelab</p>
+    <h1 class="mt-4 text-headline text-balance md:text-left">
+      Infraestrutura real, documentada como processo.
+    </h1>
+    <p class="mt-6 max-w-[65ch] text-body-lg text-ink-secondary">
+      Cada serviço é um case study: o problema, a decisão, o que quebrou e o que
+      se aprendeu.
+    </p>
+
+    <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {
+        cases.map((entry) => (
+          <a
+            href={`/homelab/${entry.id}`}
+            class="group flex flex-col rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-label uppercase text-accent">
+                {entry.data.status}
+              </span>
+              {entry.data.placeholder && (
+                <span class="rounded-full bg-elevated px-2 py-0.5 font-mono text-label text-ink-muted">
+                  exemplo
+                </span>
+              )}
+            </div>
+
+            <h2 class="mt-5 text-subtitle">{entry.data.title}</h2>
+            <p class="mt-5 flex-1 text-body text-ink-secondary">
+              {entry.data.summary}
+            </p>
+
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {entry.data.stack.map((tech) => (
+                <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+
+            <span class="mt-6 inline-block font-mono text-label uppercase text-accent">
+              Ler case →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

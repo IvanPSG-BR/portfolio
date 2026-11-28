@@ -1,0 +1,32 @@
+---
+title: "Agregador de redes sociais"
+summary: "Microsserviço que coleta posts do LinkedIn e Instagram, normaliza em JSON e publica rascunhos no repositório."
+stack: ["TypeScript", "FastCRW", "RSS", "Cloudflare Pages"]
+status: "experimental"
+publishedAt: 2026-11-01
+order: 1
+placeholder: true
+---
+
+> Exemplo de estrutura de case study — substituir pelo conteúdo real do serviço.
+
+## Contexto
+
+Manter presença em várias redes e ainda publicar no portfólio gera trabalho manual repetitivo. O agregador fecha esse ciclo: o próprio site passa a se alimentar do conteúdo externo.
+
+## Processo
+
+1. Coleta periódica via cron.
+2. Normalização com Zod para um schema único.
+3. Geração de rascunho no repositório.
+4. Rebuild automático na Cloudflare Pages via webhook.
+
+## Desafios
+
+- Formatos diferentes por plataforma.
+- Evitar duplicatas entre coletas.
+- Garantir que uma falha do agregador não derrube o site.
+
+## Aprendizado
+
+O site continua estático e resiliente: o agregador é um produtor de conteúdo, não uma dependência de runtime.

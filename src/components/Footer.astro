@@ -1,0 +1,40 @@
+---
+const year = new Date().getFullYear();
+
+const email = import.meta.env.USER_EMAIL as string | undefined;
+const linkedin = import.meta.env.USER_LINKEDIN as string | undefined;
+const instagram = import.meta.env.USER_INSTAGRAM as string | undefined;
+
+const contacts = [
+  email && { label: "Email", href: `mailto:${email}` },
+  linkedin && { label: "LinkedIn", href: linkedin },
+  instagram && { label: "Instagram", href: instagram },
+].filter((contact): contact is { label: string; href: string } =>
+  Boolean(contact),
+);
+---
+
+<footer id="contato" class="mt-24 border-t border-line">
+  <div class="mx-auto max-w-[1200px] px-6 py-12">
+    <p class="font-mono text-label uppercase text-accent">Contato</p>
+
+    <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+      {
+        contacts.map((contact) => (
+          <li>
+            <a
+              href={contact.href}
+              class="text-body text-ink-secondary transition-colors hover:text-accent"
+            >
+              {contact.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-body text-ink-muted">
+      © {year} Ivan PSG · suporte.ivanpsg
+    </p>
+  </div>
+</footer>

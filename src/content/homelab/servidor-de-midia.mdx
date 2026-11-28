@@ -1,0 +1,30 @@
+---
+title: "Servidor de mídia"
+summary: "Serviço self-hosted para streaming de mídia, com armazenamento dedicado e acesso restrito à rede local."
+stack: ["Linux", "Docker", "Nginx"]
+status: "operacional"
+publishedAt: 2026-10-15
+order: 2
+placeholder: true
+---
+
+> Exemplo de estrutura de case study — substituir pelo conteúdo real do serviço.
+
+## Contexto
+
+Centralizar a biblioteca de mídia em um servidor próprio, acessível apenas pela rede local, sem depender de serviços de terceiros.
+
+## Processo
+
+- Provisionamento do armazenamento e montagem persistente.
+- Serviço em container com rede isolada.
+- Proxy reverso para acesso controlado.
+
+## Desafios
+
+- Permissões de arquivo entre host e container.
+- Backup dos metadados sem duplicar a biblioteca.
+
+## Aprendizado
+
+Isolamento de rede e volumes explícitos reduzem o custo de manutenção e o risco de perda de dados.

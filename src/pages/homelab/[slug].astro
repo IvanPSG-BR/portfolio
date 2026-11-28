@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavBar from "../../components/NavBar.astro";
+import Footer from "../../components/Footer.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("homelab");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.title} — Homelab`} description={entry.data.summary}>
+  <NavBar />
+
+  <main id="main" class="mx-auto max-w-[72ch] px-6 py-24 md:py-32">
+    <a
+      href="/homelab"
+      class="font-mono text-label uppercase text-ink-muted transition-colors hover:text-accent"
+    >
+      ← Homelab
+    </a>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <span class="font-mono text-label uppercase text-accent">
+        {entry.data.status}
+      </span>
+      {
+        entry.data.placeholder && (
+          <span class="rounded-full bg-elevated px-2 py-0.5 font-mono text-label text-ink-muted">
+            exemplo
+          </span>
+        )
+      }
+    </div>
+
+    <h1 class="mt-4 text-headline text-balance md:text-left">{entry.data.title}</h1>
+    <p class="mt-4 text-body-lg text-ink-secondary">{entry.data.summary}</p>
+
+    <ul class="mt-6 flex flex-wrap gap-2">
+      {
+        entry.data.stack.map((tech) => (
+          <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
+            {tech}
+          </li>
+        ))
+      }
+    </ul>
+
+    <hr class="my-10 border-line" />
+
+    <article class="case-content">
+      <Content />
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

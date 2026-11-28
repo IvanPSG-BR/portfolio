@@ -1,0 +1,135 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NavBar from "../components/NavBar.astro";
+import Footer from "../components/Footer.astro";
+import { getCollection } from "astro:content";
+
+const services = (await getCollection("homelab"))
+  .sort(
+    (a, b) =>
+      a.data.order - b.data.order ||
+      b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+  )
+  .slice(0, 3);
+
+const surfaces = [
+  {
+    href: "/homelab",
+    title: "Homelab",
+    description:
+      "Serviços reais documentados como case studies: contexto, processo e desafios.",
+  },
+  {
+    href: "/eventos",
+    title: "Eventos & Palestras",
+    description:
+      "Seminários e projetos de extensão — resumo, papel do candidato e takeaways.",
+  },
+  {
+    href: "/blog",
+    title: "Blog & Agregador",
+    description:
+      "Feed unificado de posts originais e conteúdo agregado das redes sociais.",
+  },
+];
+---
+
+<BaseLayout title="Ivan PSG — Suporte & Infraestrutura">
+  <NavBar />
+
+  <main id="main">
+    <section class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
+      <div class="grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-center lg:gap-16">
+        <div>
+          <p class="font-mono text-label uppercase text-accent">
+            suporte.ivanpsg
+          </p>
+          <h1 class="mt-6 text-display text-balance md:text-left">
+            Documento infraestrutura real. O processo é a prova.
+          </h1>
+          <p class="mt-8 max-w-[60ch] text-body-lg text-ink-secondary">
+            Homelab, cases técnicos e automação — construídos e documentados por
+            Ivan PSG, graduando em Sistemas da Informação.
+          </p>
+
+          <div class="mt-12 flex flex-wrap gap-4">
+            <a
+              href="/curriculo.pdf"
+              class="rounded-sm bg-cta px-6 py-3 font-mono text-label font-medium uppercase tracking-[0.05em] text-canvas transition-colors hover:bg-cta-hover"
+            >
+              Ver currículo
+            </a>
+            <a
+              href="#contato"
+              class="rounded-sm border border-line px-6 py-3 font-mono text-label font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-accent hover:text-accent"
+            >
+              Entrar em contato
+            </a>
+          </div>
+        </div>
+
+        <aside class="rounded-md border border-line bg-surface p-6">
+          <p class="font-mono text-label uppercase text-ink-muted">Serviços</p>
+          <ul class="mt-5 space-y-4">
+            {
+              services.map((service) => (
+                <li class="flex items-center justify-between gap-4">
+                  <span class="text-body text-ink">{service.data.title}</span>
+                  <span
+                    class:list={[
+                      "flex items-center gap-2 font-mono text-label uppercase",
+                      service.data.status === "operacional"
+                        ? "text-accent"
+                        : "text-ink-muted",
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        "h-2 w-2 rounded-full",
+                        service.data.status === "operacional"
+                          ? "bg-accent"
+                          : "bg-ink-muted",
+                      ]}
+                    />
+                    {service.data.status}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <a
+            href="/homelab"
+            class="mt-6 inline-block font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
+          >
+            Ver todos os serviços →
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-[1200px] px-6 pb-24 md:pb-32">
+      <h2 class="text-title">Explore</h2>
+
+      <div class="mt-16 grid gap-8 md:grid-cols-3">
+        {
+          surfaces.map((surface) => (
+            <a
+              href={surface.href}
+              class="group rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
+            >
+              <h3 class="text-subtitle">{surface.title}</h3>
+              <p class="mt-5 text-body text-ink-secondary">
+                {surface.description}
+              </p>
+              <span class="mt-6 inline-block font-mono text-label uppercase text-accent">
+                Abrir →
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

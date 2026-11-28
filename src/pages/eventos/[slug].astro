@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavBar from "../../components/NavBar.astro";
+import Footer from "../../components/Footer.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const events = await getCollection("eventos");
+  return events.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const typeLabel: Record<string, string> = {
+  seminario: "Seminário",
+  extensao: "Extensão",
+  palestra: "Palestra",
+};
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  });
+---
+
+<BaseLayout title={`${entry.data.title} — Eventos`} description={entry.data.summary}>
+  <NavBar />
+
+  <main id="main" class="mx-auto max-w-[72ch] px-6 py-24 md:py-32">
+    <a
+      href="/eventos"
+      class="font-mono text-label uppercase text-ink-muted transition-colors hover:text-accent"
+    >
+      ← Eventos
+    </a>
+
+    <div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-label uppercase">
+      <span class="text-accent">{typeLabel[entry.data.type]}</span>
+      <span class="text-ink-muted">·</span>
+      <time datetime={entry.data.date.toISOString()} class="text-ink-muted">
+        {formatDate(entry.data.date)}
+      </time>
+      {
+        entry.data.placeholder && (
+          <span class="rounded-full bg-elevated px-2 py-0.5 text-ink-muted">
+            exemplo
+          </span>
+        )
+      }
+    </div>
+
+    <h1 class="mt-4 text-headline text-balance md:text-left">{entry.data.title}</h1>
+    <p class="mt-4 text-body-lg text-ink-secondary">{entry.data.summary}</p>
+
+    <p class="mt-6 font-mono text-label uppercase text-ink-muted">
+      Papel: <span class="text-ink">{entry.data.role}</span>
+    </p>
+
+    {
+      entry.data.slidesUrl && (
+        <a
+          href={entry.data.slidesUrl}
+          class="mt-6 inline-block rounded-sm border border-line px-4 py-2 font-mono text-label uppercase text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          Ver slides
+        </a>
+      )
+    }
+
+    <hr class="my-10 border-line" />
+
+    <article class="case-content">
+      <Content />
+    </article>
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+title: "Monitoramento e alertas"
+summary: "Stack de observabilidade para acompanhar disponibilidade e saúde dos serviços do homelab."
+stack: ["Prometheus", "Grafana", "Uptime Kuma"]
+status: "operacional"
+publishedAt: 2026-09-20
+order: 3
+placeholder: true
+---
+
+> Exemplo de estrutura de case study — substituir pelo conteúdo real do serviço.
+
+## Contexto
+
+Sem visibilidade, uma falha em um serviço só é descoberta quando alguém tenta usá-lo. O objetivo era detectar problemas antes do uso.
+
+## Processo
+
+- Coleta de métricas dos alvos principais.
+- Painéis para CPU, memória, disco e disponibilidade.
+- Alertas para quedas e limites de recursos.
+
+## Desafios
+
+- Distinguir ruído de incidente real.
+- Manter o monitoramento leve no mesmo host dos serviços.
+
+## Aprendizado
+
+Alertas precisam ser acionáveis; um alerta que ninguém olha é apenas ruído.
