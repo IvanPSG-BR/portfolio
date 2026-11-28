@@ -1,13 +1,13 @@
 {
   "name": "portfolio-suporte",
   "type": "module",
-  "version": "mvp-1.0.1",
+  "version": "mvp-1.0.2",
   "engines": {
     "node": ">=22.24.1"
   },
   "scripts": {
     "dev": "astro dev",
-    "dev:bg": "astro dev --background",
+    "dev:bg": "astro dev --background --host 0.0.0.0",
     "dev:bg:stop": "astro dev stop",
     "dev:bg:status": "astro dev status",
     "dev:bg:logs": "astro dev logs",
