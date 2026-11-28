@@ -46,13 +46,11 @@ A narrativa do processo — o *porquê* e o *como* das decisões — é o produt
 - Todo conteúdo agregado externamente entra como rascunho — requer aprovação manual para publicação.
 - Graceful degradation: se o agregador falhar, o site permanece online com conteúdo estático existente.
 
-**Pendente: DESIGN VISUAL E UI/UX.** Paleta de cores, tipografia, componentes e estética geral. Apenas arquitetura de informação e layout superficial definidos.
-
-**Pendente: PLANO DE IMPLEMENTAÇÃO.** Passo a passo de desenvolvimento, schemas JSON (estado do observador e conteúdo agregado), scripts de automação e estrutura de pastas.
+**DESIGN VISUAL** [**AQUI**](./DESIGN.md).
 
 ## Brand Commitments
 
-- Nome do site: `suporte.ivanpsg.[EXTENSÃO]` (domínio TLD a decidir).
+- Nome do site: `portfolio.ivanpsg.me`.
 - Candidato: Ivan PSG, graduando em Sistemas da Informação na UNINASSAU (2º semestre).
 - Sem identidade visual, logotipo ou guia de marca pré-existentes.
 

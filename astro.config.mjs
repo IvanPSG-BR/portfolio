@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // Keystatic local mode adds server routes for the admin UI. Include it only in
 // dev so the production build stays fully static (no adapter required).
 const isBuild =
-  process.env.NODE_ENV === 'production' || process.argv.includes('build');
+  process.env.NODE_ENV === 'prod' || process.argv.includes('build');
 
 // https://astro.build/config
 export default defineConfig({
