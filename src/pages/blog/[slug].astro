@@ -27,9 +27,55 @@ const formatDate = (date: Date) =>
     month: "long",
     year: "numeric",
   });
+
+const siteUrl = Astro.site?.href ?? "https://portfolio.ivanpsg.me/";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.summary,
+  datePublished: post.data.publishedAt.toISOString(),
+  inLanguage: "pt-BR",
+  ...(post.data.tags.length ? { keywords: post.data.tags.join(", ") } : {}),
+  author: {
+    "@type": "Person",
+    name: "Ivan Pedro Sampaio Gonçalves",
+    url: siteUrl,
+  },
+  publisher: {
+    "@type": "Person",
+    name: "Ivan Pedro Sampaio Gonçalves",
+    url: siteUrl,
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": `${siteUrl}blog/${post.id}/`,
+  },
+};
+
+const breadcrumbs = [
+  { name: "Início", url: "/" },
+  { name: "Blog", url: "/blog" },
+  { name: post.data.title, url: `/blog/${post.id}` },
+];
 ---
 
-<BaseLayout title={`${post.data.title} — Blog`} description={post.data.summary}>
+<BaseLayout
+  title={`${post.data.title} — Blog`}
+  description={post.data.summary}
+  type="article"
+  publishedAt={post.data.publishedAt}
+  tags={post.data.tags}
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(articleSchema)}
+    />
+  </Fragment>
+
   <NavBar />
 
   <main id="main" class="mx-auto max-w-[72ch] px-6 py-24 md:py-32">

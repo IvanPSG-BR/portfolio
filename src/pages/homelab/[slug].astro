@@ -14,9 +14,61 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+const siteUrl = Astro.site?.href ?? "https://portfolio.ivanpsg.me/";
+
+const techArticleSchema = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: entry.data.title,
+  description: entry.data.summary,
+  datePublished: entry.data.publishedAt.toISOString(),
+  inLanguage: "pt-BR",
+  ...(entry.data.stack.length
+    ? {
+        about: entry.data.stack.map((tech) => ({
+          "@type": "Thing",
+          name: tech,
+        })),
+      }
+    : {}),
+  author: {
+    "@type": "Person",
+    name: "Ivan Pedro Sampaio Gonçalves",
+    url: siteUrl,
+  },
+  publisher: {
+    "@type": "Person",
+    name: "Ivan Pedro Sampaio Gonçalves",
+    url: siteUrl,
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": `${siteUrl}homelab/${entry.id}/`,
+  },
+};
+
+const breadcrumbs = [
+  { name: "Início", url: "/" },
+  { name: "Homelab", url: "/homelab" },
+  { name: entry.data.title, url: `/homelab/${entry.id}` },
+];
 ---
 
-<BaseLayout title={`${entry.data.title} — Homelab`} description={entry.data.summary}>
+<BaseLayout
+  title={`${entry.data.title} — Homelab`}
+  description={entry.data.summary}
+  type="article"
+  publishedAt={entry.data.publishedAt}
+  breadcrumbs={breadcrumbs}
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(techArticleSchema)}
+    />
+  </Fragment>
+
   <NavBar />
 
   <main id="main" class="mx-auto max-w-[72ch] px-6 py-24 md:py-32">

@@ -30,11 +30,17 @@ const filterBtn =
 
 const tagPill =
   "rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent";
+
+const breadcrumbs = [
+  { name: "Início", url: "/" },
+  { name: "Blog", url: "/blog" },
+];
 ---
 
 <BaseLayout
   title="Blog — Ivan PSG"
   description="Feed unificado de posts originais e conteúdo agregado do meu perfil nas redes sociais."
+  breadcrumbs={breadcrumbs}
 >
   <NavBar />
 

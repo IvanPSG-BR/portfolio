@@ -9,11 +9,17 @@ const cases = (await getCollection("homelab")).sort(
     a.data.order - b.data.order ||
     b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
 );
+
+const breadcrumbs = [
+  { name: "Início", url: "/" },
+  { name: "Homelab", url: "/homelab" },
+];
 ---
 
 <BaseLayout
   title="Homelab — Ivan PSG"
   description="Serviços reais documentados como case studies: contexto, processo e desafios."
+  breadcrumbs={breadcrumbs}
 >
   <NavBar />
 

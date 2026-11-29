@@ -1,0 +1,25 @@
+# Ivan PSG — Suporte & Infraestrutura
+
+> Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas de Informação na UNINASSAU. Documenta um homelab real, cases técnicos, eventos acadêmicos e agrega conteúdo de redes sociais. O site prova capacidade prática em Suporte Técnico e Infraestrutura por meio da narrativa do processo: contexto, decisão, desafio e aprendizado.
+
+Base URL: https://portfolio.ivanpsg.me/
+
+## Superfícies
+
+- [Home](https://portfolio.ivanpsg.me/): Pitch, serviços em destaque, currículo e contatos
+- [Homelab](https://portfolio.ivanpsg.me/homelab): Cases técnicos de infraestrutura real — contexto, processo e desafios
+- [Blog](https://portfolio.ivanpsg.me/blog): Feed unificado de posts originais e conteúdo agregado de redes sociais
+
+## Documentação do Projeto
+
+- [PRODUCT.md](https://github.com/IvanPSG-BR/portfolio-suporte/blob/main/PRODUCT.md): Propósito, posicionamento e princípios do produto
+- [DESIGN.md](https://github.com/IvanPSG-BR/portfolio-suporte/blob/main/DESIGN.md): Sistema de design visual
+- [README.md](https://github.com/IvanPSG-BR/portfolio-suporte/blob/main/README.md): Visão geral do repositório
+
+## Currículo
+
+- [Currículo (PDF)](https://portfolio.ivanpsg.me/curriculo.pdf): Currículo completo em PDF
+
+## Código-fonte
+
+- [Repositório no GitHub](https://github.com/IvanPSG-BR/portfolio-suporte): Código do site (Astro, Tailwind CSS, Keystatic)
