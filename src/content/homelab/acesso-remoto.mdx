@@ -1,0 +1,32 @@
+---
+title: "Acesso remoto (VPN)"
+summary: "Túnel WireGuard para acessar os serviços do homelab fora da rede local, com autenticação por chave e escopo mínimo."
+stack: ["WireGuard", "Linux", "Docker"]
+status: "operacional"
+publishedAt: 2026-11-15
+order: 4
+placeholder: true
+---
+
+> Exemplo de estrutura de case study — substituir pelo conteúdo real do serviço.
+
+## Contexto
+
+Os serviços do homelab nasceram para uso na rede local. Acessá-los de fora exigia abrir portas no roteador ou expor cada aplicação — solução frágil e difícil de auditar.
+
+## Processo
+
+1. Subida do WireGuard em container, com uma interface dedicada.
+2. Geração de chaves por dispositivo, sem compartilhamento de credenciais.
+3. Regras de firewall restringindo o túnel apenas às portas necessárias.
+4. Teste de reconexão e de roaming entre redes.
+
+## Desafios
+
+- Manter o túnel estável atrás de NAT e IP dinâmico.
+- Evitar que o escopo da VPN virasse acesso irrestrito à rede.
+- Documentar a configuração sem expor chaves.
+
+## Aprendizado
+
+O acesso remoto deixou de ser uma exceção improvisada e virou um serviço com chave própria, escopo definido e registro no mesmo formato dos demais cases.

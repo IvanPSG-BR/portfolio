@@ -8,7 +8,7 @@ const homelab = defineCollection({
     summary: z.string(),
     stack: z.array(z.string()).default([]),
     status: z
-      .enum(["operacional", "experimental", "aposentado"])
+      .enum(["operacional", "experimental", "fora de serviço"])
       .default("operacional"),
     publishedAt: z.coerce.date(),
     order: z.number().default(0),

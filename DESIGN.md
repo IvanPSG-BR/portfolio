@@ -138,9 +138,6 @@ Paleta escura e funcional: o chão é pedra quente (stone), o destaque é o teal
 - **Teal Signal** (#2dd4bf): O acento principal. Usado em links, estados ativos, indicadores de "sistema rodando", ícones funcionais e o cursor do terminal. É a cor do `systemctl status` que volta *active (running)*.
 - **Teal Deep** (#14b8a6): Estado hover do acento. Não usar como cor de repouso.
 
-### Secondary
-- **Terminal Cyan** (#22d3ee): Acento secundário. Reservado para prompt de terminal, caminhos de arquivo e links dentro de blocos de código. Distingue "saída de sistema" de "texto de prosa".
-
 ### Tertiary
 - **Action Amber** (#fbbf24): Cor de CTA e foco de ação. Aparece só onde o visitante deve clicar (currículo, contato, "ler case"). Em infra, é o *warning* que pede atenção — não o erro.
 - **Action Amber Deep** (#f59e0b): Hover do CTA.
@@ -165,6 +162,7 @@ Paleta escura e funcional: o chão é pedra quente (stone), o destaque é o teal
 **Display Font:** Geist (com system-ui, sans-serif)
 **Body Font:** Geist (com system-ui, sans-serif)
 **Label/Mono Font:** Geist Mono (com ui-monospace, monospace)
+**Logotype Font:** Merriweather (serifada variável, 300–900) — **exclusiva do wordmark "IvanPSG" no header**. É a única terceira família do site e existe para dar identidade ao nome; nunca é usada em prosa, títulos, labels ou UI.
 
 **Character:** Geist carrega clareza e neutralidade — não compete com o conteúdo, apenas o apresenta. Geist Mono sinaliza "isto é técnico": código, logs, labels, metadados. A escala é modular (razão 1.25, *major third*) para criar ritmo vertical previsível. As duas famílias são variáveis e servidas localmente, o que reduz dependência externa e mantém a tipografia consistente.
 
@@ -228,12 +226,8 @@ Linguagem de forma contida e funcional. Cantos levemente arredondados (4px em co
 - **Composição:** título (Subtitle), metadados (Label mono), descrição curta (Body), CTA/link. Gap interno de 20px entre título e descrição.
 
 ### Status List (signature)
-- **Style:** Painel de superfície (`{colors.bg-surface}`) com borda `{colors.border}`, raio 8px, padding 24px. Cada linha tem nome do serviço em Body e status em Label mono com um ponto de 8px em `{colors.accent}` (operacional) ou `{colors.text-muted}` (experimental/aposentado).
+- **Style:** Painel de superfície (`{colors.bg-surface}`) com borda `{colors.border}`, raio 8px, padding 24px. Cada linha tem nome do serviço em Body e status em Label mono com um ponto de 8px: `{colors.accent}` (operacional), `{colors.cta-hover}` (experimental) ou `{colors.text-muted}` (fora de serviço).
 - **Uso:** Hero da Home. Mostra os serviços do homelab de forma funcional, sem terminal cosmético. Alimentado pela coleção `homelab`.
-
-### Terminal Block
-- **Style:** Fundo `{colors.bg-base}`, texto `{colors.accent}` em Geist Mono, raio 8px, padding 24px, borda 1px `{colors.border}`. Header opcional com três pontos e nome do arquivo.
-- **Uso:** Dentro de case studies, para logs e comandos reais. Não usar como decoração de hero.
 
 ### Navigation
 - **Style:** Barra superior fixa ou estática, fundo `{colors.bg-base}` com borda inferior `{colors.border}`. Itens em Body, mono para o nome do site. Estado ativo em `{colors.accent}`.
@@ -253,6 +247,6 @@ Linguagem de forma contida e funcional. Cantos levemente arredondados (4px em co
 - **Don't** usar sombras em repouso — profundidade é tonal.
 - **Don't** usar gradientes chamativos, glassmorphism ou blur decorativo.
 - **Don't** usar teal como preenchimento de área grande; ele sinaliza função, não decora.
-- **Don't** introduzir uma terceira família tipográfica.
+- **Don't** introduzir uma terceira família tipográfica (exceção única: Merriweather no wordmark do header).
 - **Don't** usar ícones genéricos de servidor stock como substituto de conteúdo real.
 - **Don't** criar destaque visual que a tipografia já resolve.

@@ -31,5 +31,15 @@ const canonicalURL = Astro.site
   <body class="bg-canvas font-sans text-ink">
     <a href="#main" class="skip-link">Pular para o conteúdo</a>
     <slot />
+
+    <script>
+      // Open external links in new tab
+      document.querySelectorAll("a[href^='http']").forEach((a) => {
+        if (!a.hasAttribute("target")) {
+          a.setAttribute("target", "_blank");
+          a.setAttribute("rel", "noopener noreferrer");
+        }
+      });
+    </script>
   </body>
 </html>

@@ -12,6 +12,7 @@ const isBuild =
 
 // https://astro.build/config
 export default defineConfig({
+  site: `https://${import.meta.env.PUBLIC_DOMAIN}` ?? ``,
   integrations: [sitemap(), mdx(), ...(isBuild ? [] : [keystatic()])],
 
   vite: {

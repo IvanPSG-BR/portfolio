@@ -2,7 +2,6 @@
 const links = [
   { href: "/", label: "Início" },
   { href: "/homelab", label: "Homelab" },
-  { href: "/eventos", label: "Eventos" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -11,26 +10,105 @@ const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="border-b border-line">
+<header class="sticky top-0 z-10 border-b border-line bg-canvas">
   <nav
-    class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-8 gap-y-3 px-6 py-4"
+    class="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4"
     aria-label="Navegação principal"
   >
     <a
       href="/"
-      class="font-mono text-label uppercase tracking-[0.05em] text-ink transition-colors hover:text-accent"
+      class="font-serif text-[1.375rem] font-bold leading-none tracking-tight text-ink transition-colors hover:text-accent"
     >
-      ivanpsg.me
+      IvanPSG
     </a>
 
-    <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <!-- Desktop -->
+    <div class="hidden items-center gap-x-8 md:flex">
+      <ul class="flex items-center gap-x-6">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  "text-body transition-colors",
+                  isActive(link.href)
+                    ? "text-accent"
+                    : "text-ink-secondary hover:text-ink",
+                ]}
+                aria-current={isActive(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a
+        href="#contatos"
+        class="rounded-sm border border-line px-4 py-2 font-mono text-label uppercase tracking-[0.05em] text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        Contatos
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="menu-toggle"
+      class="flex items-center md:hidden"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+    >
+      <svg
+        id="menu-icon-open"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="text-ink"
+      >
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+      <svg
+        id="menu-icon-close"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="hidden text-ink"
+      >
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div
+    id="mobile-drawer"
+    class="hidden fixed inset-0 top-[57px] z-20 flex flex-col gap-8 bg-canvas px-6 py-8"
+  >
+    <ul class="flex flex-col gap-4">
       {
         links.map((link) => (
           <li>
             <a
               href={link.href}
               class:list={[
-                "text-body transition-colors",
+                "text-subtitle transition-colors",
                 isActive(link.href)
                   ? "text-accent"
                   : "text-ink-secondary hover:text-ink",
@@ -46,9 +124,43 @@ const isActive = (href: string) =>
 
     <a
       href="/#contatos"
-      class="rounded-sm border border-line px-4 py-2 font-mono text-label uppercase tracking-[0.05em] text-ink transition-colors hover:border-accent hover:text-accent"
+      class="inline-block w-fit rounded-sm border border-line px-4 py-2 font-mono text-label uppercase tracking-[0.05em] text-ink transition-colors hover:border-accent hover:text-accent"
     >
       Contatos
     </a>
-  </nav>
+  </div>
 </header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+  const iconOpen = document.getElementById("menu-icon-open");
+  const iconClose = document.getElementById("menu-icon-close");
+
+  let open = false;
+
+  toggle?.addEventListener("click", () => {
+    open = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    drawer?.classList.toggle("hidden", !open);
+    drawer?.classList.toggle("flex", open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+
+  // Close drawer when a link is clicked
+  drawer?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      open = false;
+      toggle?.setAttribute("aria-expanded", "false");
+      toggle?.setAttribute("aria-label", "Abrir menu");
+      drawer?.classList.add("hidden");
+      drawer?.classList.remove("flex");
+      iconOpen?.classList.remove("hidden");
+      iconClose?.classList.add("hidden");
+      document.body.style.overflow = "";
+    });
+  });
+</script>

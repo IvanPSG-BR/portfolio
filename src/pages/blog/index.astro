@@ -27,18 +27,21 @@ const formatDate = (date: Date) =>
 
 const filterBtn =
   "rounded-full border border-line bg-elevated px-3 py-1 font-mono text-label uppercase text-accent transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas";
+
+const tagPill =
+  "rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent";
 ---
 
 <BaseLayout
   title="Blog — Ivan PSG"
-  description="Feed unificado de posts originais e conteúdo agregado das redes sociais."
+  description="Feed unificado de posts originais e conteúdo agregado do meu perfil nas redes sociais."
 >
   <NavBar />
 
   <main id="main" class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
-    <h1 class="mt-4 text-headline text-balance md:text-left">Conteúdo próprio e agregado, num só feed.</h1>
+    <h1 class="mt-4 text-headline text-balance md:text-left">Agregação de Conteúdo</h1>
     <p class="mt-6 max-w-[65ch] text-body-lg text-ink-secondary">
-      Posts originais e publicações coletadas das redes sociais
+      Posts originais e publicações coletadas do meu perfil em cada rede social.
     </p>
 
     <div
@@ -46,9 +49,6 @@ const filterBtn =
       role="group"
       aria-label="Filtrar por tag"
     >
-      <button type="button" data-filter="all" aria-pressed="true" class={filterBtn}>
-        Todos
-      </button>
       {
         tags.map((tag) => (
           <button
@@ -70,39 +70,49 @@ const filterBtn =
             href={`/blog/${post.id}`}
             data-post
             data-tags={post.data.tags.join(",")}
-            class="block rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
+            class:list={[
+              "group block rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated",
+              post.data.pinned && "md:col-span-2 md:p-10",
+            ]}
           >
             <div class="flex flex-wrap items-center gap-2 font-mono text-label uppercase">
               {post.data.pinned && (
-                <span class="rounded-full bg-cta px-2 py-0.5 text-canvas">
-                  fixado
+                <span class="inline-flex items-center rounded-full bg-cta px-2 py-0.5 text-canvas" aria-label="Post fixado">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
+                  </svg>
                 </span>
               )}
-              <span class="text-accent">{sourceLabel[post.data.source]}</span>
-              <span class="text-ink-muted">·</span>
+              {post.data.placeholder && (
+                <span class="rounded-full bg-elevated px-2 py-0.5 text-ink-muted">
+                  exemplo
+                </span>
+              )}
               <time
                 datetime={post.data.publishedAt.toISOString()}
                 class="text-ink-muted"
               >
                 {formatDate(post.data.publishedAt)}
               </time>
-              {post.data.placeholder && (
-                <span class="rounded-full bg-elevated px-2 py-0.5 text-ink-muted">
-                  exemplo
-                </span>
-              )}
             </div>
 
-            <h2 class="mt-5 text-subtitle">{post.data.title}</h2>
-            <p class="mt-5 text-body text-ink-secondary">{post.data.summary}</p>
+            <h2 class:list={["mt-5 text-subtitle text-ink", post.data.pinned && "md:text-title"]}>{post.data.title}</h2>
+            <p class:list={["mt-5 text-body text-ink-secondary", post.data.pinned && "md:text-body-lg"]}>{post.data.summary}</p>
 
             <ul class="mt-6 flex flex-wrap gap-2">
+              <li class={tagPill}>
+                {sourceLabel[post.data.source]}
+              </li>
               {post.data.tags.map((tag) => (
-                <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
+                <li class={tagPill}>
                   {tag}
                 </li>
               ))}
             </ul>
+
+            <span class="mt-6 inline-block font-mono text-label uppercase text-ink-secondary transition-colors group-hover:text-ink">
+              Ler Publicação →
+            </span>
           </a>
         ))
       }
@@ -115,24 +125,25 @@ const filterBtn =
     const buttons = Array.from(document.querySelectorAll("[data-filter]"));
     const cards = Array.from(document.querySelectorAll("[data-post]"));
 
-    const apply = (tag) => {
-      buttons.forEach((button) => {
-        button.setAttribute(
-          "aria-pressed",
-          String(button.getAttribute("data-filter") === tag),
-        );
-      });
+    const apply = () => {
+      const selected = buttons
+        .filter((b) => b.getAttribute("aria-pressed") === "true")
+        .map((b) => b.getAttribute("data-filter") || "")
+        .filter(Boolean);
+
       cards.forEach((card) => {
-        const tags = (card.getAttribute("data-tags") || "")
+        const cardTags = (card.getAttribute("data-tags") || "")
           .split(",")
           .filter(Boolean);
-        card.hidden = tag !== "all" && !tags.includes(tag);
+        card.hidden = selected.length > 0 && !selected.some((t) => cardTags.includes(t));
       });
     };
 
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
-        apply(button.getAttribute("data-filter") || "all");
+        const pressed = button.getAttribute("aria-pressed") === "true";
+        button.setAttribute("aria-pressed", String(!pressed));
+        apply();
       });
     });
   </script>

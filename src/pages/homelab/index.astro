@@ -19,11 +19,10 @@ const cases = (await getCollection("homelab")).sort(
 
   <main id="main" class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
     <h1 class="mt-4 text-headline text-balance md:text-left">
-      Infraestrutura na Prática: Serviços Reais e Manutenção de Servidor.
+      Infraestrutura na Prática
     </h1>
     <p class="mt-6 max-w-[65ch] text-body-lg text-ink-secondary">
-      Cada serviço é um caso de estudo: a necessidade, a decisão, o processo de implementação e o que
-      se aprendeu.
+      Cada serviço é usado no dia-a-dia e foi documentado como caso de estudo em necessidade, decisão, processo de implementação e aprendizado.
     </p>
 
     <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -34,7 +33,14 @@ const cases = (await getCollection("homelab")).sort(
             class="group flex flex-col rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
           >
             <div class="flex items-center justify-between gap-3">
-              <span class="font-mono text-label uppercase text-accent">
+              <span
+                class:list={[
+                  "font-mono text-label uppercase",
+                  entry.data.status === "operacional" && "text-accent",
+                  entry.data.status === "experimental" && "text-cta-hover",
+                  entry.data.status === "fora de serviço" && "text-ink-muted",
+                ]}
+              >
                 {entry.data.status}
               </span>
               {entry.data.placeholder && (
@@ -44,7 +50,7 @@ const cases = (await getCollection("homelab")).sort(
               )}
             </div>
 
-            <h2 class="mt-5 text-subtitle">{entry.data.title}</h2>
+            <h2 class="mt-5 text-subtitle text-ink">{entry.data.title}</h2>
             <p class="mt-5 flex-1 text-body text-ink-secondary">
               {entry.data.summary}
             </p>
@@ -57,7 +63,7 @@ const cases = (await getCollection("homelab")).sort(
               ))}
             </ul>
 
-            <span class="mt-6 inline-block font-mono text-label uppercase text-accent">
+            <span class="mt-6 inline-block font-mono text-label uppercase text-ink-secondary transition-colors group-hover:text-ink">
               Ler case →
             </span>
           </a>

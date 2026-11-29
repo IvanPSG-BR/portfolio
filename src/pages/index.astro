@@ -10,7 +10,7 @@ const services = (await getCollection("homelab"))
       a.data.order - b.data.order ||
       b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
   )
-  .slice(0, 3);
+  .slice(0, 4);
 
 const surfaces = [
   {
@@ -20,21 +20,18 @@ const surfaces = [
       "Serviços reais documentados como case studies: contexto, processo e desafios.",
   },
   {
-    href: "/eventos",
-    title: "Eventos & Palestras",
-    description:
-      "Seminários e projetos de extensão — resumo, papel do candidato e takeaways.",
-  },
-  {
     href: "/blog",
     title: "Blog",
     description:
-      "Feed unificado de posts originais e conteúdo agregado das redes sociais.",
+      "Feed unificado de posts originais, eventos e conteúdo agregado das redes sociais.",
   },
 ];
 ---
 
-<BaseLayout title="Ivan PSG — Suporte & Infraestrutura">
+<BaseLayout
+  title="Ivan PSG — Suporte & Infraestrutura"
+  description="Serviços usados no dia-a-dia e documentados como casos de estudo."
+>
   <NavBar />
 
   <main id="main">
@@ -55,6 +52,8 @@ const surfaces = [
           <div class="mt-12 flex flex-wrap gap-4">
             <a
               href="/curriculo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               class="rounded-sm bg-cta px-6 py-3 font-mono text-label font-medium uppercase tracking-[0.05em] text-canvas transition-colors hover:bg-cta-hover"
             >
               Ver currículo
@@ -78,17 +77,17 @@ const surfaces = [
                   <span
                     class:list={[
                       "flex items-center gap-2 font-mono text-label uppercase",
-                      service.data.status === "operacional"
-                        ? "text-accent"
-                        : "text-ink-muted",
+                      service.data.status === "operacional" && "text-accent",
+                      service.data.status === "experimental" && "text-cta-hover",
+                      service.data.status === "fora de serviço" && "text-ink-muted",
                     ]}
                   >
                     <span
                       class:list={[
                         "h-2 w-2 rounded-full",
-                        service.data.status === "operacional"
-                          ? "bg-accent"
-                          : "bg-ink-muted",
+                        service.data.status === "operacional" && "bg-accent",
+                        service.data.status === "experimental" && "bg-cta",
+                        service.data.status === "fora de serviço" && "bg-ink-muted",
                       ]}
                     />
                     {service.data.status}
@@ -110,18 +109,18 @@ const surfaces = [
     <section class="mx-auto max-w-[1200px] px-6 pb-24 md:pb-32">
       <h2 class="text-title">Explore</h2>
 
-      <div class="mt-16 grid gap-8 md:grid-cols-3">
+      <div class="mt-16 grid gap-8 md:grid-cols-2">
         {
           surfaces.map((surface) => (
             <a
               href={surface.href}
               class="group rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
             >
-              <h3 class="text-subtitle">{surface.title}</h3>
+              <h3 class="text-subtitle text-ink">{surface.title}</h3>
               <p class="mt-5 text-body text-ink-secondary">
                 {surface.description}
               </p>
-              <span class="mt-6 inline-block font-mono text-label uppercase text-accent">
+              <span class="mt-6 inline-block font-mono text-label uppercase text-accent transition-colors group-hover:text-accent-strong">
                 Abrir →
               </span>
             </a>

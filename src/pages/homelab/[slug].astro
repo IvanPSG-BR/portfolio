@@ -28,7 +28,14 @@ const { Content } = await render(entry);
     </a>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <span class="font-mono text-label uppercase text-accent">
+      <span
+        class:list={[
+          "font-mono text-label uppercase",
+          entry.data.status === "operacional" && "text-accent",
+          entry.data.status === "experimental" && "text-cta-hover",
+          entry.data.status === "fora de serviço" && "text-ink-muted",
+        ]}
+      >
         {entry.data.status}
       </span>
       {

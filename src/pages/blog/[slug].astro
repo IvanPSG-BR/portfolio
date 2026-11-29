@@ -41,14 +41,13 @@ const formatDate = (date: Date) =>
     </a>
 
     <div class="mt-6 flex flex-wrap items-center gap-3 font-mono text-label uppercase">
-      <span class="text-accent">{sourceLabel[post.data.source]}</span>
-      <span class="text-ink-muted">·</span>
-      <time datetime={post.data.publishedAt.toISOString()} class="text-ink-muted">
-        {formatDate(post.data.publishedAt)}
-      </time>
       {
         post.data.pinned && (
-          <span class="rounded-full bg-cta px-2 py-0.5 text-canvas">fixado</span>
+          <span class="inline-flex items-center rounded-full bg-cta px-2 py-0.5 text-canvas" aria-label="Post fixado">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
+            </svg>
+          </span>
         )
       }
       {
@@ -58,12 +57,18 @@ const formatDate = (date: Date) =>
           </span>
         )
       }
+      <time datetime={post.data.publishedAt.toISOString()} class="text-ink-muted">
+        {formatDate(post.data.publishedAt)}
+      </time>
     </div>
 
     <h1 class="mt-4 text-headline text-balance md:text-left">{post.data.title}</h1>
     <p class="mt-4 text-body-lg text-ink-secondary">{post.data.summary}</p>
 
     <ul class="mt-6 flex flex-wrap gap-2">
+      <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
+        {sourceLabel[post.data.source]}
+      </li>
       {
         post.data.tags.map((tag) => (
           <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
