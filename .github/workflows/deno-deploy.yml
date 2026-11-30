@@ -1,0 +1,87 @@
+# To get started with Astro see: https://docs.astro.build/en/getting-started/
+#
+name: Deploy Astro site to Cloudflare Workers
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+env:
+  BUILD_PATH: "." # default value when not using subfolders
+# BUILD_PATH: subfolder
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Detect package manager
+        id: detect-package-manager
+        run: |
+          if [ -f "${{ github.workspace }}/deno.lock" ]; then
+            echo "manager=deno" >> $GITHUB_OUTPUT
+            echo "command=ci" >> $GITHUB_OUTPUT
+            echo "runner=deno" >> $GITHUB_OUTPUT
+            echo "lockfile=deno.lock" >> $GITHUB_OUTPUT
+            exit 0
+          elif [ -f "${{ github.workspace }}/yarn.lock" ]; then
+            echo "manager=yarn" >> $GITHUB_OUTPUT
+            echo "command=install" >> $GITHUB_OUTPUT
+            echo "runner=yarn" >> $GITHUB_OUTPUT
+            echo "lockfile=yarn.lock" >> $GITHUB_OUTPUT
+            exit 0
+          elif [ -f "${{ github.workspace }}/package.json" ]; then
+            echo "manager=npm" >> $GITHUB_OUTPUT
+            echo "command=ci" >> $GITHUB_OUTPUT
+            echo "runner=npx --no-install" >> $GITHUB_OUTPUT
+            echo "lockfile=package-lock.json" >> $GITHUB_OUTPUT
+            exit 0
+          else
+            echo "Unable to determine package manager"
+            exit 1
+          fi
+      - name: Setup Deno
+        # uses: denoland/setup-deno@667a34cdef165d8d2b2e98dde39547c9daac7282
+        uses: denoland/setup-deno@v2.0.4
+        with:
+          deno-version: "2.9.8"
+      - name: Install dependencies
+        run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }} --prod
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Format and lint codebase
+        run: ${{ steps.detect-package-manager.outputs.runner }} fmt --check ${{ env.BUILD_PATH }} && ${{ steps.detect-package-manager.outputs.runner }} lint ${{ env.BUILD_PATH }}
+      - name: Build Astro with Deno
+        run: ${{ steps.detect-package-manager.outputs.runner }} run build
+        working-directory: ${{ env.BUILD_PATH }}
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dist
+          path: ${{ env.BUILD_PATH }}/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v5
+        with:
+          name: dist
+          path: ${{ env.BUILD_PATH }}/dist
+      - name: Deploy to Cloudflare Workers
+        id: deployment
+        # uses: cloudflare/wrangler-action@c25aadc9657b0cdc4786c04e59a6fe92765a783b
+        uses: cloudflare/wrangler-action@v3.1.0
+        with:
+          # Your Cloudflare API Token
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # Your Cloudflare Account ID
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=portfolio-suporte
