@@ -84,4 +84,5 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           # Your Cloudflare Account ID
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.1.0"
           command: pages deploy dist --project-name=portfolio-suporte
