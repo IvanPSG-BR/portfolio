@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-const siteUrl = Astro.site?.href ?? "https://portfolio.ivanpsg.me/";
+const siteUrl = Astro.site?.href ?? "https://ivanpsg.me/";
 
 const techArticleSchema = {
   "@context": "https://schema.org",

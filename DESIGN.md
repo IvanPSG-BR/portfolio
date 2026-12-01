@@ -1,7 +1,7 @@
 <!-- SEED: established with the user before implementation; re-run /impeccable document once there's code to capture the actual tokens and components. -->
 
 ---
-name: portfolio.ivanpsg
+name: ivanpsg.me
 description: Portfólio de infraestrutura e suporte técnico — a narrativa do processo como prova.
 colors:
   bg-base: "#0c0a09"
@@ -111,7 +111,7 @@ components:
     typography: "label"
 ---
 
-# Design System: portfolio.ivanpsg
+# Design System: ivanpsg.me
 
 ## Overview
 

@@ -77,7 +77,7 @@ ciclo: o portfólio prova que o candidato constrói o que documenta.
 
 ## Brand Commitments
 
-- Nome do site: `portfolio.ivanpsg.me`.
+- Nome do site: `ivanpsg.me`.
 - Candidato: Ivan PSG, graduando em Sistemas da Informação na UNINASSAU (2º
   semestre).
 - Sem identidade visual, logotipo ou guia de marca pré-existentes.

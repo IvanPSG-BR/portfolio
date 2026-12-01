@@ -11,7 +11,7 @@ const isBuild = process.env.NODE_ENV === "prod" ||
   process.argv.includes("build");
 
 const domain = import.meta.env.PUBLIC_DOMAIN;
-const baseUrl = domain ? `https://${domain}` : "https://portfolio.ivanpsg.me";
+const baseUrl = domain ? `https://${domain}` : "https://ivanpsg.me";
 
 // https://astro.build/config
 export default defineConfig({
