@@ -2,13 +2,13 @@
 
 > Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas de Informação na UNINASSAU. Documenta um homelab real, cases técnicos, eventos acadêmicos e agrega conteúdo de redes sociais. O site prova capacidade prática em Suporte Técnico e Infraestrutura por meio da narrativa do processo: contexto, decisão, desafio e aprendizado.
 
-Base URL: https://portfolio.ivanpsg.me/
+Base URL: https://ivanpsg.me/
 
 ## Superfícies
 
-- [Home](https://portfolio.ivanpsg.me/): Pitch, serviços em destaque, currículo e contatos
-- [Homelab](https://portfolio.ivanpsg.me/homelab): Cases técnicos de infraestrutura real — contexto, processo e desafios
-- [Blog](https://portfolio.ivanpsg.me/blog): Feed unificado de posts originais e conteúdo agregado de redes sociais
+- [Home](https://ivanpsg.me/): Pitch, serviços em destaque, currículo e contatos
+- [Homelab](https://ivanpsg.me/homelab): Cases técnicos de infraestrutura real — contexto, processo e desafios
+- [Blog](https://ivanpsg.me/blog): Feed unificado de posts originais e conteúdo agregado de redes sociais
 
 ## Documentação do Projeto
 
@@ -18,7 +18,7 @@ Base URL: https://portfolio.ivanpsg.me/
 
 ## Currículo
 
-- [Currículo (PDF)](https://portfolio.ivanpsg.me/curriculo.pdf): Currículo completo em PDF
+- [Currículo (PDF)](https://ivanpsg.me/curriculo.pdf): Currículo completo em PDF
 
 ## Código-fonte
 
