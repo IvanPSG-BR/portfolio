@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-07T15:59:02.761Z",
+  "specification": {
+    "path": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/candidate.json",
+    "sha256": "49ebdaede89de46677671381af40a6870e838455f301cff21efaec33ca40835e",
+    "bytes": 8352
+  },
+  "artifact": {
+    "path": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+    "sha256": "2186bd2a065ac0fb581eb7a5d8ad2f88b915dc842b0ece9a025479668e4c002a",
+    "bytes": 967306
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/root/.bun/bin/bun",
+        "/root/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/candidate.json",
+        "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/tmp/opencode/portfolio-suporte-archify",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "49ebdaede89de46677671381af40a6870e838455f301cff21efaec33ca40835e",
+          "bytes": 8352
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 6527,
+      "command": [
+        "/root/.bun/bin/bun",
+        "/root/.agents/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/candidate.json",
+        "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/tmp/opencode/portfolio-suporte-archify",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "f59801cc-9c2f-45f4-a861-b0f4a4138cf7",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/candidate.json",
+        "output": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+        "specification": {
+          "sha256": "49ebdaede89de46677671381af40a6870e838455f301cff21efaec33ca40835e",
+          "bytes": 8352
+        },
+        "artifact": {
+          "sha256": "2186bd2a065ac0fb581eb7a5d8ad2f88b915dc842b0ece9a025479668e4c002a",
+          "bytes": 967306
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/IvanPSG-BR/portfolio-suporte",
+          "revision": "4a8c53e2e85c9476794e960d48ca469f097d9d12",
+          "references": 24
+        },
+        "diagnostics": [
+          {
+            "code": "i18n/locale-fallback",
+            "severity": "warning",
+            "message": "meta.locale \"pt-BR\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English.",
+            "subject": {
+              "diagramType": "architecture",
+              "path": "/meta/locale"
+            },
+            "evidence": {
+              "locale": "pt-BR",
+              "bundledLocales": [
+                "en",
+                "zh-CN",
+                "zh-TW",
+                "es",
+                "ko",
+                "ar",
+                "ru"
+              ]
+            },
+            "supportedFixes": [
+              "Supply meta.translations for this locale.",
+              "Use a bundled locale: en, zh-CN, zh-TW, es, ko, ar, ru."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: meta.locale \"pt-BR\" has no bundled catalog and no usable meta.translations; the Viewer chrome and <html lang> fall back to English."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 842,
+      "command": [
+        "/root/.bun/bin/bun",
+        "/root/.agents/skills/archify/bin/archify.mjs",
+        "check",
+        "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+        "artifact": {
+          "sha256": "2186bd2a065ac0fb581eb7a5d8ad2f88b915dc842b0ece9a025479668e4c002a",
+          "bytes": 967306
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 12,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.80073126142596,
+            "maxBends": 2,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1.03,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 638.7,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.041,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 1163,
+            "typicalNodeHeight": 72,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "engine-index",
+              "from": "engine",
+              "to": "index"
+            },
+            "minimumSourceTextPx": 8,
+            "minimumProjectedTextPx": 6.80073126142596,
+            "semanticTextCount": 36
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "f59801cc-9c2f-45f4-a861-b0f4a4138cf7"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 554,
+      "command": [
+        "/root/.bun/bin/bun",
+        "/root/.agents/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "f59801cc-9c2f-45f4-a861-b0f4a4138cf7",
+        "artifact": {
+          "path": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+          "sha256": "2186bd2a065ac0fb581eb7a5d8ad2f88b915dc842b0ece9a025479668e4c002a",
+          "bytes": 967306
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "blog-linkedin.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.finalize.json",
+    "summaryReceipt": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.finalize-summary.json",
+    "browserCheckReceipt": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-07T15:59:23.390Z",
+  "durationMs": 20629,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "timeout"
+  }
+}

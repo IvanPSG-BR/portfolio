@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/candidate.json",
+    "sha256": "49ebdaede89de46677671381af40a6870e838455f301cff21efaec33ca40835e",
+    "bytes": 8352
+  },
+  "artifact": {
+    "path": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+    "sha256": "2186bd2a065ac0fb581eb7a5d8ad2f88b915dc842b0ece9a025479668e4c002a",
+    "bytes": 967306
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.finalize.json",
+    "summaryReceipt": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.finalize-summary.json",
+    "browserCheckReceipt": "/root/projects/portfolio-suporte/.archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 20629,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}
