@@ -50,11 +50,25 @@ de CI).
 
 ### 2.3 LinkedIn (rede do MVP)
 
-Endpoint `POST /rest/posts` (REST API `v202506`+), tipo `commentary`, texto
-puro. Autenticação OAuth 2.0 com refresh token e escopos mínimos
-`w_member_social` e `r_liteprofile`. O LinkedIn não renderiza Markdown nem
-HTML, então a API recebe apenas o texto final já achatado pela conversão
-(§4). Limite de 3.000 caracteres para membros pessoais (§4.3).
+Publicação via Posts API: `POST https://api.linkedin.com/rest/posts`. Além de
+`Authorization: Bearer` e `Content-Type: application/json`, dois headers são
+obrigatórios: `Linkedin-Version: YYYYMM` e `X-Restli-Protocol-Version: 2.0.0`.
+A versão da API é fixada em uma constante do adaptador e revisada a cada
+trimestre, porque o LinkedIn desativa cada versão após cerca de um ano.
+
+O corpo é JSON com `author` (URN do autor, `urn:li:person:{id}`),
+`commentary` (texto puro), `visibility: "PUBLIC"`,
+`distribution.feedDistribution: "MAIN_FEED"`,
+`lifecycleState: "PUBLISHED"` e `isReshareDisabledByAuthor: false`. Sucesso
+retorna `201 Created`, e o identificador do post vem no header `x-restli-id`
+(`urn:li:share:...`), não no corpo da resposta. A URL pública é montada como
+`https://www.linkedin.com/feed/update/{urn}`.
+
+O LinkedIn não renderiza Markdown nem HTML, então a API recebe apenas o texto
+final já achatado pela conversão (§4). O campo `commentary` tem limite de
+3.000 caracteres para membros pessoais; a API não informa o número no erro
+(`FIELD_LENGTH_TOO_LONG`), então o pipeline valida o tamanho antes do POST
+(§4.3).
 
 Imagem fica fora do MVP e entra na Fase 2 do roadmap (§10), a ser desenhada
 logo após a validação do fluxo de texto.
@@ -135,9 +149,12 @@ destaque de sintaxe; `<img>` é omitido na Fase 1; `<strong>` e `<em>`
 conservam o texto e descartam o markup.
 
 Hashtags ao final seguem a ordem escrita no frontmatter, prefixadas com `#`.
-A tag de distribuição (`linkedin`) é filtrada antes: seu papel é rotear, não
-marcar presença na rede. Não há adaptação de tom nem resumo automático — o
-texto do blog é o texto do post na rede, por consistência editorial.
+Hashtag é texto literal no `commentary`: o LinkedIn hiperlinka automaticamente
+qualquer palavra iniciada por `#`, sem annotation especial no payload (menções
+com `@[Nome](urn:li:...)` existem, mas não são usadas). A tag de distribuição
+(`linkedin`) é filtrada antes: seu papel é rotear, não marcar presença na rede.
+Não há adaptação de tom nem resumo automático — o texto do blog é o texto do
+post na rede, por consistência editorial.
 
 ### 4.2 Exemplo
 
@@ -171,11 +188,12 @@ empacota os volumes e envia para o storage remoto.
 
 ### 4.3 Limite de tamanho
 
-O LinkedIn aceita 3.000 caracteres para membros pessoais. Post que excede não
-é truncado automaticamente: a distribuição daquele post falha com erro de
-validação explícito, e o autor é notificado (§6.3) para encurtar e
-re-executar. Cortar sem revisão é pior que adiar; a decisão de corte é
-editorial e humana.
+O LinkedIn aceita 3.000 caracteres para membros pessoais. O adaptador valida o
+tamanho antes do POST, porque a API responde apenas `400
+FIELD_LENGTH_TOO_LONG` sem informar o máximo. Post que excede não é truncado
+automaticamente: a distribuição daquele post falha com erro de validação
+explícito, e o autor é notificado (§6.3) para encurtar e re-executar. Cortar
+sem revisão é pior que adiar; a decisão de corte é editorial e humana.
 
 ### 4.4 Sentido único
 
@@ -245,8 +263,10 @@ export interface DistributorAdapter {
 ```
 
 O adaptador `adapters/linkedin.ts` implementa `serialize` com as regras do §4
-e `publish` com `POST /rest/posts` (retry encapsulado, §6). Redes futuras
-seguem o mesmo contrato, sem tocar no motor do workflow.
+e `publish` como `POST https://api.linkedin.com/rest/posts` (retry encapsulado,
+§6), montando `RemotePostRef` a partir do header `x-restli-id` e da URL
+pública. Redes futuras seguem o mesmo contrato, sem tocar no motor do
+workflow.
 
 ## 6. Resiliência e Falhas
 
@@ -256,16 +276,19 @@ Estratégia: retry com backoff exponencial e, depois, notificação. Três
 tentativas por chamada com backoff de 10s, 60s e 300s. Um `429` com header
 `Retry-After` é respeitado quando o valor for maior que o backoff local. Erro
 `4xx` de conteúdo (limite excedido, payload inválido) não faz retry, porque
-retry não resolve problema de conteúdo; falha terminal notificada. `401` ou
-`403` dispara refresh do token uma vez; persistindo, falha terminal com
-diagnóstico "re-autorizar OAuth". `5xx` é retryável.
+retry não resolve problema de conteúdo; falha terminal notificada. `403` não
+faz refresh: é falha de escopo ou permissão (`w_member_social` ausente, autor
+diferente do dono do token), então falha terminal com diagnóstico explícito.
+`401` tenta renovar o token uma vez (via refresh, quando existir) e,
+persistindo, termina com "renovar access token". `5xx` é retryável.
 
 ### 6.2 Graceful degradation
 
 Se o LinkedIn falhar, o post já está no site, porque o deploy do Pages é
 independente (§3.2). O run falha limpo, o índice marca o item como não
-distribuído e o autor é notificado; nada muda no blog. Token expirado sem
-refresh possível é incidente de distribuição, não de disponibilidade.
+distribuído e o autor é notificado; nada muda no blog. Access token expirado
+(vida de 60 dias) sem refresh disponível é incidente de distribuição, não de
+disponibilidade: o run termina com a instrução de renovação.
 
 Não há retry infinito: jobs do Actions são efêmeros, e após 3 tentativas o
 run termina. A re-distribuição é manual: corrigir token ou texto e rodar
@@ -329,6 +352,20 @@ para fora, e polling retardaria o que o Git já entrega no instante do push.
 Consequência: publicação no site e distribuição na rede compartilham o mesmo
 evento-gatilho, mas permanecem independentes (§3.2).
 
+### D5 — Access token de 60 dias no MVP, refresh só com MDP
+
+Era preciso decidir como o pipeline se autentica sem servidor persistente. A
+decisão é guardar um access token de 60 dias nos GitHub Secrets e renová-lo
+manualmente (fluxo 3-legged rodado uma vez, token colado no secret), com o
+workflow falhando de forma explícita quando o token expira. Alternativas:
+refresh token programático é exclusivo de parceiros aprovados no Marketing
+Developer Platform (MDP), fora do alcance de um app self-serve; um proxy OAuth
+no homelab reintroduz o servidor always-on que D1 eliminou; renovar a cada run
+seria impossível sem refresh. Consequência: um lembrete operacional a cada ~60
+dias (registrado no README), custo aceitável para um pipeline de um autor; se
+o app for aprovado no MDP depois, o adaptador passa a usar refresh token sem
+mudar o contrato nem o workflow.
+
 ## 8. Modelo de Dados
 
 ### 8.1 Frontmatter do post
@@ -357,8 +394,8 @@ distribuído. Formato:
   "posts": {
     "como-automatizei-backups": {
       "linkedin": {
-        "postId": "lh3:Agg_...",
-        "url": "https://www.linkedin.com/posts/...",
+        "postId": "urn:li:share:6864768486615375872",
+        "url": "https://www.linkedin.com/feed/update/urn:li:share:6864768486615375872",
         "distributedAt": "2026-12-08T19:02:11Z"
       }
     }
@@ -369,12 +406,21 @@ distribuído. Formato:
 ## 9. Segurança e Operações
 
 Secrets ficam só nos GitHub Secrets do repositório, nunca no repositório nem
-no homelab (§D1): `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` (troca de
-refresh token por access token curto), `LINKEDIN_REFRESH_TOKEN` (persistente,
-renovado manualmente ao expirar) e credenciais SMTP para notificação. O
-workflow bloqueia PR de fork (condição `if: github.event_name == 'push'`), e
-Secrets não são expostos a `pull_request` de terceiros. Escopos OAuth
-mínimos: `w_member_social` e `r_liteprofile`.
+no homelab (§D1): `LINKEDIN_ACCESS_TOKEN` (token de 60 dias, renovado
+manualmente pelo fluxo 3-legged), `LINKEDIN_CLIENT_ID` e
+`LINKEDIN_CLIENT_SECRET` (usados na renovação), `LINKEDIN_REFRESH_TOKEN`
+(opcional; só existe se o app for aprovado no MDP) e credenciais SMTP para
+notificação.
+
+Escopo OAuth mínimo para publicar: `w_member_social`. O `author` do post é
+`urn:li:person:{sub}`, e o `sub` vem de
+`GET https://api.linkedin.com/v2/userinfo`, que exige `openid` (mais `profile`
+para os campos de perfil). O escopo `r_liteprofile` está obsoleto e não é
+usado, e `r_member_social` — que leria posts do membro — é restrito a usuários
+aprovados e desnecessário aqui.
+
+O workflow bloqueia PR de fork (condição `if: github.event_name == 'push'`), e
+Secrets não são expostos a `pull_request` de terceiros.
 
 Gates de segurança: `publish` só roda na `main`, nunca em branch de edição
 nem em PR aberto; `draft: false` mais tag de rede é o único caminho para
@@ -392,10 +438,12 @@ neste momento.
 Fase 2: imagem junto ao texto, a definir após validar a Fase 1. Pontos a
 decidir: como o autor declara a imagem (campo `image` no frontmatter com
 caminho relativo ao diretório do post, ou convenção
-`assets/<slug>/cover.jpg`); upload de imagem via `POST /rest/actions`
-obtendo referência `urn:li:image:...` antes de criar o post, associada ao
-campo de mídia do payload; comportamento do limite de 3.000 caracteres em
-posts com mídia.
+`assets/<slug>/cover.jpg`); upload via Images API
+(`POST https://api.linkedin.com/rest/images?action=initializeUpload` com
+`owner` igual ao URN do autor, que retorna `uploadUrl` e o URN
+`urn:li:image:...`; o binário sobe por `PUT` na `uploadUrl`), e o post inclui
+`content.media.id` com esse URN; comportamento do limite de 3.000 caracteres
+em posts com mídia.
 
 Fase 3: badge de distribuição no site, usando `.distribution.json` para
 renderizar "Também no LinkedIn" (link) na página do post, fechando o ciclo

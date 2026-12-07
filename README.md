@@ -108,8 +108,9 @@ Autor    GitHub    Actions    LinkedIn API    Pages
   |        |         |--diff do push (posts afetados)
   |        |         |--gate: draft + tag  ok
   |        |         |--render MDX -> achatar HTML
-  |        |         |--POST /rest/posts -->|
-  |        |         |<------- 201, postId + url
+  |        |         |--POST api.linkedin.com/rest/posts
+  |        |         |     (Linkedin-Version, X-Restli 2.0.0) -->|
+  |        |         |<------- 201 + header x-restli-id ---------
   |        |         |--grava .distribution.json
   |<-- e-mail: publicado + url ---------|
 ```
@@ -118,14 +119,16 @@ Autor    GitHub    Actions    LinkedIn API    Pages
 
 | Secret                | Uso                                              |
 | --------------------- | ------------------------------------------------ |
+| `LINKEDIN_ACCESS_TOKEN` | Token de 60 dias; renovado via fluxo 3-legged  |
 | `LINKEDIN_CLIENT_ID`  | OAuth app do LinkedIn Developer Portal           |
-| `LINKEDIN_CLIENT_SECRET` | Troca de refresh token por access token curto |
-| `LINKEDIN_REFRESH_TOKEN` | Persistente; renovado manualmente ao expirar  |
+| `LINKEDIN_CLIENT_SECRET` | Troca de authorization code por token         |
+| `LINKEDIN_REFRESH_TOKEN` | Opcional; só com app aprovado no MDP          |
 | `SMTP_*`              | Credenciais para notificação de falha/sucesso    |
 
 Regras: secrets só nos GitHub Secrets, nunca no repositório nem no homelab;
-`publish` só roda na `main` (nunca em PR aberto); escopos OAuth mínimos
-(`w_member_social`, `r_liteprofile`).
+`publish` só roda na `main` (nunca em PR aberto); escopo OAuth mínimo para
+publicar: `w_member_social` (o `sub` de `/v2/userinfo` exige `openid`; o
+`r_liteprofile` está obsoleto).
 
 ## Inbound → Outbound
 
