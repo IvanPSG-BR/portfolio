@@ -9,9 +9,10 @@ web
 ## Stack
 
 **Site (Astro SSG):** TypeScript, Astro v7, Tailwind CSS v4, Keystatic (CMS
-file-based), MDX, Cloudflare Pages (hospedagem). Deno como runtime alvo.
-**Agregador (microsserviço):** TypeScript, cron, fetch/RSS + FastCRW (scraping),
-JSON estruturado (Zod), homelab próprio.
+file-based), MDX, Cloudflare Pages (hospedagem). Deno como runtime.
+**Distribuição para redes (pipeline):** TypeScript/Deno em GitHub Actions,
+disparado por push na `main`, publicando via API do LinkedIn com OAuth 2.0.
+Sem coleta inbound: o blog é a fonte canônica e a distribuição é outbound.
 
 ## Users
 
@@ -25,8 +26,9 @@ formal.
 
 Portfólio pessoal que substitui a ausência de histórico profissional por prova
 prática: documentação de um homelab real, cases técnicos narrative-driven,
-registro de palestras e eventos acadêmicos, e um blog com agregador de conteúdo
-multi-plataforma que demonstra automação e integração de sistemas.
+registro de palestras e eventos acadêmicos, e um blog que é a fonte canônica de
+conteúdo e distribui seus posts para redes sociais — demonstrando automação e
+integração de sistemas.
 
 Sucesso = o recrutador sai do site convencido de que o candidato (a) administra
 infraestrutura real, (b) documenta e comunica decisões técnicas com clareza, e
@@ -36,10 +38,10 @@ infraestrutura real, (b) documenta e comunica decisões técnicas com clareza, e
 
 A narrativa do processo — o _porquê_ e o _como_ das decisões — é o produto.
 Enquanto portfólios tradicionais listam tecnologias ou linkam repositórios, este
-site expõe o raciocínio de infraestrutura: contexto do problema, passos lógicos
-da solução, desafios encontrados e como foram contornados. O agregador de redes
-sociais é ele próprio um case documentado no site (post fixado), fechando o
-ciclo: o portfólio prova que o candidato constrói o que documenta.
+site expõe o raciocínio de infraestrutura: necessidade, decisão da solução,
+implementação, desafios e aprendizado. O pipeline de distribuição do blog para
+redes sociais é ele próprio um case documentado no site (post fixado), fechando
+o ciclo: o portfólio prova que o candidato constrói o que documenta.
 
 ## Operating Context
 
@@ -47,10 +49,10 @@ ciclo: o portfólio prova que o candidato constrói o que documenta.
   currículos.
 - Não têm acesso direto aos serviços do homelab (uso pessoal do candidato) —
   dependem da documentação interna de cada case.
-- O conteúdo é mantido via Keystatic (local-first, Git-based) ou via o agregador
-  automático (que gera rascunhos no repositório).
-- O site é 100% estático; novos conteúdos entram via rebuild disparado por
-  webhook da Cloudflare Pages quando o agregador detecta novo post externo.
+- O conteúdo é mantido via Keystatic (local-first, Git-based) ou edição direta
+  de MDX; todo post nasce no blog.
+- O site é 100% estático e o deploy é disparado por push na `main`. O mesmo push
+  pode disparar a distribuição para redes, mas os dois fluxos são independentes.
 
 ## Capabilities and Constraints
 
@@ -58,36 +60,32 @@ ciclo: o portfólio prova que o candidato constrói o que documenta.
 
 - Home: pitch de 2 linhas + navegação + CTA (currículo e contatos).
 - Homelab: galeria de cards de serviços → página interna em formato case study
-  (GIF/imagem, contexto, processo, desafios).
-- Eventos & Palestras: lista de seminários/projetos de extensão → página interna
-  (resumo, papel do candidato, slides, takeaways).
-- Blog & Agregador: feed cronológico unificado (posts originais + agregados de
-  redes sociais), filtros por tag, post fixado sobre o próprio agregador.
+  com seções Necessidade, Implementação, Desafios e Aprendizado.
+- Blog: feed cronológico de posts originais do blog, filtros por tag, post
+  fixado que documenta o próprio pipeline de distribuição.
 
 **Restrições:**
 
 - MVP sem banco de dados; conteúdo 100% estático no repositório.
 - Cloudflare D1 reservado para pós-MVP (painel administrativo).
-- Todo conteúdo agregado externamente entra como rascunho — requer aprovação
-  manual para publicação.
-- Graceful degradation: se o agregador falhar, o site permanece online com
-  conteúdo estático existente.
+- Post nasce como rascunho (`draft: true`); publicar é ato intencional.
+- Distribuição para rede exige `draft: false` **e** tag de rede no post; sem
+  tag, o post fica só no blog.
+- Graceful degradation: se a distribuição falhar, o site permanece online e o
+  post publicado normalmente — falha de rede social nunca derruba o blog.
 
 **DESIGN VISUAL** [**AQUI**](./DESIGN.md).
 
 ## Brand Commitments
 
 - Nome do site: `ivanpsg.me`.
-- Candidato: Ivan PSG, graduando em Sistemas da Informação na UNINASSAU (2º
-  semestre).
+- Candidato: Ivan Pedro Sampaio Gonçalves, graduando em Sistemas da Informação na UNINASSAU.
 - Sem identidade visual, logotipo ou guia de marca pré-existentes.
 
 ## Evidence on Hand
 
 - Homelab pessoal em operação (servidor real, administrado pelo candidato).
-- Participação em seminários acadêmicos e projetos de extensão.
-- Presença em redes sociais (LinkedIn, Instagram) — conteúdo existente para o
-  agregador.
+- Presença em redes sociais (LinkedIn) — destino da distribuição dos posts.
 - Sem experiência profissional formal, sem cases públicos anteriores, sem
   testimonials.
 
@@ -96,13 +94,13 @@ ciclo: o portfólio prova que o candidato constrói o que documenta.
 1. **Prova acima de promessa.** Todo claim do site é lastreado em documentação
    de processo real, não em listagem de tecnologias ou links para terceiros.
 2. **Narrativa como evidência.** O valor está no raciocínio documentado
-   (contexto → decisão → desafio → aprendizado), não na exposição do artefato
-   final.
+   (necessidade → decisão → implementação → desafio → aprendizado), não na
+   exposição do artefato final.
 3. **Autossuficiência técnica.** O candidato constrói, documenta e automatiza o
    próprio portfólio com as mesmas ferramentas que administra no homelab — o
    meio é a mensagem.
-4. **Simplicidade resiliente.** Estático por padrão, dinâmico sob demanda. O
-   site nunca quebra porque o agregador quebrou.
+4. **Simplicidade resiliente.** Estático por padrão, automação sob demanda. O
+   site nunca quebra porque a distribuição para redes falhou.
 5. **Porta de entrada, não currículo.** O site não repete o CV; ele convence o
    recrutador a chamar para a entrevista.
 
