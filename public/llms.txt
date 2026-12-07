@@ -12,9 +12,9 @@ Base URL: https://ivanpsg.me/
 
 ## Documentação do Projeto
 
-- [PRODUCT.md](https://github.com/IvanPSG-BR/portfolio-suporte/blob/main/PRODUCT.md): Propósito, posicionamento e princípios do produto
-- [DESIGN.md](https://github.com/IvanPSG-BR/portfolio-suporte/blob/main/DESIGN.md): Sistema de design visual
-- [README.md](https://github.com/IvanPSG-BR/portfolio-suporte/blob/main/README.md): Visão geral do repositório
+- [PRODUCT.md](https://github.com/IvanPSG-BR/portfolio/blob/main/PRODUCT.md): Propósito, posicionamento e princípios do produto
+- [DESIGN.md](https://github.com/IvanPSG-BR/portfolio/blob/main/DESIGN.md): Sistema de design visual
+- [README.md](https://github.com/IvanPSG-BR/portfolio/blob/main/README.md): Visão geral do repositório
 
 ## Currículo
 
@@ -22,4 +22,4 @@ Base URL: https://ivanpsg.me/
 
 ## Código-fonte
 
-- [Repositório no GitHub](https://github.com/IvanPSG-BR/portfolio-suporte): Código do site (Astro, Tailwind CSS, Keystatic)
+- [Repositório no GitHub](https://github.com/IvanPSG-BR/portfolio): Código do site (Astro, Tailwind CSS, Keystatic)

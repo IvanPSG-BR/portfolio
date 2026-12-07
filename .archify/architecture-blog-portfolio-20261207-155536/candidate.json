@@ -2,15 +2,15 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Blog → LinkedIn: distribuição",
+    "title": "Portfólio: arquitetura geral",
     "locale": "pt-BR",
-    "output": ".archify/architecture-blog-linkedin-20261207-155536/blog-linkedin.html",
+    "output": ".archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.html",
     "quality_profile": "showcase",
     "repository": {
-      "url": "https://github.com/IvanPSG-BR/portfolio-suporte.git",
+      "url": "https://github.com/IvanPSG-BR/portfolio.git",
       "provider": "github",
-      "link_mode": "local-only",
-      "revision": "39d53442636bfa80ae5c322645d95e45fff41c99"
+      "link_mode": "web",
+      "revision": "4b250b0dfe464dc39bdc0d369f51b88fc64f8064"
     }
   },
   "layout": {
