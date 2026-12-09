@@ -9,10 +9,12 @@ web
 ## Stack
 
 **Site (Astro SSG):** TypeScript, Astro v7, Tailwind CSS v4, Keystatic (CMS
-file-based), MDX, Cloudflare Pages (hospedagem). Deno como runtime.
+file-based), MDX, Cloudflare Workers com assets estáticos (hospedagem). Deno
+como runtime.
 **Distribuição para redes (pipeline):** TypeScript/Deno em GitHub Actions,
-disparado por push na `main`, publicando via API do LinkedIn com OAuth 2.0.
-Sem coleta inbound: o blog é a fonte canônica e a distribuição é outbound.
+disparado por push na `main` e por `workflow_dispatch`, publicando via API do
+LinkedIn com OAuth 2.0. Sem coleta inbound: o blog é a fonte canônica e a
+distribuição é outbound.
 
 ## Users
 

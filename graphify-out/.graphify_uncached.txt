@@ -1,0 +1,17 @@
+/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md
+/root/projects/portfolio-suporte/.agents/DONE.md
+/root/projects/portfolio-suporte/.agents/TODO.md
+/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.html
+/root/projects/portfolio-suporte/AGENTS.md
+/root/projects/portfolio-suporte/ARCHITECTURE.md
+/root/projects/portfolio-suporte/DESIGN.md
+/root/projects/portfolio-suporte/PRODUCT.md
+/root/projects/portfolio-suporte/README.md
+/root/projects/portfolio-suporte/public/fonts/OFL-Merriweather.txt
+/root/projects/portfolio-suporte/public/llms.txt
+/root/projects/portfolio-suporte/public/robots.txt
+/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx
+/root/projects/portfolio-suporte/src/content/templates/blog.mdx
+/root/projects/portfolio-suporte/src/content/templates/homelab.mdx
+/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/visual-check/diagram-full.png
+/root/projects/portfolio-suporte/public/og-image.png
