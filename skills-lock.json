@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "ollaya-decisions": {
+      "source": "ollaya-dev/ollaya",
+      "commit": "cd1022e9580770cfd18f34ab4703510130d08250",
+      "sourceType": "github",
+      "skillPath": "skills/ollaya-decisions/SKILL.md",
+      "computedHash": "8256d07802651775310a75b958b0d2a31a573ea268aade54b2067474d04710bf"
+    },
+    "rtk": {
+      "source": "akillness/jeo-skills",
+      "commit": "1edd97fe004790fd4b41e70e31637c0e712d7376",
+      "sourceType": "github",
+      "skillPath": ".agent-skills/rtk/SKILL.md",
+      "computedHash": "9fe98b93c955cd63889ed455498b56161439db8471fbf52a5b48ae9c41eaa9e8"
+    }
+  }
+}

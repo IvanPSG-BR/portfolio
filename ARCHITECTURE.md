@@ -202,7 +202,7 @@ Como automatizei backups no meu homelab
 
 Rodar backup manual toda semana não escala.
 
-Implementei um script de rsync + cron (https://rsync.samba.org) que
+Implementei um script de rsync (https://rsync.samba.org) + cron que
 empacota os volumes e envia para o storage remoto.
 
 #homelab #backup #automação

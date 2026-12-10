@@ -4,6 +4,9 @@ Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas da In
 
 O blog é a **fonte canônica** de conteúdo e **distribui posts para redes sociais** (hoje, LinkedIn) quando o post está publicado e etiquetado para uma rede. Este README cobre visão rápida, comandos e o visual do sistema. A arquitetura técnica completa, escrita para consumo por agentes de IA, está em [ARCHITECTURE.md](./ARCHITECTURE.md).
 
+Documentos Referência (para humanos): [`.docs/`](.docs)
+Documentos Referência (para LLMs): [`.agents/`](.agents)
+
 ## Quick Start
 
 1. Clone o repositório.
@@ -158,8 +161,7 @@ Regras:
 
 ## Inbound → Outbound
 
-O modelo de "agregador" original (redes sociais → blog) foi substituído pelo
-modelo de distribuição (blog → redes sociais). Comparação:
+O modelo de "agregador" original (redes sociais → blog) foi substituído pelo modelo de distribuição (blog → redes sociais). Comparação:
 
 | Dimensão            | Antes (`INITIAL_CONTEXT.md`)        | Agora                                |
 | ------------------- | ----------------------------------- | ------------------------------------ |
@@ -171,5 +173,6 @@ modelo de distribuição (blog → redes sociais). Comparação:
 | Rascunho            | Autogerado, exige aprovação         | Autor escreve e troca `draft`        |
 | Limite operacional  | Servidor 24/7, APIs fechadas        | Runner efêmero, OAuth auditável      |
 
-Detalhes, decisões e roadmap: [ARCHITECTURE.md](./ARCHITECTURE.md).
-
+---
+IvanPSG © 2026
+Licença do Conteúdo: [`LICENSE_CONTENT`](LICENSE_CONTENT.md)
