@@ -1,0 +1,182 @@
+{
+  ".impeccable/config.json": {
+    "mtime": 1795649249.2920003,
+    "seen": 1795833744.285848,
+    "ast_hash": "5f54e0cfa82a4c33e4566f2b7eb455a0",
+    "semantic_hash": "5f54e0cfa82a4c33e4566f2b7eb455a0"
+  },
+  "astro.config.mjs": {
+    "mtime": 1795827520.360877,
+    "seen": 1795833744.2859125,
+    "ast_hash": "f64f371cb985d5631e57d47d4784ef7d",
+    "semantic_hash": "f64f371cb985d5631e57d47d4784ef7d"
+  },
+  "keystatic.config.ts": {
+    "mtime": 1795657831.7680008,
+    "seen": 1795833744.2859333,
+    "ast_hash": "27b0aac7b21fda36a97a3a3ee75f91cc",
+    "semantic_hash": "27b0aac7b21fda36a97a3a3ee75f91cc"
+  },
+  "package.json": {
+    "mtime": 1795829543.0568771,
+    "seen": 1795833744.28595,
+    "ast_hash": "20d303b7eca20c77f715e7f310b63cec",
+    "semantic_hash": "20d303b7eca20c77f715e7f310b63cec"
+  },
+  "src/components/Footer.astro": {
+    "mtime": 1795655837.8720007,
+    "seen": 1795833744.285971,
+    "ast_hash": "c833c1383b5c060394e2d86b49f38474",
+    "semantic_hash": "c833c1383b5c060394e2d86b49f38474"
+  },
+  "src/components/NavBar.astro": {
+    "mtime": 1795651919.3760006,
+    "seen": 1795833744.2859867,
+    "ast_hash": "ef04c9a9dce0e1921e4065310aa9d6dd",
+    "semantic_hash": "ef04c9a9dce0e1921e4065310aa9d6dd"
+  },
+  "src/components/Terminal.astro": {
+    "mtime": 1795651919.4360006,
+    "seen": 1795833744.286011,
+    "ast_hash": "52b5e93c8f8bb0163d3863319627d40b",
+    "semantic_hash": "52b5e93c8f8bb0163d3863319627d40b"
+  },
+  "src/content.config.ts": {
+    "mtime": 1795656325.912001,
+    "seen": 1795833744.2860272,
+    "ast_hash": "fe65047684c3d061c343aa5ad30aae6d",
+    "semantic_hash": "fe65047684c3d061c343aa5ad30aae6d"
+  },
+  "src/layouts/BaseLayout.astro": {
+    "mtime": 1795826953.740877,
+    "seen": 1795833744.2860436,
+    "ast_hash": "a03c4fa91bd475ddd88df23a35200601",
+    "semantic_hash": "a03c4fa91bd475ddd88df23a35200601"
+  },
+  "src/pages/blog/[slug].astro": {
+    "mtime": 1795829837.116877,
+    "seen": 1795833744.2860594,
+    "ast_hash": "1e1051dda65fa145e60b5cf78b3eddbc",
+    "semantic_hash": "1e1051dda65fa145e60b5cf78b3eddbc"
+  },
+  "src/pages/blog/index.astro": {
+    "mtime": 1795829895.120877,
+    "seen": 1795833744.2860785,
+    "ast_hash": "730b3cf2a3f4610274747eb7c65beda4",
+    "semantic_hash": "730b3cf2a3f4610274747eb7c65beda4"
+  },
+  "src/pages/eventos/[slug].astro": {
+    "mtime": 1795829908.428877,
+    "seen": 1795833744.2861576,
+    "ast_hash": "8e0df32acaa229bec3adddfc86198f18",
+    "semantic_hash": "8e0df32acaa229bec3adddfc86198f18"
+  },
+  "src/pages/eventos/index.astro": {
+    "mtime": 1795829911.2928772,
+    "seen": 1795833744.2861872,
+    "ast_hash": "6f297f2bb259e4bc610a3f5e57a932ba",
+    "semantic_hash": "6f297f2bb259e4bc610a3f5e57a932ba"
+  },
+  "src/pages/homelab/[slug].astro": {
+    "mtime": 1795829915.132877,
+    "seen": 1795833744.2862227,
+    "ast_hash": "7402ee2fb5f9cf08f55cf87742f8d1aa",
+    "semantic_hash": "7402ee2fb5f9cf08f55cf87742f8d1aa"
+  },
+  "src/pages/homelab/index.astro": {
+    "mtime": 1795829921.300877,
+    "seen": 1795833744.286252,
+    "ast_hash": "e345bfc76855952df7e30038cefc6f29",
+    "semantic_hash": "e345bfc76855952df7e30038cefc6f29"
+  },
+  "src/pages/index.astro": {
+    "mtime": 1795829818.524877,
+    "seen": 1795833744.2862787,
+    "ast_hash": "1dd36e3fa1d211f87a030f42ad182eeb",
+    "semantic_hash": "1dd36e3fa1d211f87a030f42ad182eeb"
+  },
+  "tsconfig.json": {
+    "mtime": 1795023053.0,
+    "seen": 1795833744.2863035,
+    "ast_hash": "1d3613ac08bdda17e2b82251613dbc21",
+    "semantic_hash": "1d3613ac08bdda17e2b82251613dbc21"
+  },
+  "AGENTS.md": {
+    "mtime": 1795657549.7840009,
+    "seen": 1795833744.286328,
+    "ast_hash": "b0355ce907d6f49207a233a1ffb3aae6",
+    "semantic_hash": "b0355ce907d6f49207a233a1ffb3aae6"
+  },
+  "DESIGN.md": {
+    "mtime": 1795827089.992877,
+    "seen": 1795833744.2863529,
+    "ast_hash": "882b60288de7e56a636b2d7d2398568d",
+    "semantic_hash": "882b60288de7e56a636b2d7d2398568d"
+  },
+  "PRODUCT.md": {
+    "mtime": 1795649032.0880003,
+    "seen": 1795833744.2863846,
+    "ast_hash": "bcb28a03ac63f3ee4c4a9ae0538516fd",
+    "semantic_hash": "bcb28a03ac63f3ee4c4a9ae0538516fd"
+  },
+  "public/fonts/OFL.txt": {
+    "mtime": 1795826875.3568769,
+    "seen": 1795833744.286418,
+    "ast_hash": "563d13575f813953c3151e1ecce3b76f",
+    "semantic_hash": "563d13575f813953c3151e1ecce3b76f"
+  },
+  "src/content/blog/agregador-por-que.mdx": {
+    "mtime": 1795656325.908001,
+    "seen": 1795833744.286445,
+    "ast_hash": "07c73cd10e037bf6fff4325ad28b6bdb",
+    "semantic_hash": "07c73cd10e037bf6fff4325ad28b6bdb"
+  },
+  "src/content/blog/instagram-bastidores.mdx": {
+    "mtime": 1795656326.0080009,
+    "seen": 1795833744.2864935,
+    "ast_hash": "42e69311566f0ee28fa5616a2cadf839",
+    "semantic_hash": "42e69311566f0ee28fa5616a2cadf839"
+  },
+  "src/content/blog/linkedin-primeiros-passos.mdx": {
+    "mtime": 1795656325.912001,
+    "seen": 1795833744.2865195,
+    "ast_hash": "2a3984f9defab0d94480100b5840ce6f",
+    "semantic_hash": "2a3984f9defab0d94480100b5840ce6f"
+  },
+  "src/content/eventos/extensao-inclusao-digital.mdx": {
+    "mtime": 1795656325.9000008,
+    "seen": 1795833744.286544,
+    "ast_hash": "f4fe09a93f30b01ddab67a2a273d7864",
+    "semantic_hash": "f4fe09a93f30b01ddab67a2a273d7864"
+  },
+  "src/content/eventos/seminario-seguranca.mdx": {
+    "mtime": 1795656325.8320007,
+    "seen": 1795833744.2865705,
+    "ast_hash": "0c07cf49e24d990c0261bd3e86585f16",
+    "semantic_hash": "0c07cf49e24d990c0261bd3e86585f16"
+  },
+  "src/content/homelab/agregador-social.mdx": {
+    "mtime": 1795655948.7320008,
+    "seen": 1795833744.2866054,
+    "ast_hash": "559d9a0155f32a470d02772258eeeba9",
+    "semantic_hash": "559d9a0155f32a470d02772258eeeba9"
+  },
+  "src/content/homelab/monitoramento.mdx": {
+    "mtime": 1795655948.820001,
+    "seen": 1795833744.286633,
+    "ast_hash": "a5743718784fff7160b60b3d17dd07a0",
+    "semantic_hash": "a5743718784fff7160b60b3d17dd07a0"
+  },
+  "src/content/homelab/servidor-de-midia.mdx": {
+    "mtime": 1795655948.764001,
+    "seen": 1795833744.286658,
+    "ast_hash": "362ae34d82eb7a29d21c75892a1148fc",
+    "semantic_hash": "362ae34d82eb7a29d21c75892a1148fc"
+  },
+  "public/curriculo.pdf": {
+    "mtime": 1794229221.0,
+    "seen": 1795833744.286683,
+    "ast_hash": "be926f6f2b504c45ea5b6e2d1f6f0f13",
+    "semantic_hash": "be926f6f2b504c45ea5b6e2d1f6f0f13"
+  }
+}

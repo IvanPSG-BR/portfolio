@@ -1,7 +1,12 @@
-# Tarefas Finalizadas (Histórico)
+# Histórico de Tarefas
 
-- ~~[ ] Alterar cor do contorno dos cards no hover do mouse de verde para
-  amarelo #1~~
+Visualização das tarefas finalizadas vindas de [PLAN](../.agents/PLAN.md) e de [TODO](../.agents/TODO.md)
+
+## Planos de Implementação
+
+## Tarefas Simples
+
+- ~~[ ] Alterar cor do contorno dos cards no hover do mouse de verde para amarelo #1~~
   `Detalhes: tudo verde, nada destaca. Como amarelo já é botão do currículo no Hero e os cards servem como "botões", amarelo parece apropriado`
   `IGNORADO: viola "The One Action Rule" do DESIGN.md — âmbar = 1 CTA/viewport. Cards não são CTA. Teal no hover de card sinaliza interatividade funcional corretamente.`
 - [x] Alterar botão de contatos que leva para o footer e não dá destaque algum

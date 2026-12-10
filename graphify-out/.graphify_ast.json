@@ -1,0 +1,3067 @@
+{
+  "nodes": [
+    {
+      "id": "github_workflows_deno_deploy",
+      "label": "deno-deploy.yml",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_on",
+      "label": "on",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_on_push",
+      "label": "push",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_push_branches",
+      "label": "branches",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_on_workflow_dispatch",
+      "label": "workflow_dispatch",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_env",
+      "label": "env",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_env_build_path",
+      "label": "BUILD_PATH",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_jobs",
+      "label": "jobs",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_jobs_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_build_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_build_runs_on",
+      "label": "runs-on",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_build_steps",
+      "label": "steps",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_steps_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_steps_uses",
+      "label": "uses",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_steps_id",
+      "label": "id",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_steps_run",
+      "label": "run",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_steps_with",
+      "label": "with",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L52",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_deno_version",
+      "label": "deno-version",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_steps_working_directory",
+      "label": "working-directory",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_path",
+      "label": "path",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L66",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_jobs_deploy",
+      "label": "deploy",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L68",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_deploy_needs",
+      "label": "needs",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_deploy_runs_on",
+      "label": "runs-on",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L70",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_deploy_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L71",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_deploy_environment",
+      "label": "environment",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_deploy_steps",
+      "label": "steps",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L73",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_apitoken",
+      "label": "apiToken",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L87",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_accountid",
+      "label": "accountId",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L89",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_wranglerversion",
+      "label": "wranglerVersion",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L90",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deno_deploy_with_command",
+      "label": "command",
+      "file_type": "code",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L91",
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_config",
+      "label": "astro.config.mjs",
+      "file_type": "code",
+      "source_file": "astro.config.mjs",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_config_serialize",
+      "label": "serialize()",
+      "file_type": "code",
+      "source_file": "astro.config.mjs",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "keystatic_config",
+      "label": "keystatic.config.ts",
+      "file_type": "code",
+      "source_file": "keystatic.config.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "package",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_type",
+      "label": "type",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_engines",
+      "label": "engines",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_engines_node",
+      "label": "node",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev",
+      "label": "dev",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev_bg",
+      "label": "dev:bg",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev_bg_stop",
+      "label": "dev:bg:stop",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev_bg_status",
+      "label": "dev:bg:status",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_dev_bg_logs",
+      "label": "dev:bg:logs",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_scripts_preview",
+      "label": "preview",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies",
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astrojs_markdown_satteri",
+      "label": "@astrojs/markdown-satteri@^0.4.10",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astrojs_markdown_satteri",
+      "label": "@astrojs/markdown-satteri",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astrojs_mdx",
+      "label": "@astrojs/mdx@^8.1.6",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astrojs_mdx",
+      "label": "@astrojs/mdx",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astrojs_sitemap",
+      "label": "@astrojs/sitemap@^3.7.6",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astrojs_sitemap",
+      "label": "@astrojs/sitemap",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_keystatic_astro",
+      "label": "@keystatic/astro@^6.0.0",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_keystatic_astro",
+      "label": "@keystatic/astro",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_keystatic_core",
+      "label": "@keystatic/core@^0.6.10",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_keystatic_core",
+      "label": "@keystatic/core",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_tailwindcss_vite",
+      "label": "@tailwindcss/vite@^4.3.5",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_tailwindcss_vite",
+      "label": "@tailwindcss/vite",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_astro",
+      "label": "astro@^7.4.13",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astro",
+      "label": "astro",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_dependencies_tailwindcss",
+      "label": "tailwindcss@^4.3.5",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_tailwindcss",
+      "label": "tailwindcss",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_devdependencies",
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_devdependencies_astrojs_check",
+      "label": "@astrojs/check@^0.9.12",
+      "file_type": "code",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astrojs_check",
+      "label": "@astrojs/check",
+      "file_type": "concept",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer",
+      "label": "Footer.astro",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer_year",
+      "label": "year",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer_email",
+      "label": "email",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer_linkedin",
+      "label": "linkedin",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer_instagram",
+      "label": "instagram",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_footer_contacts",
+      "label": "contacts",
+      "file_type": "code",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar",
+      "label": "NavBar.astro",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar_links",
+      "label": "links",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar_isactive",
+      "label": "isActive()",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar_toggle",
+      "label": "toggle",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L135",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar_drawer",
+      "label": "drawer",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L136",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar_iconopen",
+      "label": "iconOpen",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L137",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_components_navbar_iconclose",
+      "label": "iconClose",
+      "file_type": "code",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L138",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_content_config",
+      "label": "content.config.ts",
+      "file_type": "code",
+      "source_file": "src/content.config.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_content_config_homelab",
+      "label": "homelab",
+      "file_type": "code",
+      "source_file": "src/content.config.ts",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_content_config_eventos",
+      "label": "eventos",
+      "file_type": "code",
+      "source_file": "src/content.config.ts",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_content_config_blog",
+      "label": "blog",
+      "file_type": "code",
+      "source_file": "src/content.config.ts",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_content_config_collections",
+      "label": "collections",
+      "file_type": "code",
+      "source_file": "src/content.config.ts",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout",
+      "label": "BaseLayout.astro",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_breadcrumb",
+      "label": "Breadcrumb",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L4",
+      "metadata": {
+        "type_path": "Breadcrumb"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_props",
+      "label": "Props",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L9",
+      "metadata": {
+        "type_path": "Props"
+      },
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_linkedin",
+      "label": "linkedin",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_instagram",
+      "label": "instagram",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L40",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_email",
+      "label": "email",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_sameas",
+      "label": "sameAs",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_personschema",
+      "label": "personSchema",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_layouts_baselayout_websiteschema",
+      "label": "websiteSchema",
+      "file_type": "code",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L58",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_slug",
+      "label": "[slug].astro",
+      "file_type": "code",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_slug_getstaticpaths",
+      "label": "getStaticPaths()",
+      "file_type": "code",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_slug_sourcelabel",
+      "label": "sourceLabel",
+      "file_type": "code",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_slug_formatdate",
+      "label": "formatDate()",
+      "file_type": "code",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_slug_articleschema",
+      "label": "articleSchema",
+      "file_type": "code",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_slug_breadcrumbs",
+      "label": "breadcrumbs",
+      "file_type": "code",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_content",
+      "label": "astro:content",
+      "file_type": "code",
+      "source_file": "astro:content",
+      "confidence": "EXTRACTED",
+      "type": "module",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index",
+      "label": "index.astro",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_posts",
+      "label": "posts",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_tags",
+      "label": "tags",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_sourcelabel",
+      "label": "sourceLabel",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_formatdate",
+      "label": "formatDate()",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_breadcrumbs",
+      "label": "breadcrumbs",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_buttons",
+      "label": "buttons",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L131",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_cards",
+      "label": "cards",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L132",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_blog_index_apply",
+      "label": "apply()",
+      "file_type": "code",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L134",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_content",
+      "label": "astro:content",
+      "file_type": "code",
+      "source_file": "astro:content",
+      "confidence": "EXTRACTED",
+      "type": "module",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_slug",
+      "label": "[slug].astro",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_slug_getstaticpaths",
+      "label": "getStaticPaths()",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_slug_techarticleschema",
+      "label": "techArticleSchema",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_slug_breadcrumbs",
+      "label": "breadcrumbs",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_content",
+      "label": "astro:content",
+      "file_type": "code",
+      "source_file": "astro:content",
+      "confidence": "EXTRACTED",
+      "type": "module",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_index",
+      "label": "index.astro",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_index_cases",
+      "label": "cases",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_homelab_index_breadcrumbs",
+      "label": "breadcrumbs",
+      "file_type": "code",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_content",
+      "label": "astro:content",
+      "file_type": "code",
+      "source_file": "astro:content",
+      "confidence": "EXTRACTED",
+      "type": "module",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_index",
+      "label": "index.astro",
+      "file_type": "code",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_index_services",
+      "label": "services",
+      "file_type": "code",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "src_pages_index_surfaces",
+      "label": "surfaces",
+      "file_type": "code",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "astro_content",
+      "label": "astro:content",
+      "file_type": "code",
+      "source_file": "astro:content",
+      "confidence": "EXTRACTED",
+      "type": "module",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig",
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_extends",
+      "label": "extends",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "ref_astro_tsconfigs_strict",
+      "label": "astro/tsconfigs/strict",
+      "file_type": "concept",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_include",
+      "label": "include",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "tsconfig_exclude",
+      "label": "exclude",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "github_workflows_deno_deploy",
+      "target": "github_workflows_deno_deploy_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy",
+      "target": "github_workflows_deno_deploy_on",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_on",
+      "target": "github_workflows_deno_deploy_on_push",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_on_push",
+      "target": "github_workflows_deno_deploy_push_branches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_on",
+      "target": "github_workflows_deno_deploy_on_workflow_dispatch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy",
+      "target": "github_workflows_deno_deploy_env",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_env",
+      "target": "github_workflows_deno_deploy_env_build_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy",
+      "target": "github_workflows_deno_deploy_jobs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs",
+      "target": "github_workflows_deno_deploy_jobs_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_build",
+      "target": "github_workflows_deno_deploy_build_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_build",
+      "target": "github_workflows_deno_deploy_build_runs_on",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_build",
+      "target": "github_workflows_deno_deploy_build_steps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_id",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_run",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_with",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_deno_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_run",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_working_directory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_run",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_run",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_working_directory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_build_steps",
+      "target": "github_workflows_deno_deploy_steps_with",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs",
+      "target": "github_workflows_deno_deploy_jobs_deploy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_deploy",
+      "target": "github_workflows_deno_deploy_deploy_needs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_deploy",
+      "target": "github_workflows_deno_deploy_deploy_runs_on",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_deploy",
+      "target": "github_workflows_deno_deploy_deploy_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L71",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_deploy",
+      "target": "github_workflows_deno_deploy_deploy_environment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_jobs_deploy",
+      "target": "github_workflows_deno_deploy_deploy_steps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_with",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L79",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_id",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_deploy_steps",
+      "target": "github_workflows_deno_deploy_steps_with",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_apitoken",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_accountid",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_wranglerversion",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deno_deploy_steps_with",
+      "target": "github_workflows_deno_deploy_with_command",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deno-deploy.yml",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_astro",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_astrojs_sitemap",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_astrojs_mdx",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_keystatic_astro",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "ref_tailwindcss_vite",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "astro_config",
+      "target": "astro_config_serialize",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "astro.config.mjs",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "keystatic_config",
+      "target": "ref_keystatic_core",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "keystatic.config.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_type",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_engines",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_engines",
+      "target": "package_engines_node",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev_bg",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev_bg_stop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev_bg_status",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_dev_bg_logs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_build",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_scripts",
+      "target": "package_scripts_preview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_dependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astrojs_markdown_satteri",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astrojs_markdown_satteri",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_astrojs_markdown_satteri",
+      "target": "ref_astrojs_markdown_satteri",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astrojs_mdx",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astrojs_mdx",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_astrojs_mdx",
+      "target": "ref_astrojs_mdx",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astrojs_sitemap",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astrojs_sitemap",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_astrojs_sitemap",
+      "target": "ref_astrojs_sitemap",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_keystatic_astro",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_keystatic_astro",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_keystatic_astro",
+      "target": "ref_keystatic_astro",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_keystatic_core",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_keystatic_core",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_keystatic_core",
+      "target": "ref_keystatic_core",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_tailwindcss_vite",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_tailwindcss_vite",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_tailwindcss_vite",
+      "target": "ref_tailwindcss_vite",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_astro",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astro",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_astro",
+      "target": "ref_astro",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies",
+      "target": "package_dependencies_tailwindcss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_tailwindcss",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_dependencies_tailwindcss",
+      "target": "ref_tailwindcss",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "package_devdependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package_devdependencies",
+      "target": "package_devdependencies_astrojs_check",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "package",
+      "target": "ref_astrojs_check",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "package_devdependencies_astrojs_check",
+      "target": "ref_astrojs_check",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_footer_year",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_footer_email",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_footer_linkedin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_footer_instagram",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_footer",
+      "target": "src_components_footer_contacts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/Footer.astro",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_navbar",
+      "target": "src_components_navbar_links",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_navbar",
+      "target": "src_components_navbar_isactive",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_navbar",
+      "target": "src_components_navbar_toggle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_navbar",
+      "target": "src_components_navbar_drawer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_navbar",
+      "target": "src_components_navbar_iconopen",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_components_navbar",
+      "target": "src_components_navbar_iconclose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/NavBar.astro",
+      "source_location": "L138",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_content_config",
+      "target": "ref_astro_content",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content.config.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_content_config",
+      "target": "ref_astro",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content.config.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_content_config",
+      "target": "src_content_config_homelab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content.config.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_content_config",
+      "target": "src_content_config_eventos",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content.config.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_content_config",
+      "target": "src_content_config_blog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content.config.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_content_config",
+      "target": "src_content_config_collections",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/content.config.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_styles_global",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_breadcrumb",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_props",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_linkedin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_instagram",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_email",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_sameas",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_personschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_layouts_baselayout_websiteschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_layouts_baselayout",
+      "target": "src_styles_global",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/layouts/BaseLayout.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "ref_astro_content",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_pages_blog_slug_getstaticpaths",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_pages_blog_slug_sourcelabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_pages_blog_slug_formatdate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_pages_blog_slug_articleschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_pages_blog_slug_breadcrumbs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_slug",
+      "target": "astro_content",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "ref_astro_content",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_posts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_tags",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_sourcelabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_formatdate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_breadcrumbs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_buttons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_cards",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_apply",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_pages_blog_index_apply",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_blog_index",
+      "target": "astro_content",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/blog/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "ref_astro_content",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_pages_homelab_slug_getstaticpaths",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_pages_homelab_slug_techarticleschema",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_pages_homelab_slug_breadcrumbs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_slug",
+      "target": "astro_content",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/[slug].astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "ref_astro_content",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_pages_homelab_index_cases",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_pages_homelab_index_breadcrumbs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_homelab_index",
+      "target": "astro_content",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/homelab/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "ref_astro_content",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_pages_index_services",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_pages_index_surfaces",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_layouts_baselayout",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_navbar",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "src_components_footer",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "src_pages_index",
+      "target": "astro_content",
+      "relation": "imports_from",
+      "confidence": "EXTRACTED",
+      "source_file": "src/pages/index.astro",
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_extends",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "ref_astro_tsconfigs_strict",
+      "relation": "extends",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_include",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "tsconfig",
+      "target": "tsconfig_exclude",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tsconfig.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.browser-check.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.delivery.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.finalize-summary.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.finalize.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/candidate.json",
+    "/root/projects/portfolio-suporte/.impeccable/config.json"
+  ],
+  "extracted_sources": [
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.browser-check.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.delivery.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.finalize-summary.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.finalize.json",
+    "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/candidate.json",
+    "/root/projects/portfolio-suporte/.github/workflows/deno-deploy.yml",
+    "/root/projects/portfolio-suporte/.impeccable/config.json",
+    "/root/projects/portfolio-suporte/astro.config.mjs",
+    "/root/projects/portfolio-suporte/keystatic.config.ts",
+    "/root/projects/portfolio-suporte/package.json",
+    "/root/projects/portfolio-suporte/src/components/Footer.astro",
+    "/root/projects/portfolio-suporte/src/components/NavBar.astro",
+    "/root/projects/portfolio-suporte/src/content.config.ts",
+    "/root/projects/portfolio-suporte/src/layouts/BaseLayout.astro",
+    "/root/projects/portfolio-suporte/src/pages/blog/[slug].astro",
+    "/root/projects/portfolio-suporte/src/pages/blog/index.astro",
+    "/root/projects/portfolio-suporte/src/pages/homelab/[slug].astro",
+    "/root/projects/portfolio-suporte/src/pages/homelab/index.astro",
+    "/root/projects/portfolio-suporte/src/pages/index.astro",
+    "/root/projects/portfolio-suporte/tsconfig.json"
+  ]
+}

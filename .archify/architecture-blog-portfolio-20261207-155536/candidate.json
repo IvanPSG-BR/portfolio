@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Portfólio: arquitetura geral",
+    "locale": "pt-BR",
+    "output": ".archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/IvanPSG-BR/portfolio.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "4b250b0dfe464dc39bdc0d369f51b88fc64f8064"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "author",
+      "type": "external",
+      "label": "Autor",
+      "sublabel": "escreve e publica",
+      "tag": "humano",
+      "icon": "person",
+      "sources": [
+        { "path": "README.md", "line": 33, "end_line": 35 },
+        { "path": "ARCHITECTURE.md", "line": 78, "end_line": 89 }
+      ]
+    },
+    {
+      "id": "keystatic",
+      "type": "frontend",
+      "label": "Keystatic",
+      "sublabel": "CMS local-first · modo dev",
+      "tag": "file-based",
+      "icon": "frontend",
+      "sources": [
+        { "path": "keystatic.config.ts", "line": 1, "end_line": 19 },
+        { "path": "astro.config.mjs", "line": 8, "end_line": 14 }
+      ]
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "Repositório Git",
+      "sublabel": "MDX versionado · main",
+      "tag": "fonte canônica",
+      "icon": "database",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 20, "end_line": 23 },
+        { "path": "src/content.config.ts", "line": 33, "end_line": 45 },
+        { "path": "README.md", "line": 33, "end_line": 35 }
+      ]
+    },
+    {
+      "id": "actions",
+      "type": "cloud",
+      "label": "GitHub Actions",
+      "sublabel": "push main · runner efêmero",
+      "tag": "CI/CD",
+      "icon": "cloud",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 38, "end_line": 49 },
+        { "path": ".github/workflows/deno-deploy.yml", "line": 1, "end_line": 11 }
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "Motor de distribuição",
+      "sublabel": "diff · gate · conversão · retry",
+      "tag": "distribute.ts",
+      "icon": "backend",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 38, "end_line": 49 },
+        { "path": "ARCHITECTURE.md", "line": 273, "end_line": 283 },
+        { "path": "ARCHITECTURE.md", "line": 308, "end_line": 312 }
+      ]
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "Adaptador LinkedIn",
+      "sublabel": "serialize + publish",
+      "tag": "DistributorAdapter",
+      "icon": "backend",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 237, "end_line": 269 },
+        { "path": "ARCHITECTURE.md", "line": 51, "end_line": 71 }
+      ]
+    },
+    {
+      "id": "linkedin",
+      "type": "external",
+      "label": "LinkedIn Posts API",
+      "sublabel": "POST /rest/posts · OAuth 2.0",
+      "tag": "w_member_social",
+      "icon": "external",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 51, "end_line": 71 },
+        { "path": "ARCHITECTURE.md", "line": 408, "end_line": 420 }
+      ]
+    },
+    {
+      "id": "index",
+      "type": "database",
+      "label": "Índice de distribuição",
+      "sublabel": ".distribution.json · versionado",
+      "tag": "idempotência",
+      "icon": "database",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 118, "end_line": 132 },
+        { "path": "ARCHITECTURE.md", "line": 386, "end_line": 404 }
+      ]
+    },
+    {
+      "id": "notify",
+      "type": "external",
+      "label": "Notificação por e-mail",
+      "sublabel": "SMTP · falha/sucesso",
+      "tag": "observabilidade",
+      "icon": "external",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 298, "end_line": 306 },
+        { "path": "ARCHITECTURE.md", "line": 408, "end_line": 413 }
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "cloud",
+      "label": "Cloudflare Pages",
+      "sublabel": "Astro SSG · CDN global",
+      "tag": "site estático",
+      "icon": "cloud",
+      "sources": [
+        { "path": "ARCHITECTURE.md", "line": 30, "end_line": 36 },
+        { "path": "README.md", "line": 66, "end_line": 72 }
+      ]
+    },
+    {
+      "id": "visitors",
+      "type": "external",
+      "label": "Visitantes",
+      "sublabel": "navegador · HTTPS",
+      "tag": "público",
+      "icon": "person",
+      "sources": [
+        { "path": "README.md", "line": 3, "end_line": 5 },
+        { "path": "src/pages/index.astro", "line": 31, "end_line": 50 }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Authoring local · Keystatic",
+      "wraps": ["keystatic"],
+      "pad": 14
+    },
+    {
+      "kind": "region",
+      "label": "GitHub · fonte canônica + execução",
+      "wraps": ["repo", "actions", "engine", "adapter", "index"],
+      "pad": 22
+    },
+    {
+      "kind": "security-group",
+      "label": "Secrets injetados no runner",
+      "wraps": ["actions", "engine", "adapter"],
+      "pad": 12
+    },
+    {
+      "kind": "region",
+      "label": "Cloudflare edge",
+      "wraps": ["pages"],
+      "pad": 14
+    }
+  ],
+  "connections": [
+    {
+      "id": "author-writes",
+      "from": "author",
+      "to": "keystatic",
+      "label": "escreve post",
+      "variant": "emphasis"
+    },
+    {
+      "id": "keystatic-commits",
+      "from": "keystatic",
+      "to": "repo",
+      "label": "MDX + commit"
+    },
+    {
+      "id": "repo-push-actions",
+      "from": "repo",
+      "to": "actions",
+      "label": "push main",
+      "variant": "emphasis"
+    },
+    {
+      "id": "repo-push-pages",
+      "from": "repo",
+      "to": "pages",
+      "label": "push main · independente",
+      "variant": "dashed"
+    },
+    {
+      "id": "pages-serve",
+      "from": "pages",
+      "to": "visitors",
+      "label": "HTTPS"
+    },
+    {
+      "id": "actions-run",
+      "from": "actions",
+      "to": "engine",
+      "label": "job Deno"
+    },
+    {
+      "id": "engine-gate",
+      "from": "engine",
+      "to": "adapter",
+      "label": "gate: draft=false + tag",
+      "variant": "security"
+    },
+    {
+      "id": "adapter-post",
+      "from": "adapter",
+      "to": "linkedin",
+      "label": "POST /rest/posts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "engine-index",
+      "from": "engine",
+      "to": "index",
+      "label": "lê/pula · grava ref"
+    },
+    {
+      "id": "actions-report",
+      "from": "actions",
+      "to": "notify",
+      "label": "step summary + e-mail",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Fluxo e gate",
+      "items": [
+        "Autor escreve no Keystatic ou edita MDX; o commit na main é o gatilho.",
+        "O mesmo push dispara site e distribuição em paralelo, sem dependência.",
+        "Diff → gate (draft: false E tag de rede) → conversão → adaptador.",
+        "Sucesso grava postId/URL no índice; re-execuação não duplica."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Resiliência e idempotência",
+      "items": [
+        "3 tentativas com backoff 10s/60s/300s; 429 respeita Retry-After.",
+        "4xx de conteúdo e 403 são terminais; 401 renova uma vez; 5xx é retry.",
+        "Índice versionado é a fonte de idempotência; workflow_dispatch re-executa por slug.",
+        "Texto validado contra 3.000 caracteres antes do POST, sem truncamento."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Credenciais e observabilidade",
+      "items": [
+        "Access token de 60 dias nos GitHub Secrets; refresh opcional só com MDP.",
+        "Escopo mínimo w_member_social; author via /v2/userinfo (openid).",
+        "Headers Linkedin-Version e X-Restli-Protocol-Version fixados no adaptador.",
+        "Log JSON, step summary e e-mail; publish só na main, sem endpoint aberto."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Estado atual vs. alvo",
+      "items": [
+        "Pipeline é projeto no ARCHITECTURE.md: distribute.yml e src/distribution ainda não estão no HEAD.",
+        "Deploy atual usa deno-deploy.yml + Wrangler no Cloudflare Workers; alvo documenta Pages.",
+        "Schema atual mantém source e draft default false; alvo remove source e usa draft default true."
+      ]
+    }
+  ]
+}

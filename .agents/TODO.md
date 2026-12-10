@@ -1,4 +1,4 @@
-# Lista de Tarefas Imediatas
+# Lista de Tarefas Simples
 
 - [ ] Redesenhar página `/homelab` e página dos serviços presentes nela #9
       `Detalhes: *IGNORAR*, explicarei com calma posteriormente`

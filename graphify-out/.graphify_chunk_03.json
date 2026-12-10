@@ -1,0 +1,541 @@
+{
+  "nodes": [
+    {
+      "id": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "label": "Acesso remoto (VPN) — homelab case study",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "lines 1-32",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Serviços nasceram para rede local; acessá-los de fora exigia abrir portas no roteador ou expor cada aplicação — solução frágil e difícil de auditar. Optou-se por túnel WireGuard com chave por dispositivo e escopo mínimo."
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_wireguard",
+      "label": "WireGuard",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter stack; Processo item 1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_tunel_vpn",
+      "label": "Túnel VPN",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "summary; Contexto; Processo item 1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_linux",
+      "label": "Linux",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter stack",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_docker",
+      "label": "Docker",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter stack; Processo item 1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_autenticacao_por_chave",
+      "label": "Autenticação por chave por dispositivo",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "summary; Processo item 2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_regras_de_firewall",
+      "label": "Regras de firewall do túnel",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Processo item 3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_nat_ip_dinamico",
+      "label": "Estabilidade do túnel atrás de NAT e IP dinâmico",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Desafios",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_escopo_minimo",
+      "label": "Escopo mínimo da VPN",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "summary; Desafios; Processo item 3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_homelab_acesso_remoto_status_operacional",
+      "label": "Status operacional do serviço",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter status",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_blog_template_blog",
+      "label": "Template de conteúdo blog",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "lines 1-11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_blog_frontmatter_schema",
+      "label": "Frontmatter do blog (title, summary, publishedAt, draft, pinned, tags)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "lines 2-8",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_blog_campo_type",
+      "label": "Campo type pós-MVP (explicativo | comparativo | relato | tutorial)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "line 8",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Determina a estrutura textual do post; fora do escopo do MVP, quando o blog não tem estrutura textual fixa."
+    },
+    {
+      "id": "src_content_templates_blog_corpo_livre",
+      "label": "Corpo livre do post de blog",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "line 11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "No MVP o blog não tem estrutura textual fixa; o campo type definirá o template de seções pós-MVP."
+    },
+    {
+      "id": "src_content_templates_homelab_template_homelab",
+      "label": "Template de conteúdo homelab",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "lines 1-23",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_homelab_frontmatter_schema",
+      "label": "Frontmatter do homelab (title, summary, stack, status, publishedAt, order)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "lines 2-7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_homelab_estrutura_de_secoes",
+      "label": "Estrutura de seções do case study (Necessidade, Implementação, Desafios, Aprendizado)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "lines 10-23",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_homelab_campo_stack",
+      "label": "Campo stack de tecnologias",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "line 4",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_homelab_campo_status",
+      "label": "Campo status (operacional)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "line 5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "src_content_templates_homelab_campo_order",
+      "label": "Campo order de ordenação",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "line 7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_homelab_acesso_remoto_wireguard",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter stack; Processo item 1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_wireguard",
+      "target": "src_content_homelab_acesso_remoto_tunel_vpn",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "summary; Processo item 1",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_homelab_acesso_remoto_tunel_vpn",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "title; summary",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_docker",
+      "target": "src_content_homelab_acesso_remoto_wireguard",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Processo item 1 (subida do WireGuard em container)",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_homelab_acesso_remoto_linux",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter stack",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_homelab_acesso_remoto_autenticacao_por_chave",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "summary; Processo item 2",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_autenticacao_por_chave",
+      "target": "src_content_homelab_acesso_remoto_escopo_minimo",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "summary; Processo item 2",
+      "weight": 0.75
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_homelab_acesso_remoto_regras_de_firewall",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Processo item 3",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_regras_de_firewall",
+      "target": "src_content_homelab_acesso_remoto_escopo_minimo",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Processo item 3; Desafios",
+      "weight": 0.85
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_tunel_vpn",
+      "target": "src_content_homelab_acesso_remoto_nat_ip_dinamico",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Desafios",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_homelab_acesso_remoto_status_operacional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter status",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_templates_homelab_estrutura_de_secoes",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "Contexto/Processo/Desafios/Aprendizado sections",
+      "weight": 0.85
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "target": "src_content_templates_homelab_frontmatter_schema",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter lines 1-9",
+      "weight": 0.85
+    },
+    {
+      "source": "src_content_homelab_acesso_remoto_status_operacional",
+      "target": "src_content_templates_homelab_campo_status",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx",
+      "source_location": "frontmatter status: operacional",
+      "weight": 0.95
+    },
+    {
+      "source": "src_content_templates_blog_template_blog",
+      "target": "src_content_templates_blog_frontmatter_schema",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "lines 2-8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_blog_template_blog",
+      "target": "src_content_templates_blog_campo_type",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "line 8",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_blog_template_blog",
+      "target": "src_content_templates_blog_corpo_livre",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "line 11",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_blog_campo_type",
+      "target": "src_content_templates_blog_corpo_livre",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "line 11 comment",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_homelab_template_homelab",
+      "target": "src_content_templates_homelab_frontmatter_schema",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "lines 2-7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_homelab_template_homelab",
+      "target": "src_content_templates_homelab_estrutura_de_secoes",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "lines 10-23",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_homelab_frontmatter_schema",
+      "target": "src_content_templates_homelab_campo_stack",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "line 4",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_homelab_frontmatter_schema",
+      "target": "src_content_templates_homelab_campo_status",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "line 5",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_homelab_frontmatter_schema",
+      "target": "src_content_templates_homelab_campo_order",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "line 7",
+      "weight": 1.0
+    },
+    {
+      "source": "src_content_templates_blog_frontmatter_schema",
+      "target": "src_content_templates_homelab_frontmatter_schema",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "frontmatter blocks share title, summary, publishedAt",
+      "weight": 0.75
+    },
+    {
+      "source": "src_content_templates_blog_template_blog",
+      "target": "src_content_templates_homelab_template_homelab",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx",
+      "source_location": "sibling template files with frontmatter + free body",
+      "weight": 0.75
+    },
+    {
+      "source": "src_content_templates_homelab_estrutura_de_secoes",
+      "target": "src_content_homelab_acesso_remoto_acesso_remoto_vpn",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx",
+      "source_location": "section outline mirrors article headings (Contexto vs Necessidade)",
+      "weight": 0.65
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "acesso_remoto_vpn_stack",
+      "label": "Stack e práticas do serviço de acesso remoto",
+      "nodes": [
+        "src_content_homelab_acesso_remoto_wireguard",
+        "src_content_homelab_acesso_remoto_docker",
+        "src_content_homelab_acesso_remoto_autenticacao_por_chave",
+        "src_content_homelab_acesso_remoto_regras_de_firewall",
+        "src_content_homelab_acesso_remoto_tunel_vpn"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx"
+    },
+    {
+      "id": "homelab_case_study_schema",
+      "label": "Contrato do case study homelab (frontmatter + seções)",
+      "nodes": [
+        "src_content_templates_homelab_frontmatter_schema",
+        "src_content_templates_homelab_campo_stack",
+        "src_content_templates_homelab_campo_status",
+        "src_content_templates_homelab_campo_order",
+        "src_content_templates_homelab_estrutura_de_secoes"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx"
+    },
+    {
+      "id": "blog_post_schema",
+      "label": "Contrato do post de blog (frontmatter + corpo livre)",
+      "nodes": [
+        "src_content_templates_blog_frontmatter_schema",
+        "src_content_templates_blog_campo_type",
+        "src_content_templates_blog_corpo_livre"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/src/content/templates/blog.mdx"
+    }
+  ],
+  "input_tokens": 2100,
+  "output_tokens": 2600,
+  "coverage": {
+    "/root/projects/portfolio-suporte/src/content/homelab/acesso-remoto.mdx": 32,
+    "/root/projects/portfolio-suporte/src/content/templates/blog.mdx": 11,
+    "/root/projects/portfolio-suporte/src/content/templates/homelab.mdx": 23
+  }
+}

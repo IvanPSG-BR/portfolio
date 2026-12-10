@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ee6e31da-f265-4a13-9998-cb2683943deb",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/candidate.json",
+  "output": "/root/projects/portfolio-suporte/.archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.html",
+  "specification": {
+    "sha256": "4bcb8ac7d33ea51823b14abdba78e3656114728d163a45e6c8c06e66c68aea98",
+    "bytes": 8367
+  },
+  "artifact": {
+    "sha256": "5f2d356417bc8d55652bda3b59f9847dbbb5b120823e5fc9c067c5cdf7ec9da8",
+    "bytes": 967480
+  }
+}

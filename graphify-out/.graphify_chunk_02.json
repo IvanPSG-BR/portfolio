@@ -1,0 +1,878 @@
+{
+  "nodes": [
+    {
+      "id": "_agents_commit_policy_commit_policy",
+      "label": "Política de Commit",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_no_push_without_permission",
+      "label": "Nunca executar git push sem permissão explícita do usuário",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_commit_confirmation_prompt",
+      "label": "Perguntar ao final da implementação: A) implementar mais algo ou B) realizar commit",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_staged_and_untracked_review",
+      "label": "Verificação das mudanças via git: primeiro staged, depois não-staged",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_gitignore_exclusion",
+      "label": "Excluir do commit tudo que estiver no .gitignore",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_mvp_commit_message_template",
+      "label": "Modelo de mensagem de commit MVPvX.X.X com resumo em 1 frase e lista de entregas",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_rebranding_portfolio_ivanpsg",
+      "label": "Rebranding de suporte.ivanpsg para portfolio.ivanpsg (MVPv1.0.1)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_commit_policy_node_env_dev_prod",
+      "label": "Padronização de NODE_ENV como dev/prod",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_completed_tasks_history",
+      "label": "Tarefas Finalizadas (Histórico)",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_one_action_rule",
+      "label": "The One Action Rule — âmbar reservado para 1 CTA por viewport; cards não são CTA, então hover teal sinaliza interatividade funcional e a mudança de contorno verde→amarelo foi ignorada",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_contacts_button_footer",
+      "label": "Botão de contatos reescrito para destacar contatos (footer era pequeno e com links cinza)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_external_links_new_tab",
+      "label": "Links externos e PDF do currículo abrem em nova aba",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_ivanpsg_typographic_identity",
+      "label": "Identidade tipográfica forte IvanPSG no header substituindo ivanpsg.me",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_navbar_scroll_follow",
+      "label": "Navbar segue a rolagem da página",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_mobile_contacts_button_layout",
+      "label": "Ajuste do botão Contatos da Navbar no mobile",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_events_route_removal",
+      "label": "Remoção da rota /eventos e integração dos eventos ao Blog com tag própria",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_homelab_status_color",
+      "label": "Status Experimental/Operacional dos serviços em /homelab em amarelo",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_blog_pinned_post_treatment",
+      "label": "Post fixado do blog: ícone de pino amarelo no lugar de Fixado e card maior para destaque",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_blog_multi_tag_filter",
+      "label": "Filtro de tags do blog com seleção múltipla (união) ou nenhuma, removendo a tag Todos",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_done_blog_card_origin_tag",
+      "label": "Origem do post fixada como primeira tag do card em /blog, removendo origem do topo",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_todo_immediate_tasks",
+      "label": "Lista de Tarefas Imediatas",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_todo_homelab_page_redesign",
+      "label": "Redesenhar página /homelab e páginas dos serviços (issue #9)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_todo_explore_home_content",
+      "label": "Alterar conteúdo de Explore na tela inicial (issue #16)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_agents_todo_favicon_icon",
+      "label": "Pensar no ícone favicon e implementá-lo (issue #17)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_llms_llms_txt",
+      "label": "llms.txt — guia do site para LLMs e crawlers de IA",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "source_url": "https://ivanpsg.me/",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_llms_ivan_psg_portfolio",
+      "label": "Ivan PSG — Suporte & Infraestrutura (portfólio pessoal de Ivan Pedro Sampaio Gonçalves)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "source_url": "https://ivanpsg.me/",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_llms_homelab_surface",
+      "label": "Superfície Homelab — cases técnicos de infraestrutura real (contexto, processo, desafios)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "source_url": "https://ivanpsg.me/homelab",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_llms_blog_surface",
+      "label": "Superfície Blog — feed unificado de posts originais e conteúdo agregado de redes sociais",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "source_url": "https://ivanpsg.me/blog",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_llms_curriculum_pdf",
+      "label": "Currículo em PDF (https://ivanpsg.me/curriculo.pdf)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "source_url": "https://ivanpsg.me/curriculo.pdf",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_llms_astro_tailwind_keystatic_stack",
+      "label": "Stack do site: Astro, Tailwind CSS e Keystatic",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "source_url": "https://github.com/IvanPSG-BR/portfolio",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_robots_robots_txt",
+      "label": "robots.txt — permissão total de rastreamento",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/public/robots.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_robots_sitemap_index",
+      "label": "Sitemap https://ivanpsg.me/sitemap-index.xml",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/robots.txt",
+      "source_location": null,
+      "source_url": "https://ivanpsg.me/sitemap-index.xml",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "public_fonts_ofl_sil_open_font_license",
+      "label": "SIL Open Font License 1.1 (fontes do Vercel / basement.studio)",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/public/fonts/OFL.txt",
+      "source_location": null,
+      "source_url": "http://scripts.sil.org/OFL",
+      "captured_at": null,
+      "author": "Vercel, in collaboration with basement.studio",
+      "contributor": null
+    },
+    {
+      "id": "public_fonts_ofl_merriweather_sil_open_font_license",
+      "label": "SIL Open Font License 1.1 (Merriweather Project Authors)",
+      "file_type": "document",
+      "source_file": "/root/projects/portfolio-suporte/public/fonts/OFL-Merriweather.txt",
+      "source_location": null,
+      "source_url": "https://openfontlicense.org",
+      "captured_at": null,
+      "author": "The Merriweather Project Authors",
+      "contributor": null
+    },
+    {
+      "id": "public_fonts_ofl_merriweather_merriweather_font_family",
+      "label": "Família tipográfica Merriweather (Reserved Font Name)",
+      "file_type": "concept",
+      "source_file": "/root/projects/portfolio-suporte/public/fonts/OFL-Merriweather.txt",
+      "source_location": null,
+      "source_url": "https://github.com/EbenSorkin/Merriweather4",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "_agents_commit_policy_commit_policy",
+      "target": "_agents_commit_policy_no_push_without_permission",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_commit_policy",
+      "target": "_agents_commit_policy_commit_confirmation_prompt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_commit_policy",
+      "target": "_agents_commit_policy_staged_and_untracked_review",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_staged_and_untracked_review",
+      "target": "_agents_commit_policy_gitignore_exclusion",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_commit_policy",
+      "target": "_agents_commit_policy_mvp_commit_message_template",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_mvp_commit_message_template",
+      "target": "_agents_commit_policy_rebranding_portfolio_ivanpsg",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_rebranding_portfolio_ivanpsg",
+      "target": "_agents_commit_policy_node_env_dev_prod",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_commit_policy_no_push_without_permission",
+      "target": "_agents_commit_policy_commit_confirmation_prompt",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_one_action_rule",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_contacts_button_footer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_external_links_new_tab",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_ivanpsg_typographic_identity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_navbar_scroll_follow",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_mobile_contacts_button_layout",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_events_route_removal",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_homelab_status_color",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_blog_pinned_post_treatment",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_blog_multi_tag_filter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_completed_tasks_history",
+      "target": "_agents_done_blog_card_origin_tag",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_done_one_action_rule",
+      "target": "_agents_done_blog_pinned_post_treatment",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "_agents_done_events_route_removal",
+      "target": "_agents_done_blog_card_origin_tag",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "_agents_done_blog_multi_tag_filter",
+      "target": "_agents_done_blog_card_origin_tag",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "_agents_todo_immediate_tasks",
+      "target": "_agents_todo_homelab_page_redesign",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_todo_immediate_tasks",
+      "target": "_agents_todo_explore_home_content",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_todo_immediate_tasks",
+      "target": "_agents_todo_favicon_icon",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_agents_todo_immediate_tasks",
+      "target": "_agents_done_completed_tasks_history",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "_agents_todo_homelab_page_redesign",
+      "target": "_agents_done_homelab_status_color",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "public_llms_llms_txt",
+      "target": "public_llms_ivan_psg_portfolio",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_llms_llms_txt",
+      "target": "public_llms_homelab_surface",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_llms_llms_txt",
+      "target": "public_llms_blog_surface",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_llms_llms_txt",
+      "target": "public_llms_curriculum_pdf",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_llms_llms_txt",
+      "target": "public_llms_astro_tailwind_keystatic_stack",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_llms_ivan_psg_portfolio",
+      "target": "public_llms_homelab_surface",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "public_llms_blog_surface",
+      "target": "public_llms_astro_tailwind_keystatic_stack",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "public_robots_robots_txt",
+      "target": "public_robots_sitemap_index",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/robots.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_robots_sitemap_index",
+      "target": "public_llms_ivan_psg_portfolio",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/public/robots.txt",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "public_llms_llms_txt",
+      "target": "public_robots_robots_txt",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "public_robots_robots_txt",
+      "target": "public_llms_ivan_psg_portfolio",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "/root/projects/portfolio-suporte/public/robots.txt",
+      "source_location": null,
+      "weight": 0.6
+    },
+    {
+      "source": "public_fonts_ofl_merriweather_merriweather_font_family",
+      "target": "public_fonts_ofl_merriweather_sil_open_font_license",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/public/fonts/OFL-Merriweather.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "public_fonts_ofl_sil_open_font_license",
+      "target": "public_fonts_ofl_merriweather_sil_open_font_license",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/root/projects/portfolio-suporte/public/fonts/OFL.txt",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "public_fonts_ofl_merriweather_merriweather_font_family",
+      "target": "public_llms_astro_tailwind_keystatic_stack",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "/root/projects/portfolio-suporte/public/fonts/OFL-Merriweather.txt",
+      "source_location": null,
+      "weight": 0.6
+    },
+    {
+      "source": "_agents_done_ivanpsg_typographic_identity",
+      "target": "public_llms_ivan_psg_portfolio",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "_agents_todo_homelab_page_redesign",
+      "target": "public_llms_homelab_surface",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/TODO.md",
+      "source_location": null,
+      "weight": 0.8
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "commit_workflow_safety_protocol",
+      "label": "Protocolo de segurança do fluxo de commit",
+      "nodes": [
+        "_agents_commit_policy_commit_policy",
+        "_agents_commit_policy_no_push_without_permission",
+        "_agents_commit_policy_staged_and_untracked_review",
+        "_agents_commit_policy_gitignore_exclusion",
+        "_agents_commit_policy_commit_confirmation_prompt"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md"
+    },
+    {
+      "id": "blog_ux_consolidation",
+      "label": "Consolidação de UX do Blog (tags, pino, origem, eventos)",
+      "nodes": [
+        "_agents_done_blog_multi_tag_filter",
+        "_agents_done_blog_pinned_post_treatment",
+        "_agents_done_blog_card_origin_tag",
+        "_agents_done_events_route_removal",
+        "_agents_done_one_action_rule"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/.agents/DONE.md"
+    },
+    {
+      "id": "crawler_and_llm_discoverability",
+      "label": "Descoberta por crawlers e LLMs (llms.txt, robots.txt, sitemap)",
+      "nodes": [
+        "public_llms_llms_txt",
+        "public_robots_robots_txt",
+        "public_robots_sitemap_index",
+        "public_llms_ivan_psg_portfolio"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "/root/projects/portfolio-suporte/public/llms.txt"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "coverage": {
+    "/root/projects/portfolio-suporte/.agents/COMMIT_POLICY.md": 36,
+    "/root/projects/portfolio-suporte/.agents/DONE.md": 38,
+    "/root/projects/portfolio-suporte/.agents/TODO.md": 6,
+    "/root/projects/portfolio-suporte/public/llms.txt": 25,
+    "/root/projects/portfolio-suporte/public/robots.txt": 4,
+    "/root/projects/portfolio-suporte/public/fonts/OFL.txt": 92,
+    "/root/projects/portfolio-suporte/public/fonts/OFL-Merriweather.txt": 93
+  }
+}
