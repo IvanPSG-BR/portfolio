@@ -1,0 +1,93 @@
+name: Distribuição para Redes Sociais
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/content/blog/*.mdx"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug do post para redistribuir (vazio = varredura completa)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: delivery-main
+  cancel-in-progress: false
+
+jobs:
+  delivery:
+    # Publica só a partir da main, inclusive em workflow_dispatch (§9).
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2.0.4
+        with:
+          deno-version: "2.9.8"
+
+      - name: Install dependencies
+        run: deno install
+
+      - name: Type check
+        run: deno check src/content-delivery/delivery.ts
+
+      - name: Test
+        run: deno test --allow-read --allow-write --allow-env src/content-delivery/
+
+      - name: Build site (HTML renderizado)
+        run: deno run build
+        env:
+          PUBLIC_DOMAIN: ivanpsg.me
+
+      - name: Delivery
+        id: delivery
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_API_BASE: https://api.linkedin.com
+          PUBLIC_DOMAIN: ivanpsg.me
+          SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ vars.DISTRIBUTION_DRY_RUN || 'false' }}
+          RETRY_DELAYS_MS: "10000,60000,300000"
+        run: |
+          deno run \
+            --allow-net \
+            --allow-read \
+            --allow-write \
+            --allow-env \
+            src/content-delivery/delivery.ts
+
+      - name: Upload content-delivery index
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-delivery-index
+          path: src/content/blog/.content-delivery.json
+          if-no-files-found: ignore
+
+      # Mantém a idempotência entre runs. Roda mesmo se algum post falhar,
+      # porque o índice pode ter sido atualizado por publicações anteriores.
+      # Só toca em .content-delivery.json. Desative com a variável
+      # DISTRIBUTION_AUTO_COMMIT=false.
+      - name: Commit content-delivery index
+        if: always() && vars.DISTRIBUTION_AUTO_COMMIT != 'false'
+        run: |
+          if git diff --quiet -- src/content/blog/.content-delivery.json; then
+            echo "Índice sem alterações."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog/.content-delivery.json
+          git commit -m "chore(content-delivery): registra distribuição [skip ci]"
+          git push
