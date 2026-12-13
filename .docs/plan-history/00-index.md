@@ -1,8 +1,10 @@
 # Histórico de Tarefas
 
-Visualização das tarefas finalizadas vindas de [PLAN](../.agents/PLAN.md) e de [TODO](../.agents/TODO.md)
+Visualização das tarefas simples (usuário/agentes) e planos de implementação finalizados.
 
 ## Planos de Implementação
+
+- [Distribuição de Posts](./01-post-delivery.md)
 
 ## Tarefas Simples
 

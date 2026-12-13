@@ -12,8 +12,9 @@ quando atendem simultaneamente a três condições: estão publicados
 (`draft: false`), não são placeholders (`placeholder` ausente ou `false`) e
 carregam uma tag de rede (ex.: `linkedin`).
 
-A distribuição roda em GitHub Actions, disparada por push na branch `main`
-(e manualmente via `workflow_dispatch`).
+A distribuição roda em GitHub Actions, disparada depois que o deploy da
+`main` conclui com sucesso (`workflow_run`) e, manualmente, via
+`workflow_dispatch`.
 Não existe coleta inbound. O agregador original — cron no homelab monitorando
 redes via scraping — foi abandonado por limitações técnicas externas: APIs
 fechadas e scraping instável de LinkedIn/Instagram não sustentam consumo
@@ -39,8 +40,9 @@ pipeline de distribuição; a única interface entre os dois é o repositório G
 
 ### 2.2 Pipeline de distribuição
 
-[Workflow de distribuição](.github/workflows/delivery.yml), disparado por
-push na `main` e, manualmente, por `workflow_dispatch` com `slug` opcional.
+[Workflow de distribuição](.github/workflows/delivery.yml), disparado depois
+que o deploy da `main` conclui com sucesso (`workflow_run`) e, manualmente,
+por `workflow_dispatch` com `slug` opcional.
 Seis etapas: (1) varrer todos os posts de `src/content/blog/` e aplicar o
 gate de cada um (§3.3); (2) pular os já registrados no índice (§3.4, §6.4);
 (3) converter o HTML renderizado do post para o formato da rede (§4);
@@ -49,8 +51,8 @@ estruturado e step summary (notificação por e-mail: pós-MVP);
 (6) registrar a distribuição (§3.4).
 
 A detecção é por varredura completa, não por diff de commits: é idempotente,
-funciona igual em `push` e `workflow_dispatch`, e não depende do histórico do
-Git. O custo de ler poucos arquivos MDX é desprezível.
+funciona igual em `workflow_run` e `workflow_dispatch`, e não depende do
+histórico do Git. O custo de ler poucos arquivos MDX é desprezível.
 
 O script roda em Deno no runner e lê o frontmatter dos MDX diretamente, sem
 depender do schema do Astro. O build do Astro é usado apenas para produzir o
@@ -91,24 +93,24 @@ distribuído; serve para preparação e revisão. Com `draft: false`, entra no
 próximo deploy do site e fica elegível à distribuição, ainda condicionado à
 tag de rede (§3.3).
 
-O default desejado do schema é `draft: true`: publicar é ato intencional, e
-um post recém-criado nasce como rascunho. O schema atual ainda usa
-`default(false)`; a correção é Fase 3 (§10). O pipeline não depende disso: lê
-o frontmatter bruto dos MDX e exige `draft === false` estrito, então um post
-sem `draft` explícito nunca é distribuído, qualquer que seja o default do
-schema. A transição é sempre deliberada pelo autor, que troca o campo (no
-Keystatic ou na edição direta) e commita na `main`. O push na `main` é o
-marco de publicação para o site e para a rede ao mesmo tempo.
+O schema exige `draft` explícito (`z.boolean()`), sem default: publicar é ato
+intencional, e omitir o campo quebra o build. O pipeline lê o frontmatter
+bruto dos MDX e exige `draft === false` estrito, então um post sem `draft`
+explícito nunca é distribuído. A transição é sempre deliberada pelo autor,
+que troca o campo (no Keystatic ou na edição direta) e mergeia o PR na
+`main`. O merge na `main` é o marco de publicação para o site; a rede recebe
+o post depois que o deploy do site conclui.
 
 ### 3.2 Gatilho
 
-Push na `main`, seja merge de PR ou push direto, é o gatilho normal. O mesmo
-push dispara, em paralelo e de forma independente, o deploy no Cloudflare
-Workers (post aparece no site) e o workflow `delivery.yml` (post vai para as
-redes etiquetadas). `workflow_dispatch` cobre a re-execução manual (ex.: após
+O merge do PR na `main` dispara o deploy no Cloudflare Workers. O workflow
+`delivery.yml` roda depois, via `workflow_run`, somente quando o deploy
+conclui com sucesso; o post entra no site antes de ir para as redes
+etiquetadas. `workflow_dispatch` cobre a re-execução manual (ex.: após
 renovar o token), sempre a partir da `main`.
-Um nunca bloqueia o outro: se a distribuição falhar, o post já está publicado
-no site, e falha de rede social jamais atrasa ou derruba o blog.
+A distribuição não bloqueia o site: se ela falhar, o post já está
+publicado; falha de rede social jamais atrasa ou derruba o blog. O inverso é
+intencional: deploy vermelho não publica na rede.
 
 ### 3.3 Gate de disparo (três condições)
 
@@ -145,11 +147,13 @@ Alternativas descartadas: PR automático do bot alterando o frontmatter
 re-dispara o workflow (loop), infla a história do Git e colide com edição
 simultânea do autor; guardar só em logs do Actions perde a consulta futura
 (ex.: badge "Também no LinkedIn" no template) e expira com os runs. O índice
-versionado fica fora do watch do workflow (o `paths` só observa `*.mdx`),
-então atualizá-lo não re-dispara nada: sem loop, idempotente e auditável. O
-workflow commita o índice com `[skip ci]` (quando o commit automático está
-ligado) e sempre o publica como artifact; nenhum dos dois re-dispara a
-distribuição nem o deploy.
+é atualizado por um PR de branch do bot (job `index-pr`), nunca por push
+direto na `main`. O `deno-deploy.yml` ignora o índice via `paths-ignore`,
+então o merge desse PR não re-dispara o deploy; como o `delivery.yml` só roda
+depois de um deploy, o merge do índice também não re-dispara a
+distribuição: sem loop, idempotente e auditável. O índice é sempre
+publicado como artifact, mesmo em falha, para recuperação manual. O
+`[skip ci]` foi removido; o GitHub Actions não o honra.
 
 ## 4. Conversão (HTML renderizado → LinkedIn)
 
@@ -351,9 +355,10 @@ necessário sem duplicar publicações.
 ### D1 — GitHub Actions, não homelab, como motor de distribuição
 
 O plano original (inbound) previa cron no homelab; era preciso um executor
-para o outbound. A decisão foi rodar a distribuição como workflow no Actions,
-disparado no push da `main`. Alternativas: homelab exigiria um daemon
-observando o próprio repo para acionar o que já é nativo do Git, camada extra
+para o outbound. A decisão foi rodar a distribuição como workflow no
+Actions, disparado depois que o deploy da `main` conclui com sucesso.
+Alternativas: homelab exigiria um daemon observando o próprio repo para
+acionar o que já é nativo do Git, camada extra
 sem ganho; Cloudflare Worker via deploy hook é viável, mas tira os logs do
 GitHub, onde o Actions já documenta a automação publicamente. Consequência:
 elimina servidor intermediário e superfície de credenciais fora do GitHub, e
@@ -379,14 +384,15 @@ caminho mínimo para validar a cadeia inteira (gatilho, varredura, conversão,
 OAuth, publicação, log) sem misturar complexidade de formatação. Long-form
 fica adiado.
 
-### D4 — Push na `main` como gatilho
+### D4 — Deploy concluído como gatilho
 
 Alternativas eram polling do repositório ou webhook do Keystatic. O workflow
-dispara com `on.push` na `main` e com `workflow_dispatch` manual. Keystatic é
-local-first e não emite evento para fora, e polling retardaria o que o Git já
-entrega no instante do push.
-Consequência: publicação no site e distribuição na rede compartilham o mesmo
-evento-gatilho, mas permanecem independentes (§3.2).
+dispara com `workflow_run` do deploy da `main` concluído com sucesso e com
+`workflow_dispatch` manual. Keystatic é local-first e não emite evento para
+fora, e polling retardaria o que o Git já entrega no instante do push.
+Consequência: a distribuição só começa quando o post já está no ar; o
+merge na `main` continua sendo o evento de publicação do site, mas a rede
+não é disparada em paralelo (§3.2).
 
 ### D5 — Access token de 60 dias no MVP, refresh só com MDP
 
@@ -409,20 +415,17 @@ mudar o contrato nem o workflow.
 *Exemplo*:
 
 ```ts
-// src/content.config.ts — collection blog (estado alvo; notas abaixo)
+// src/content.config.ts — collection blog
 const blogSchema = z.object({
   title: z.string(),
   summary: z.string(),
   publishedAt: z.coerce.date(),
-  // Alvo: default(true). O schema atual usa default(false); a correção é
-  // Fase 3 (§10). O pipeline não depende deste schema: lê o frontmatter bruto
-  // e exige `draft === false` estrito.
-  draft: z.boolean().default(true),
+  draft: z.boolean(), // obrigatório: publicar é ato intencional
   pinned: z.boolean().default(false),    // post fixado na timeline
   placeholder: z.boolean().default(false), // demonstração; nunca distribui
   tags: z.array(z.string()).default([]), // tematicas + distribuicao (§5)
   // O campo `source` ainda existe no schema atual; a remoção é Fase 3
-  // (Apendice A), junto da correção do default de `draft`.
+  // (Apendice A).
 });
 ```
 
@@ -462,8 +465,9 @@ Escopo OAuth do token: `w_member_social` para publicar, mais `openid` (e
 obsoleto e não é usado, e `r_member_social` — que leria posts do membro — é
 restrito a usuários aprovados e desnecessário aqui.
 
-O workflow só dispara em `push` na `main` e em `workflow_dispatch`; PRs de
-fork não o acionam, e Secrets não são expostos a `pull_request` de terceiros.
+O workflow só dispara após deploy bem-sucedido da `main` (`workflow_run`) e
+em `workflow_dispatch`; PRs de fork não o acionam, e Secrets não são expostos
+a `pull_request` de terceiros.
 
 Gates de segurança: `publish` só roda na `main`, nunca em branch de edição
 nem em PR aberto; `draft: false` + `placeholder` diferente de `true` + tag de
@@ -493,7 +497,7 @@ em posts com mídia.
 Fase 3 (MVP): badge de distribuição no site, usando `.content-delivery.json` para
 renderizar "Também no LinkedIn" (link) na página do post, fechando o ciclo
 entre as duas superfícies. Inclui a limpeza do schema: remoção do campo
-`source` e correção do default de `draft` para `true`.
+`source`. O `draft` já é obrigatório e explícito desde o MVP.
 
 Fase 4 (pós-MVP): tipos de post com estruturas textuais diferentes. Campo
 `type` no frontmatter do blog (enum como `explicativo`, `comparativo`,
@@ -523,8 +527,8 @@ o que monitorar.
 Consequências no código, como transição necessária. O campo `source` com
 enum `original`, `linkedin` e `instagram` (`src/content.config.ts`) perde
 sentido porque tudo passa a ser original. Ele **ainda existe no código** e
-só será removido na Fase 3 (§10), junto da correção do default de `draft` e
-da adaptação dos badges; o pipeline não o lê. Os posts de blog existentes
+só será removido na Fase 3 (§10), junto da adaptação dos badges; o pipeline
+não o lê. Os posts de blog existentes
 hoje são placeholders de demonstração do modelo antigo, não conteúdo real:
 serão descartados e substituídos por conteúdo real sob esta arquitetura, sem
 migração. O trecho de `sourceLabel` em `src/pages/blog/index.astro` e

@@ -152,12 +152,29 @@ async function run(): Promise<RunResult> {
   const rows: SummaryRow[] = [];
   let failed = false;
 
-  if (!eligible.length) {
+  // Só entra no fluxo o que ainda não foi entregue. Isso evita exigir token
+  // e chamar health() em runs causados por edição de post já publicado.
+  const pending = eligible
+    .map((post) => ({
+      ...post,
+      redes: post.redes.filter((rede) => {
+        if (!isDelivered(index, post.slug, rede)) return true;
+        log("info", "skip", {
+          slug: post.slug,
+          rede,
+          reason: "já distribuído",
+        });
+        return false;
+      }),
+    }))
+    .filter((post) => post.redes.length > 0);
+
+  if (!pending.length) {
     log("info", "nothing_to_do", {});
     return { rows, failed };
   }
 
-  const redesEmUso = [...new Set(eligible.flatMap((post) => post.redes))];
+  const redesEmUso = [...new Set(pending.flatMap((post) => post.redes))];
 
   if (!dryRun) {
     if (!token) {
@@ -181,7 +198,7 @@ async function run(): Promise<RunResult> {
     }
   }
 
-  for (const { slug, data, redes } of eligible) {
+  for (const { slug, data, redes } of pending) {
     const htmlPath = `${DIST_BLOG_DIR}/${slug}/index.html`;
     let html: string;
 
@@ -235,17 +252,6 @@ async function run(): Promise<RunResult> {
             rede,
             status: "🧪 dry-run",
             detail: `${outputPath} (${text.length} chars)`,
-          });
-          continue;
-        }
-
-        if (isDelivered(index, slug, rede)) {
-          log("info", "skip", { slug, rede, reason: "já distribuído" });
-          rows.push({
-            slug,
-            rede,
-            status: "⏭️ já distribuído",
-            detail: "—",
           });
           continue;
         }
