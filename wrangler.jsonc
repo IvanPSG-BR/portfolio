@@ -8,7 +8,7 @@
     },
     "routes": [
         {
-            "pattern": "portfolio.ivanpsg.me",
+            "pattern": "ivanpsg.me",
             "custom_domain": true
         }
     ]

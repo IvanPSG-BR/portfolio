@@ -1,6 +1,10 @@
-# Lista de Tarefas Simples
+# Lista de Tarefas Simples (Agentes)
 
-- [ ] Redesenhar página `/homelab` e página dos serviços presentes nela #9
-      `Detalhes: *IGNORAR*, explicarei com calma posteriormente`
-- [ ] Alterar o conteúdo de "Explore" na tela inicial #16
-- [ ] Pensar no ícone favicon e implementá-lo #17
+**GLOSSÁRIO:**
+
+- #{n} = identificação numérica
+- !EN = explicação do usuário necessária
+
+---
+- [ ] Alterar o conteúdo de "Explore" na tela inicial !EN #1
+- [ ] Criar página 404 real (`src/pages/404.astro`) para o `not_found_handling: "404-page"` do `wrangler.jsonc` #2

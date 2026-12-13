@@ -35,7 +35,8 @@ flowchart TD
     A([✍️ Autor escreve no Keystatic]) --> B[📝 MDX no repositório]
     B --> C[🚀 Push/merge na main ou dispatch]
     C --> D[🌐 Deploy do site]
-    C --> E[⚙️ Workflow delivery.yml]
+    D -->|sucesso| E[⚙️ Workflow delivery.yml]
+    C -.->|dispatch manual| E
 
     D --> F[🖥️ Site online com o post]
 
@@ -68,7 +69,7 @@ flowchart TD
     class R,S error
 ```
 
-O site e o pipeline são **independentes**: o deploy do blog nunca espera a distribuição. Falha de rede social não derruba o site.
+O deploy do blog nunca espera a distribuição, mas a distribuição só começa depois que o deploy conclui com sucesso. Falha de rede social não derruba o site.
 
 ### Componentes
 
@@ -117,27 +118,25 @@ sequenceDiagram
     participant API as 🔗 LinkedIn API
     participant Mail as 📧 E-mail — pós-MVP
 
-    Autor->>Git: commit na main<br/>(draft: false + tag linkedin)
+    Autor->>Git: merge na main<br/>(draft: false + tag linkedin)
 
-    par Deploy do site
-        Git-->>Site: deploy SSG
-        Note over Site: post online
-    and Distribuição
-        Git->>+Actions: push na main ou workflow_dispatch
-        Actions->>Actions: varredura de src/content/blog/*.mdx
-        Actions->>Actions: gate: draft, placeholder e tag
+    Git-->>Site: deploy SSG
+    Note over Site: post online
+    Site-->>Git: deploy concluído com sucesso
+    Git->>+Actions: workflow_run (ou dispatch manual)
+    Actions->>Actions: varredura de src/content/blog/*.mdx
+    Actions->>Actions: gate: draft, placeholder e tag
 
-        alt Post não elegível ou já distribuído
-            Actions-->>Git: ignora/pula (sem POST)
-        else Post elegível e ainda não distribuído
-            Actions->>Actions: build Astro + achatar HTML
-            Actions->>+API: POST /rest/posts<br/>(commentary, author, headers)
-            API-->>-Actions: 201 Created<br/>x-restli-id
-            Actions->>Git: commita .content-delivery.json<br/>[skip ci]
-            Actions->>Actions: step summary
-        end
-        Actions-->>-Git: fim do run
+    alt Post não elegível ou já distribuído
+        Actions-->>Git: ignora/pula (sem POST)
+    else Post elegível e ainda não distribuído
+        Actions->>Actions: build Astro + achatar HTML
+        Actions->>+API: POST /rest/posts<br/>(commentary, author, headers)
+        API-->>-Actions: 201 Created<br/>x-restli-id
+        Actions->>Git: PR do .content-delivery.json
+        Actions->>Actions: step summary
     end
+    Actions-->>-Git: fim do run
 
     opt Falha persistente após retries — pós-MVP
         Actions->>Mail: notificação de falha
@@ -167,7 +166,7 @@ O modelo de "agregador" original (redes sociais → blog) foi substituído pelo 
 | ------------------- | ----------------------------------- | ------------------------------------ |
 | Direção do fluxo    | Redes → blog (agregar)              | Blog → redes (distribuir)            |
 | Fonte canônica      | Incerta (conteúdo nascia fora)      | Blog (única origem)                  |
-| Executor            | Homelab (cron + webhook)            | GitHub Actions (push `main` + dispatch) |
+| Executor            | Homelab (cron + webhook)            | GitHub Actions (deploy verde + dispatch) |
 | Relação com a rede  | Destino: recebia conteúdo           | Origem: envia conteúdo (atualmenteLinkedIn)|
 | Papel das tags      | Origem (`#linkedin` = veio de lá)   | Rota + tema (`#linkedin` = vai p/ lá)|
 | Rascunho            | Autogerado, exige aprovação         | Autor escreve e troca `draft`        |

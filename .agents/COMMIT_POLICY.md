@@ -27,9 +27,9 @@ Modelo
 Exemplo prático:
 
 ```
-`MVPv1.0.1:` rebranding para portfolio.ivanpsg e padronização de ambiente
-- Renomeia identidade de `suporte.ivanpsg` para `portfolio.ivanpsg` (NavBar, Footer, home e DESIGN.md)
-- PRODUCT.md: domínio definido como `portfolio.ivanpsg.me` e referência ao DESIGN.md
+`MVPv1.0.1:` rebranding para ivanpsg.me e padronização de ambiente
+- Renomeia identidade de `suporte.ivanpsg` para `ivanpsg.me` (NavBar, Footer, home e DESIGN.md)
+- PRODUCT.md: domínio definido como `ivanpsg.me` e referência ao DESIGN.md
 - NODE_ENV padronizado como `dev`/`prod` (`.env.example` e `astro.config.mjs`)
 - AGENTS.md: skill `rtk` obrigatória e seção de referências
 - Adiciona `.agents/COMMIT_POLICY.md` (política de commit)

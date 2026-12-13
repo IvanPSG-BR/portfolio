@@ -1,0 +1,158 @@
+name: Distribuição para Redes Sociais
+
+on:
+  workflow_run:
+    workflows: ["Deploy Astro site to Cloudflare Workers"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Slug do post a processar (vazio = todos os pendentes)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: delivery-main
+  cancel-in-progress: false
+
+jobs:
+  delivery:
+    if: >
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    environment: "Portfolio Suporte"
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 1
+
+      - name: Setup Deno
+        uses: denoland/setup-deno@v2.0.4
+        with:
+          deno-version: "2.9.8"
+
+      - name: Install dependencies
+        run: deno install
+
+      - name: Type check
+        run: deno check src/content-delivery/delivery.ts
+
+      - name: Test
+        run: deno test --allow-read --allow-write --allow-env src/content-delivery/
+
+      - name: Build site (HTML renderizado)
+        run: deno run build
+        env:
+          PUBLIC_DOMAIN: ivanpsg.me
+
+      - name: Delivery
+        id: delivery
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_API_BASE: https://api.linkedin.com
+          PUBLIC_DOMAIN: ivanpsg.me
+          SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ vars.DISTRIBUTION_DRY_RUN || 'false' }}
+          RETRY_DELAYS_MS: "10000,60000,300000"
+        run: |
+          deno run \
+            --allow-net \
+            --allow-read \
+            --allow-write \
+            --allow-env \
+            src/content-delivery/delivery.ts
+
+      - name: Upload content-delivery index
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: content-delivery-index
+          path: src/content/blog/.content-delivery.json
+          if-no-files-found: ignore
+          include-hidden-files: true
+
+  index-pr:
+    needs: delivery
+    if: >
+      always() &&
+      (needs.delivery.result == 'success' || needs.delivery.result == 'failure') &&
+      vars.DISTRIBUTION_AUTO_COMMIT != 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Download index artifact
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: content-delivery-index
+          path: /tmp/content-delivery-index
+
+      - name: Create index PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          INDEX="src/content/blog/.content-delivery.json"
+          ARTIFACT_INDEX="$(find /tmp/content-delivery-index -name .content-delivery.json -print -quit 2>/dev/null || true)"
+
+          if [ -z "$ARTIFACT_INDEX" ]; then
+            echo "Artifact do índice não encontrado; nada a fazer."
+            exit 0
+          fi
+
+          cp "$ARTIFACT_INDEX" "$INDEX"
+
+          if git diff --quiet -- "$INDEX"; then
+            echo "Índice sem alterações."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BRANCH="chore/content-delivery-index-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git checkout -B "$BRANCH"
+          git add "$INDEX"
+          git commit -m "chore(content-delivery): registra distribuição"
+
+          # Mantém o PR mergeável se a main avançou depois do deploy. Rebase
+          # aqui é só no branch do bot; não faz push na main.
+          git fetch origin main
+          if ! git rebase origin/main; then
+            echo "::error::Conflito ao rebasear o índice sobre a main. Use o artifact content-delivery-index e resolva manualmente."
+            exit 1
+          fi
+
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+          BODY=$(printf '%s\n\n%s\n' \
+            "Índice de distribuição atualizado pelo run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}." \
+            "**Merge antes do próximo deploy** para evitar republicação de posts já entregues.")
+
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(content-delivery): registra distribuição" \
+            --body "$BODY"

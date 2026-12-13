@@ -38,7 +38,7 @@ const blog = defineCollection({
     publishedAt: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     source: z.enum(["original", "linkedin", "instagram"]).default("original"),
-    draft: z.boolean().default(false),
+    draft: z.boolean(),
     pinned: z.boolean().default(false),
     placeholder: z.boolean().default(false),
   }),
