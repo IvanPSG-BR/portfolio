@@ -34,3 +34,17 @@ Exemplo prático:
 - AGENTS.md: skill `rtk` obrigatória e seção de referências
 - Adiciona `.agents/COMMIT_POLICY.md` (política de commit)
 ```
+
+### Escrita de Conteúdo
+
+Modelo
+
+```
+`content-writing:` rascunho sobre [title]. Link: https://ivanpsg.me/blog/[slug]
+```
+
+Exemplo prático:
+
+```
+`content-writing:` rascunho sobre Gerenciamento de serviços em servidor Termux. Link: https://ivanpsg.me/blog/gerenciamento-de-servicos
+```
