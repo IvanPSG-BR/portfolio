@@ -2,11 +2,10 @@
 
 1. **NUNCA** executar `git push` sem permissão explícita do usuário, apenas
    `git commit -m`
-2. **SEMPRE** perguntar no final da mensagem de uma implementação se o usuário
-   quer A. Implementar mais algo; B. realizar o commit das alterações
-3. **SEMPRE** verificar as mudanças através do git, começando pelo que estiver
+2. **SEMPRE** verificar as mudanças através do git, começando pelo que estiver
    `staged` e depois checando o que ainda não está, sempre exluindo da mensagem
    de commit o que estiver no [gitignore](../.gitignore)
+3. **NÃO** inclua o bump de versão no `package.json` dentre os bullet-points da mensagem de commit
 
 ---
 
