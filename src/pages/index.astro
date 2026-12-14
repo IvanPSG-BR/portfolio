@@ -3,6 +3,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import NavBar from "../components/NavBar.astro";
 import Footer from "../components/Footer.astro";
 import { getCollection } from "astro:content";
+import {
+  CURRENT_COMPANY,
+  EDUCATION,
+  FULL_NAME,
+  LOGOTYPE,
+  REGION,
+} from "../data.ts";
 
 const services = (await getCollection("homelab"))
   .sort(
@@ -26,10 +33,20 @@ const surfaces = [
       "Feed unificado de posts originais, eventos e conteúdo agregado das redes sociais.",
   },
 ];
+
+const education = EDUCATION.map((item) =>
+  `${item.level} em ${item.degree} (${item.inProgress ? "cursando" : "finalizado"})`
+).join(" · ");
+
+const heroMeta = [
+  REGION,
+  education,
+  CURRENT_COMPANY && `Atualmente na ${CURRENT_COMPANY}`,
+].filter(Boolean).join(" · ");
 ---
 
 <BaseLayout
-  title="Ivan PSG — Suporte & Infraestrutura"
+  title={`${LOGOTYPE} — Suporte & Infraestrutura`}
   description="Serviços usados no dia-a-dia e documentados como casos de estudo."
 >
   <NavBar />
@@ -42,11 +59,14 @@ const surfaces = [
             Suporte & Infraestrutura
           </p>
           <h1 class="mt-6 text-display text-balance md:text-left">
-            Ivan Pedro Sampaio Gonçalves
+            {FULL_NAME}
           </h1>
           <p class="mt-8 max-w-[60ch] text-body-lg text-ink-secondary">
-            Homelab, cases técnicos e automação — construídos e documentados por
-            Ivan Pedro, graduando em Sistemas de Informação.
+            Homelab, cases técnicos e automação — construídos e documentados por {FULL_NAME}.
+          </p>
+
+          <p class="mt-6 font-mono text-label uppercase text-ink-muted">
+            {heroMeta}
           </p>
 
           <div class="mt-12 flex flex-wrap gap-4">

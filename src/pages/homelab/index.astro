@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavBar from "../../components/NavBar.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
+import { LOGOTYPE } from "../../data.ts";
 
 const cases = (await getCollection("homelab")).sort(
   (a, b) =>
@@ -17,7 +18,7 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="Homelab — Ivan PSG"
+  title={`Homelab — ${LOGOTYPE}`}
   description="Serviços reais documentados como case studies: contexto, processo e desafios."
   breadcrumbs={breadcrumbs}
 >

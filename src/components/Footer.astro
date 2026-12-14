@@ -1,17 +1,13 @@
 ---
+import { CONTACTS, DOMAINS, FULL_NAME } from "../data.ts";
+
 const year = new Date().getFullYear();
 
-const email = import.meta.env.USER_EMAIL as string | undefined;
-const linkedin = import.meta.env.USER_LINKEDIN as string | undefined;
-const instagram = import.meta.env.USER_INSTAGRAM as string | undefined;
-
 const contacts = [
-  email && { label: "Email", href: `mailto:${email}` },
-  linkedin && { label: "LinkedIn", href: linkedin },
-  instagram && { label: "Instagram", href: instagram },
-].filter((contact): contact is { label: string; href: string } =>
-  Boolean(contact),
-);
+  { label: "Email", href: `mailto:${CONTACTS.email}` },
+  { label: "LinkedIn", href: CONTACTS.linkedin },
+  { label: "WhatsApp", href: `https://wa.me/${CONTACTS.whatsapp}` },
+];
 ---
 
 <footer id="contatos" class="mt-24 border-t border-line">
@@ -34,7 +30,7 @@ const contacts = [
     </ul>
 
     <p class="mt-8 text-body text-ink-muted">
-      © {year} · Ivan Pedro Sampaio Gonçalves · ivanpsg.me
+      © {year} · {FULL_NAME} · {DOMAINS[0]}
     </p>
   </div>
 </footer>

@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavBar from "../../components/NavBar.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection, render } from "astro:content";
+import { DOMAINS, FULL_NAME } from "../../data.ts";
 
 export async function getStaticPaths() {
   const entries = await getCollection("homelab");
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 
-const siteUrl = Astro.site?.href ?? "https://ivanpsg.me/";
+const siteUrl = Astro.site?.href ?? `https://${DOMAINS[0]}/`;
 
 const techArticleSchema = {
   "@context": "https://schema.org",
@@ -34,12 +35,12 @@ const techArticleSchema = {
     : {}),
   author: {
     "@type": "Person",
-    name: "Ivan Pedro Sampaio Gonçalves",
+    name: FULL_NAME,
     url: siteUrl,
   },
   publisher: {
     "@type": "Person",
-    name: "Ivan Pedro Sampaio Gonçalves",
+    name: FULL_NAME,
     url: siteUrl,
   },
   mainEntityOfPage: {

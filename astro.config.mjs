@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 
+import { DOMAINS } from "./src/data.ts";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import keystatic from "@keystatic/astro";
@@ -10,8 +11,7 @@ import tailwindcss from "@tailwindcss/vite";
 const isBuild = process.env.NODE_ENV === "prod" ||
   process.argv.includes("build");
 
-const domain = import.meta.env.PUBLIC_DOMAIN;
-const baseUrl = domain ? `https://${domain}` : "https://ivanpsg.me";
+const baseUrl = `https://${DOMAINS[0]}`;
 
 export default defineConfig({
   site: baseUrl,

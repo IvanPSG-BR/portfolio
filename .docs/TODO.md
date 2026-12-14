@@ -2,8 +2,6 @@
 
 ## PRIORITÁRIOS (Max 3)
 
-- [ ] Criar um `src/data.ts` para pôr os valores que atualmente se encontram como variáveis de ambiente secretas sem haver necessidade real. PS: lembrar de incluir o arquivo à [Licença de Conteúdo](LICENSE_CONTENT.md) #19
-
 ---
 - [ ] Redesenhar página `/homelab` e página dos serviços presentes nela #9
 - [ ] Pensar no ícone favicon e implementá-lo #16

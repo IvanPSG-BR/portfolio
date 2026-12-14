@@ -7,6 +7,7 @@ O **conteúdo** não é. © 2026 IvanPSG, todos os direitos reservados. Isso inc
 - os posts e textos do blog (`src/content/blog/`);
 - os cases do servidor (`src/content/homelab`);
 - o currículo e os textos sobre o Ivan (`public/curriculo.pdf`, `src/pages/index.astro`);
+- todos os dados únicos de Ivan (`src/data.ts`)
 
 Pode citar trechos curtos com link para o post original em https://ivanpsg.me. Não pode republicar os textos ou as fotos, nem pôr no ar uma cópia do site com o conteúdo do IvanPSG.
 
