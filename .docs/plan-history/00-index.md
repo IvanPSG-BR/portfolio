@@ -43,3 +43,4 @@ Visualização das tarefas simples (usuário/agentes) e planos de implementaçã
 - [x] Avaliar possibilidade de deixar tags e título do card do post em `/blog`
       de cores diferentes (talvez título em branco) #15
       `Detalhes: Incômodo pessoal que, novamente, tem relação com "tudo em cor de destaque, nada destaca"`
+- [X] Criar um `src/data.ts` para pôr os valores que atualmente se encontram como variáveis de ambiente secretas sem haver necessidade real. PS: lembrar de incluir o arquivo à [Licença de Conteúdo](LICENSE_CONTENT.md) #19

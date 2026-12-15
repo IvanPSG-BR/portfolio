@@ -1,0 +1,73 @@
+---
+title: "Gerenciamento de serviços em servidor Termux"
+summary: "Como eu configurei o `runit` para lidar com a execução de serviços em segundo plano."
+tags: ["Termux", "Proot", "runit", "termux-services", "Bash", "ShellScript", "tmux", "systemctl", "systemd", "nohup"]
+publishedAt: 2026-12-14
+draft: true
+---
+import { Image } from 'astro:assets';
+import runitDebian from '../assets/bash.runit-debian.webp';
+import runitTermux from '../assets/bash.runit-termux.webp';
+
+## Necessidade
+
+O principal propósito do meu servidor pessoal, além do aprendizado prático, é **rodar programas** úteis às atividades do meu dia-a-dia. No entanto, o ambiente de execução dificulta esse objetivo.
+
+As limitações do ambiente Termux com distro debian (Proot) tornam impossível o gerenciamento de serviços via `systemctl`, já que seu funcionamento depende da inicialização através do *systemd* como primeiro processo (PID 1) real, o que não ocorre na simulação do `proot-distro`. **Largar o Proot** não era uma opção viável, devido a programas que exigem uma estrutura de distro Linux para performar adequadamente.
+
+A **solução temporária** (também conhecida como gambiarra) foi a utilização do `tmux` para persistir e gerir serviços. No entanto, essa medida era bastante problemática por algumas razões:
+
+- **Falta de praticidade:** Era necessário criar uma janela *tmux* para o debian permanecer carregado, e no debian, usar o *tmux* presente nele para janelas de outros serviços;
+- **Overhead de processamento:** O *tmux* não é exatamente pesado, porém a camada extra gerada por ele aumentava a lentidão das operações, e por diversas vezes seu processo acabou sendo encerrado (crash), derrubando todos os serviços em execução;
+- **Gerenciamento desorganizado:** Para ver logs de execução, parar ou deletar o serviço, eu precisava ir até a janela *tmux* para isso. Parece simples, mas repetir essa tarefa várias vezes acumula carga cognitiva.
+
+Decidi dar um basta e fui atrás de uma forma de implementar um gerenciador de serviços real. As principais opções disponíveis eram o `supervisord` e `runit`. Optei pelo **runit** por duas grandes razões:
+
+1. O *Termux* já utiliza e configura o *runit* em seu pacote oficial `termux-services`, o que corta parte do meu trabalho;
+2. O *runit* é leve (sem dependências externas, como o Python para o *supervisord*) e simples em sua configuração, entregando ainda todos os recursos requisitados para resolver meu problema.
+
+## Implementação
+
+Como dito anteriormente, o *runit* é de simples configuração, portanto, sua implementação em si não é nada demais:
+
+**Debian (Proot)**
+
+1. Instalar pacote `runit`;
+2. Criar o diretório do serviço escolhido (e opcionalmente, dos logs) em `/etc/service`;
+3. Escrever e tornar executável o script `run` nesse diretório;
+4. Gerenciar serviços com `sv up|down|restart nome-do-diretorio-do-servico`.
+
+> *Exemplo:*
+<br /><Image src={runitDebian} alt="Script exemplo com comandos de implementação do runit no debian proot" />
+
+**Termux**
+
+1. Instalar pacote `termux-services`;
+2. Escrever script para execução em segundo (`nohup COMANDO &`) plano do *runit* no debian (com `proot-distro login debian --`);
+3. Adicionar ao `.bashrc` para carregar sempre que o Termux for acessado, em caso de queda.
+
+> *Exemplo:*
+<br /><Image src={runitTermux} alt="Script exemplo com comandos de implementação do runit no shell termux" />
+
+## Desafios
+
+{/* Obstáculos encontrados e como foram lidados naquele momento. */}
+Em todo esse procedimento, eu não teria tido problema algum... Caso eu tivesse simplesmente seguido o passo-a-passo anterior. Ao escolher o *runit*, captei um possível incômodo futuro: a necessidade de repetir a mesma situação de criar diretório do serviço e de logs, escrever o script `run` em ambos, torná-los executáveis...
+
+Decidido, fui atrás de saber como desenvolver uma função em ShellScript (bash) para agilizar minha vida. Entretanto, isso acarretou em certas dificuldades:
+
+1. O script de serviço gerado com `cat` não era lido, pois usei indentação em seu texto interno;
+2. A ativação do serviço acontece via `runsv`, todavia eu não sabia disso (por isso é necessária a etapa no Termux com o `runsvdir`, esse, ativando todos os serviços).
+
+Para resolver, utilizei o [Qwen Chat](https://chat.qwen.ai) como ferramenta auxiliar de debug, fornecendo o contexto, características do ambiente de execução e as saídas de erro.
+
+## Aprendizado
+
+Nessa experiênicia eu pude:
+
+- Entender um pouco sobre o funcionamento do systemd e do ambiente Proot;
+- Compreender a hora de substituir uma gambiarra por uma solução definitiva;
+- Aprimorar na prática a análise crítica ao escolher a ferramenta certa para meu caso;
+- Aprender na prática a maneira como o `runit` persiste serviços;
+
+E principalmente: **Escrever e compreender meu primeiro bash script utilitário** minimamente complexo, fazendo eu descobrir mais sobre a sintaxe do bash. Confira no meu [`.bashrc` do Proot](/dotfiles/.bashrc.proot)!

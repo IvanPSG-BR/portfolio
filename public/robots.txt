@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ivanpsg.me/sitemap-index.xml

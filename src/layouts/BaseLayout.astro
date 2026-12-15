@@ -1,5 +1,13 @@
 ---
 import "../styles/global.css";
+import {
+  CONTACTS,
+  CURRENT_COMPANY,
+  DOMAINS,
+  EDUCATION,
+  FULL_NAME,
+  LOGOTYPE,
+} from "../data.ts";
 
 interface Breadcrumb {
   name: string;
@@ -28,7 +36,7 @@ const {
   breadcrumbs = [],
 } = Astro.props;
 
-const siteUrl = Astro.site?.href ?? "https://ivanpsg.me/";
+const siteUrl = Astro.site?.href ?? `https://${DOMAINS[0]}/`;
 
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
@@ -36,35 +44,48 @@ const canonicalURL = Astro.site
 
 const absoluteImage = Astro.site ? new URL(image, Astro.site).href : image;
 
-const linkedin = import.meta.env.USER_LINKEDIN as string | undefined;
-const instagram = import.meta.env.USER_INSTAGRAM as string | undefined;
-const email = import.meta.env.USER_EMAIL as string | undefined;
-
-const sameAs = [linkedin, instagram].filter(Boolean) as string[];
+const whatsapp = `https://wa.me/${CONTACTS.whatsapp}`;
+const sameAs = [CONTACTS.linkedin, whatsapp];
+const currentEducation = EDUCATION.find((item) => item.inProgress) ??
+  EDUCATION[0];
+const educationStatus = currentEducation?.inProgress
+  ? "Graduando"
+  : "Formado";
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ivan Pedro Sampaio Gonçalves",
-  alternateName: "Ivan PSG",
+  name: FULL_NAME,
+  alternateName: LOGOTYPE,
   url: siteUrl,
-  jobTitle: "Estudante de Sistemas de Informação",
-  description:
-    "Graduando em Sistemas de Informação com foco em Suporte Técnico e Infraestrutura, documentando homelab e cases técnicos.",
-  ...(email ? { email: `mailto:${email}` } : {}),
-  ...(sameAs.length ? { sameAs } : {}),
+  jobTitle: currentEducation
+    ? `Estudante de ${currentEducation.degree}`
+    : "Estudante",
+  description: currentEducation
+    ? `${educationStatus} em ${currentEducation.degree} com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.`
+    : "Com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.",
+  email: `mailto:${CONTACTS.email}`,
+  sameAs,
+  ...(CURRENT_COMPANY
+    ? {
+        worksFor: {
+          "@type": "Organization",
+          name: CURRENT_COMPANY,
+        },
+      }
+    : {}),
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Ivan PSG — Portfolio",
+  name: `${LOGOTYPE} — Portfolio`,
   url: siteUrl,
   description,
   inLanguage: "pt-BR",
   publisher: {
     "@type": "Person",
-    name: "Ivan Pedro Sampaio Gonçalves",
+    name: FULL_NAME,
     url: siteUrl,
   },
 };
@@ -93,6 +114,8 @@ const breadcrumbSchema = breadcrumbs.length
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="describedby" href="/llms.txt" />
 
     <!-- Open Graph -->
@@ -101,7 +124,7 @@ const breadcrumbSchema = breadcrumbs.length
     <meta property="og:image" content={absoluteImage} />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="Ivan PSG — Portfolio" />
+    <meta property="og:site_name" content={`${LOGOTYPE} — Portfolio`} />
     <meta property="og:locale" content="pt_BR" />
     {
       publishedAt && (

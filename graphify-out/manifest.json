@@ -3,97 +3,80 @@
     "mtime": 1795649249.2920003,
     "seen": 1795833744.285848,
     "ast_hash": "5f54e0cfa82a4c33e4566f2b7eb455a0",
-    "semantic_hash": "5f54e0cfa82a4c33e4566f2b7eb455a0"
+    "semantic_hash": "5f54e0cfa82a4c33e4566f2b7eb455a0",
+    "ast_empty": true
   },
   "astro.config.mjs": {
-    "mtime": 1795827520.360877,
-    "seen": 1795833744.2859125,
-    "ast_hash": "f64f371cb985d5631e57d47d4784ef7d",
-    "semantic_hash": "f64f371cb985d5631e57d47d4784ef7d"
+    "mtime": 1797290663.524964,
+    "seen": 1797291355.776935,
+    "ast_hash": "082a2c7bcb94a497127145784238854c",
+    "semantic_hash": "082a2c7bcb94a497127145784238854c"
   },
   "keystatic.config.ts": {
-    "mtime": 1795657831.7680008,
-    "seen": 1795833744.2859333,
-    "ast_hash": "27b0aac7b21fda36a97a3a3ee75f91cc",
-    "semantic_hash": "27b0aac7b21fda36a97a3a3ee75f91cc"
+    "mtime": 1796009976.848888,
+    "seen": 1797291355.7809358,
+    "ast_hash": "259153639425009a241678a34dedce82",
+    "semantic_hash": "259153639425009a241678a34dedce82"
   },
   "package.json": {
-    "mtime": 1795829543.0568771,
-    "seen": 1795833744.28595,
-    "ast_hash": "20d303b7eca20c77f715e7f310b63cec",
-    "semantic_hash": "20d303b7eca20c77f715e7f310b63cec"
+    "mtime": 1797285943.744964,
+    "seen": 1797291355.7845337,
+    "ast_hash": "203954a9a3473c1ecd551f1a4fe56c26",
+    "semantic_hash": "203954a9a3473c1ecd551f1a4fe56c26"
   },
   "src/components/Footer.astro": {
-    "mtime": 1795655837.8720007,
-    "seen": 1795833744.285971,
-    "ast_hash": "c833c1383b5c060394e2d86b49f38474",
-    "semantic_hash": "c833c1383b5c060394e2d86b49f38474"
+    "mtime": 1797290643.4049642,
+    "seen": 1797291355.787242,
+    "ast_hash": "8234bdd85d54b57f6e9f04301e20e28e",
+    "semantic_hash": "8234bdd85d54b57f6e9f04301e20e28e"
   },
   "src/components/NavBar.astro": {
-    "mtime": 1795651919.3760006,
-    "seen": 1795833744.2859867,
-    "ast_hash": "ef04c9a9dce0e1921e4065310aa9d6dd",
-    "semantic_hash": "ef04c9a9dce0e1921e4065310aa9d6dd"
-  },
-  "src/components/Terminal.astro": {
-    "mtime": 1795651919.4360006,
-    "seen": 1795833744.286011,
-    "ast_hash": "52b5e93c8f8bb0163d3863319627d40b",
-    "semantic_hash": "52b5e93c8f8bb0163d3863319627d40b"
+    "mtime": 1797290643.4009643,
+    "seen": 1797291355.7921605,
+    "ast_hash": "5f3df08dd30c4575e5a0a12472106a9d",
+    "semantic_hash": "5f3df08dd30c4575e5a0a12472106a9d"
   },
   "src/content.config.ts": {
-    "mtime": 1795656325.912001,
-    "seen": 1795833744.2860272,
-    "ast_hash": "fe65047684c3d061c343aa5ad30aae6d",
-    "semantic_hash": "fe65047684c3d061c343aa5ad30aae6d"
+    "mtime": 1797281753.5369637,
+    "seen": 1797291355.856988,
+    "ast_hash": "00db8577ec59593d522cffff58239772",
+    "semantic_hash": "00db8577ec59593d522cffff58239772"
   },
   "src/layouts/BaseLayout.astro": {
-    "mtime": 1795826953.740877,
-    "seen": 1795833744.2860436,
-    "ast_hash": "a03c4fa91bd475ddd88df23a35200601",
-    "semantic_hash": "a03c4fa91bd475ddd88df23a35200601"
+    "mtime": 1797290776.1449642,
+    "seen": 1797291355.8647525,
+    "ast_hash": "0ea7afb38e94aaabd4cb719ed5d00150",
+    "semantic_hash": "0ea7afb38e94aaabd4cb719ed5d00150"
   },
   "src/pages/blog/[slug].astro": {
-    "mtime": 1795829837.116877,
-    "seen": 1795833744.2860594,
-    "ast_hash": "1e1051dda65fa145e60b5cf78b3eddbc",
-    "semantic_hash": "1e1051dda65fa145e60b5cf78b3eddbc"
+    "mtime": 1797290657.2409642,
+    "seen": 1797291355.870608,
+    "ast_hash": "4858390558064f05621da4773e025ea0",
+    "semantic_hash": "4858390558064f05621da4773e025ea0"
   },
   "src/pages/blog/index.astro": {
-    "mtime": 1795829895.120877,
-    "seen": 1795833744.2860785,
-    "ast_hash": "730b3cf2a3f4610274747eb7c65beda4",
-    "semantic_hash": "730b3cf2a3f4610274747eb7c65beda4"
-  },
-  "src/pages/eventos/[slug].astro": {
-    "mtime": 1795829908.428877,
-    "seen": 1795833744.2861576,
-    "ast_hash": "8e0df32acaa229bec3adddfc86198f18",
-    "semantic_hash": "8e0df32acaa229bec3adddfc86198f18"
-  },
-  "src/pages/eventos/index.astro": {
-    "mtime": 1795829911.2928772,
-    "seen": 1795833744.2861872,
-    "ast_hash": "6f297f2bb259e4bc610a3f5e57a932ba",
-    "semantic_hash": "6f297f2bb259e4bc610a3f5e57a932ba"
+    "mtime": 1797290657.1449642,
+    "seen": 1797291355.8766615,
+    "ast_hash": "89c24148c6dd8ec98ce674c7180fe473",
+    "semantic_hash": "89c24148c6dd8ec98ce674c7180fe473"
   },
   "src/pages/homelab/[slug].astro": {
-    "mtime": 1795829915.132877,
-    "seen": 1795833744.2862227,
-    "ast_hash": "7402ee2fb5f9cf08f55cf87742f8d1aa",
-    "semantic_hash": "7402ee2fb5f9cf08f55cf87742f8d1aa"
+    "mtime": 1797290657.264964,
+    "seen": 1797291355.8820367,
+    "ast_hash": "c69e447582ebe49f1eb36547ebdbb727",
+    "semantic_hash": "c69e447582ebe49f1eb36547ebdbb727"
   },
   "src/pages/homelab/index.astro": {
-    "mtime": 1795829921.300877,
-    "seen": 1795833744.286252,
-    "ast_hash": "e345bfc76855952df7e30038cefc6f29",
-    "semantic_hash": "e345bfc76855952df7e30038cefc6f29"
+    "mtime": 1797290657.1409643,
+    "seen": 1797291355.8894567,
+    "ast_hash": "8ddab842ad08f654aad1cc6b851b6def",
+    "semantic_hash": "8ddab842ad08f654aad1cc6b851b6def"
   },
   "src/pages/index.astro": {
-    "mtime": 1795829818.524877,
-    "seen": 1795833744.2862787,
-    "ast_hash": "1dd36e3fa1d211f87a030f42ad182eeb",
-    "semantic_hash": "1dd36e3fa1d211f87a030f42ad182eeb"
+    "mtime": 1797290854.412964,
+    "seen": 1797291355.8944905,
+    "ast_hash": "6e49a4687b3f49539a95d11fafeb63c7",
+    "semantic_hash": "6e49a4687b3f49539a95d11fafeb63c7"
   },
   "tsconfig.json": {
     "mtime": 1795023053.0,
@@ -143,18 +126,6 @@
     "ast_hash": "2a3984f9defab0d94480100b5840ce6f",
     "semantic_hash": "2a3984f9defab0d94480100b5840ce6f"
   },
-  "src/content/eventos/extensao-inclusao-digital.mdx": {
-    "mtime": 1795656325.9000008,
-    "seen": 1795833744.286544,
-    "ast_hash": "f4fe09a93f30b01ddab67a2a273d7864",
-    "semantic_hash": "f4fe09a93f30b01ddab67a2a273d7864"
-  },
-  "src/content/eventos/seminario-seguranca.mdx": {
-    "mtime": 1795656325.8320007,
-    "seen": 1795833744.2865705,
-    "ast_hash": "0c07cf49e24d990c0261bd3e86585f16",
-    "semantic_hash": "0c07cf49e24d990c0261bd3e86585f16"
-  },
   "src/content/homelab/agregador-social.mdx": {
     "mtime": 1795655948.7320008,
     "seen": 1795833744.2866054,
@@ -178,5 +149,182 @@
     "seen": 1795833744.286683,
     "ast_hash": "be926f6f2b504c45ea5b6e2d1f6f0f13",
     "semantic_hash": "be926f6f2b504c45ea5b6e2d1f6f0f13"
+  },
+  ".agents/skills/rtk/agents/openai.yaml": {
+    "mtime": 1797258609.4649622,
+    "seen": 1797291355.7219803,
+    "ast_hash": "9a43a0dbf5a93e29c45e5c5be623123f",
+    "semantic_hash": "9a43a0dbf5a93e29c45e5c5be623123f"
+  },
+  ".agents/skills/rtk/evals/evals.json": {
+    "mtime": 1797258609.4649622,
+    "seen": 1797291355.7301066,
+    "ast_hash": "db15a1b6e8d83061cb82b7256d72fbb7",
+    "semantic_hash": "db15a1b6e8d83061cb82b7256d72fbb7",
+    "ast_empty": true
+  },
+  ".agents/skills/rtk/scripts/check-status.sh": {
+    "mtime": 1797258609.4729621,
+    "seen": 1797291355.7301412,
+    "ast_hash": "d8a31fc2b2075aaf48dd84a2ea7da6b7",
+    "semantic_hash": "d8a31fc2b2075aaf48dd84a2ea7da6b7"
+  },
+  ".agents/skills/rtk/scripts/init-agent.sh": {
+    "mtime": 1797258609.4769623,
+    "seen": 1797291355.7375274,
+    "ast_hash": "fa9f72de7f5c48454c6118ab2c2a1b3b",
+    "semantic_hash": "fa9f72de7f5c48454c6118ab2c2a1b3b"
+  },
+  ".agents/skills/rtk/scripts/install.sh": {
+    "mtime": 1797258609.4769623,
+    "seen": 1797291355.7498164,
+    "ast_hash": "2f3364beff09f1c1274e743f45e1f6bf",
+    "semantic_hash": "2f3364beff09f1c1274e743f45e1f6bf"
+  },
+  ".agents/skills/rtk/skill-autoresearch-rtk/results.json": {
+    "mtime": 1797258609.4849622,
+    "seen": 1797291355.757839,
+    "ast_hash": "5b7bacf52ceda1d58bfd0aaf29b9c017",
+    "semantic_hash": "5b7bacf52ceda1d58bfd0aaf29b9c017",
+    "ast_empty": true
+  },
+  ".archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.browser-check.json": {
+    "mtime": 1797258609.4889622,
+    "seen": 1797291355.75791,
+    "ast_hash": "0f7a747d0a18c7353a0a2cbaa4c23d68",
+    "semantic_hash": "0f7a747d0a18c7353a0a2cbaa4c23d68",
+    "ast_empty": true
+  },
+  ".archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.delivery.json": {
+    "mtime": 1797258609.4889622,
+    "seen": 1797291355.7579608,
+    "ast_hash": "4cc4c28ba883543e1b22bf4d0f3b24a2",
+    "semantic_hash": "4cc4c28ba883543e1b22bf4d0f3b24a2",
+    "ast_empty": true
+  },
+  ".archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.finalize-summary.json": {
+    "mtime": 1797258609.4889622,
+    "seen": 1797291355.75801,
+    "ast_hash": "1870dffd48d8f75aca7c04963156de4c",
+    "semantic_hash": "1870dffd48d8f75aca7c04963156de4c",
+    "ast_empty": true
+  },
+  ".archify/architecture-blog-portfolio-20261207-155536/blog-portfolio.finalize.json": {
+    "mtime": 1797258609.4929624,
+    "seen": 1797291355.758028,
+    "ast_hash": "c6affcd4f8692a37b478181f75821c16",
+    "semantic_hash": "c6affcd4f8692a37b478181f75821c16",
+    "ast_empty": true
+  },
+  ".archify/architecture-blog-portfolio-20261207-155536/candidate.json": {
+    "mtime": 1797258609.5009623,
+    "seen": 1797291355.7580447,
+    "ast_hash": "b635ea4385f563bff3371579f76ebef3",
+    "semantic_hash": "b635ea4385f563bff3371579f76ebef3",
+    "ast_empty": true
+  },
+  ".github/workflows/delivery.yml": {
+    "mtime": 1797290663.448964,
+    "seen": 1797291355.7580607,
+    "ast_hash": "f8c189714d2ffcc79682bf0b1b7ee6b9",
+    "semantic_hash": "f8c189714d2ffcc79682bf0b1b7ee6b9"
+  },
+  ".github/workflows/deno-deploy.yml": {
+    "mtime": 1797258609.5289621,
+    "seen": 1797291355.7629216,
+    "ast_hash": "33cba0e76b0a58a6a7102542a55edc01",
+    "semantic_hash": "33cba0e76b0a58a6a7102542a55edc01"
+  },
+  "skills-lock.json": {
+    "mtime": 1797258609.5849624,
+    "seen": 1797291355.7872062,
+    "ast_hash": "ccded12ab12045df5f4a6c2e1fc48f2c",
+    "semantic_hash": "ccded12ab12045df5f4a6c2e1fc48f2c",
+    "ast_empty": true
+  },
+  "src/content-delivery/adapters/linkedin.ts": {
+    "mtime": 1797258609.5889623,
+    "seen": 1797291355.7959416,
+    "ast_hash": "4a53cca6af0337c33544067f9a162bef",
+    "semantic_hash": "4a53cca6af0337c33544067f9a162bef"
+  },
+  "src/content-delivery/adapters/linkedin_test.ts": {
+    "mtime": 1797258609.5929623,
+    "seen": 1797291355.8006527,
+    "ast_hash": "41801a894ddff948529b096c54f2a1f7",
+    "semantic_hash": "41801a894ddff948529b096c54f2a1f7"
+  },
+  "src/content-delivery/adapters/types.ts": {
+    "mtime": 1797258609.5929623,
+    "seen": 1797291355.8062441,
+    "ast_hash": "317d6c15e96b6efb1bd7adfd8c43e8f3",
+    "semantic_hash": "317d6c15e96b6efb1bd7adfd8c43e8f3"
+  },
+  "src/content-delivery/convert.ts": {
+    "mtime": 1797258609.5929623,
+    "seen": 1797291355.8116512,
+    "ast_hash": "39ae79b59cdf1a2b1bc962fbfb980629",
+    "semantic_hash": "39ae79b59cdf1a2b1bc962fbfb980629"
+  },
+  "src/content-delivery/convert_test.ts": {
+    "mtime": 1797258609.5969622,
+    "seen": 1797291355.8173652,
+    "ast_hash": "ea2cfab9cbf3afd369b1c3a7124e4f53",
+    "semantic_hash": "ea2cfab9cbf3afd369b1c3a7124e4f53"
+  },
+  "src/content-delivery/delivery.ts": {
+    "mtime": 1797290663.5769641,
+    "seen": 1797291355.824392,
+    "ast_hash": "6e9f702a15f758c19c61aaba589c8a02",
+    "semantic_hash": "6e9f702a15f758c19c61aaba589c8a02"
+  },
+  "src/content-delivery/index.ts": {
+    "mtime": 1797258609.5969622,
+    "seen": 1797291355.8301466,
+    "ast_hash": "61dad1ad03102733aadf3d35d2c52d9f",
+    "semantic_hash": "61dad1ad03102733aadf3d35d2c52d9f"
+  },
+  "src/content-delivery/index_test.ts": {
+    "mtime": 1797258609.6009622,
+    "seen": 1797291355.837021,
+    "ast_hash": "c99d206ce27c73ef495a7316814c4200",
+    "semantic_hash": "c99d206ce27c73ef495a7316814c4200"
+  },
+  "src/content-delivery/routes.ts": {
+    "mtime": 1797258609.6009622,
+    "seen": 1797291355.8428967,
+    "ast_hash": "3ad83568479252cf00fc05a5005f3708",
+    "semantic_hash": "3ad83568479252cf00fc05a5005f3708"
+  },
+  "src/content-delivery/testing/mock-linkedin.ts": {
+    "mtime": 1797258609.6049623,
+    "seen": 1797291355.8501256,
+    "ast_hash": "a9a398a40e4841d997a8e47d5ef169d6",
+    "semantic_hash": "a9a398a40e4841d997a8e47d5ef169d6"
+  },
+  "src/content/blog/.content-delivery.json": {
+    "mtime": 1797258609.6089623,
+    "seen": 1797291355.860871,
+    "ast_hash": "11aa611a5b00f22f49bb624cc8480ab4",
+    "semantic_hash": "11aa611a5b00f22f49bb624cc8480ab4",
+    "ast_empty": true
+  },
+  "src/data.ts": {
+    "mtime": 1797289989.4809642,
+    "seen": 1797291355.860919,
+    "ast_hash": "369d758e300d468bc80a887d546350de",
+    "semantic_hash": "369d758e300d468bc80a887d546350de"
+  },
+  "src/pages/llms.txt.ts": {
+    "mtime": 1797290796.1249642,
+    "seen": 1797291355.899767,
+    "ast_hash": "08b74801f3c112ad6c6351381d02090d",
+    "semantic_hash": "08b74801f3c112ad6c6351381d02090d"
+  },
+  "src/pages/robots.txt.ts": {
+    "mtime": 1797290670.1889641,
+    "seen": 1797291355.905571,
+    "ast_hash": "769e45f30baea627c19d9f38826ad3d0",
+    "semantic_hash": "769e45f30baea627c19d9f38826ad3d0"
   }
 }

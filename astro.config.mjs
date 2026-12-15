@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 
+import { DOMAINS } from "./src/data.ts";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import keystatic from "@keystatic/astro";
@@ -10,8 +11,7 @@ import tailwindcss from "@tailwindcss/vite";
 const isBuild = process.env.NODE_ENV === "prod" ||
   process.argv.includes("build");
 
-const domain = import.meta.env.PUBLIC_DOMAIN;
-const baseUrl = domain ? `https://${domain}` : "https://ivanpsg.me";
+const baseUrl = `https://${DOMAINS[0]}`;
 
 export default defineConfig({
   site: baseUrl,
@@ -25,13 +25,13 @@ export default defineConfig({
           return { ...item, changefreq: "daily", priority: 1.0 };
         }
 
-        // Section indexes (homelab, blog).
-        if (/\/(homelab|blog)\/?$/.test(url)) {
+        // Section indexes (server, blog).
+        if (/\/(server|blog)\/?$/.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.8 };
         }
 
         // Individual cases and posts.
-        if (/\/(homelab|blog)\/.+/.test(url)) {
+        if (/\/(server|blog)\/.+/.test(url)) {
           return { ...item, changefreq: "monthly", priority: 0.6 };
         }
 

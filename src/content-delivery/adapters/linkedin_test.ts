@@ -6,7 +6,7 @@ const post: ConvertedPost = {
   slug: "meu-post",
   title: "Meu post",
   bodyText: "Corpo do post.",
-  hashtags: ["#homelab", "#infra"],
+  hashtags: ["#server", "#infra"],
   contentDeliveryTags: ["linkedin"],
 };
 
@@ -49,7 +49,7 @@ Deno.test("serialize monta título, corpo e hashtags", () => {
     bodyText: "  Corpo do post.  ",
   });
 
-  assert.equal(text, "Meu post\n\nCorpo do post.\n\n#homelab #infra");
+  assert.equal(text, "Meu post\n\nCorpo do post.\n\n#server #infra");
 });
 
 Deno.test("serialize funciona sem hashtags", () => {

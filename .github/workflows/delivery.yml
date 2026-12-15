@@ -55,15 +55,12 @@ jobs:
 
       - name: Build site (HTML renderizado)
         run: deno run build
-        env:
-          PUBLIC_DOMAIN: ivanpsg.me
 
       - name: Delivery
         id: delivery
         env:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_API_BASE: https://api.linkedin.com
-          PUBLIC_DOMAIN: ivanpsg.me
           SLUG: ${{ inputs.slug }}
           DRY_RUN: ${{ vars.DISTRIBUTION_DRY_RUN || 'false' }}
           RETRY_DELAYS_MS: "10000,60000,300000"

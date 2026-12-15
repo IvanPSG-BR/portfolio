@@ -9,7 +9,7 @@ import {
 
 const baseData: PostFrontmatter = {
   title: "Meu post",
-  tags: ["homelab", "linkedin"],
+  tags: ["server", "linkedin"],
   draft: false,
 };
 
@@ -25,7 +25,7 @@ Deno.test("gate aceita draft:false com tag de distribuição", () => {
 Deno.test("gate rejeita draft ausente", () => {
   const data: PostFrontmatter = {
     title: "Meu post",
-    tags: ["homelab", "linkedin"],
+    tags: ["server", "linkedin"],
   };
   assert.ok(!shouldDistribute(data));
 });
@@ -40,7 +40,7 @@ Deno.test("gate rejeita placeholder:true", () => {
 
 Deno.test("gate rejeita tag de rede sem adaptador ativo", () => {
   assert.ok(
-    !shouldDistribute({ ...baseData, tags: ["homelab", "instagram"] }),
+    !shouldDistribute({ ...baseData, tags: ["server", "instagram"] }),
   );
   assert.ok(!shouldDistribute({ ...baseData, tags: [] }));
 });
@@ -59,12 +59,12 @@ Deno.test("parseFrontmatter expõe draft apenas quando escrito", () => {
 Deno.test("hashtags excluem a tag de distribuição e mantêm a ordem", () => {
   const post = buildConvertedPost(
     "meu-post",
-    { ...baseData, tags: ["homelab", "linkedin", "infra"] },
+    { ...baseData, tags: ["server", "linkedin", "infra"] },
     page("<p>Corpo</p>"),
     "https://ivanpsg.me",
   );
 
-  assert.deepEqual(post.hashtags, ["#homelab", "#infra"]);
+  assert.deepEqual(post.hashtags, ["#server", "#infra"]);
   assert.deepEqual(post.contentDeliveryTags, ["linkedin"]);
 });
 
@@ -172,7 +172,7 @@ Deno.test("fallback usa <article> quando a classe case-content não existe", () 
 
 Deno.test("contentDeliveryTagsOf filtra apenas tags do vocabulário", () => {
   assert.deepEqual(
-    contentDeliveryTagsOf(["homelab", "linkedin", "instagram"]),
+    contentDeliveryTagsOf(["server", "linkedin", "instagram"]),
     ["linkedin"],
   );
 });

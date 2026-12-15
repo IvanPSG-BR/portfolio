@@ -10,6 +10,7 @@ import { LinkedInAdapter } from "./adapters/linkedin.ts";
 import type { DistributorAdapter } from "./adapters/types.ts";
 import { TerminalError } from "./adapters/types.ts";
 import type { ContentDeliveryTag } from "./routes.ts";
+import { DOMAINS } from "../data.ts";
 
 const BLOG_DIR = "src/content/blog";
 const DIST_BLOG_DIR = "dist/blog";
@@ -55,7 +56,7 @@ function errorMessage(err: unknown): string {
 }
 
 function resolveSiteUrl(raw?: string): string {
-  const domain = raw?.trim() || "ivanpsg.me";
+  const domain = raw?.trim() || DOMAINS[0];
   const base = /^https?:\/\//.test(domain) ? domain : `https://${domain}`;
   return base.replace(/\/+$/, "");
 }
@@ -134,7 +135,7 @@ async function run(): Promise<RunResult> {
   const token = Deno.env.get("LINKEDIN_ACCESS_TOKEN")?.trim() ?? "";
   const apiBase = Deno.env.get("LINKEDIN_API_BASE")?.trim() || undefined;
   const retryDelaysMs = parseRetryDelays(Deno.env.get("RETRY_DELAYS_MS"));
-  const siteUrl = resolveSiteUrl(Deno.env.get("PUBLIC_DOMAIN"));
+  const siteUrl = resolveSiteUrl();
 
   const index = await readIndex();
   const adapters: Adapters = {

@@ -3,8 +3,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavBar from "../../components/NavBar.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
+import { LOGOTYPE } from "../../data.ts";
 
-const cases = (await getCollection("homelab")).sort(
+const cases = (await getCollection("server")).sort(
   (a, b) =>
     a.data.order - b.data.order ||
     b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
@@ -12,18 +13,18 @@ const cases = (await getCollection("homelab")).sort(
 
 const breadcrumbs = [
   { name: "Início", url: "/" },
-  { name: "Homelab", url: "/homelab" },
+  { name: "Servidor Pessoal", url: "/server" },
 ];
 ---
 
 <BaseLayout
-  title="Homelab — Ivan PSG"
+  title={`Servidor Pessoal — ${LOGOTYPE}`}
   description="Serviços reais documentados como case studies: contexto, processo e desafios."
   breadcrumbs={breadcrumbs}
 >
   <NavBar />
 
-  <main id="main" class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
+  <main id="main" class="mx-auto max-w-300 px-6 py-24 md:py-32">
     <h1 class="mt-4 text-headline text-balance md:text-left">
       Infraestrutura na Prática
     </h1>
@@ -35,7 +36,7 @@ const breadcrumbs = [
       {
         cases.map((entry) => (
           <a
-            href={`/homelab/${entry.id}`}
+            href={`/server/${entry.id}`}
             class="group flex flex-col rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
           >
             <div class="flex items-center justify-between gap-3">

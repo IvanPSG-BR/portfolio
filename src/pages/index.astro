@@ -1,10 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NavBar from "../components/NavBar.astro";
+import ContactIcons from "../components/ContactIcons.astro";
 import Footer from "../components/Footer.astro";
 import { getCollection } from "astro:content";
+import {
+  CURRENT_COMPANY,
+  EDUCATION,
+  FULL_NAME,
+  LOGOTYPE,
+  REGION,
+} from "../data.ts";
 
-const services = (await getCollection("homelab"))
+const services = (await getCollection("server"))
   .sort(
     (a, b) =>
       a.data.order - b.data.order ||
@@ -14,8 +22,8 @@ const services = (await getCollection("homelab"))
 
 const surfaces = [
   {
-    href: "/homelab",
-    title: "Homelab",
+    href: "/server",
+    title: "Servidor Pessoal",
     description:
       "Serviços reais documentados como case studies: contexto, processo e desafios.",
   },
@@ -26,44 +34,52 @@ const surfaces = [
       "Feed unificado de posts originais, eventos e conteúdo agregado das redes sociais.",
   },
 ];
+
+const education = EDUCATION.map((item) =>
+  `${item.level} em ${item.degree} (${item.inProgress ? "cursando" : "finalizado"})`
+).join(" · ");
+
+const heroMeta = [
+  REGION,
+  education,
+  CURRENT_COMPANY && `Atualmente na ${CURRENT_COMPANY}`,
+].filter(Boolean).join(" · ");
 ---
 
 <BaseLayout
-  title="Ivan PSG — Suporte & Infraestrutura"
+  title={`${LOGOTYPE} — Suporte & Infraestrutura`}
   description="Serviços usados no dia-a-dia e documentados como casos de estudo."
 >
   <NavBar />
 
   <main id="main">
-    <section class="mx-auto max-w-[1200px] px-6 py-24 md:py-32">
+    <section class="mx-auto max-w-300 px-6 py-24 md:py-32">
       <div class="grid gap-12 md:grid-cols-[1.2fr_1fr] md:items-center lg:gap-16">
         <div>
           <p class="font-mono text-label uppercase text-accent">
             Suporte & Infraestrutura
           </p>
           <h1 class="mt-6 text-display text-balance md:text-left">
-            Ivan Pedro Sampaio Gonçalves
+            {FULL_NAME}
           </h1>
           <p class="mt-8 max-w-[60ch] text-body-lg text-ink-secondary">
-            Homelab, cases técnicos e automação — construídos e documentados por
-            Ivan Pedro, graduando em Sistemas de Informação.
+            Servidor Pessoal, cases técnicos e automação — construídos e documentados por {FULL_NAME}.
           </p>
 
-          <div class="mt-12 flex flex-wrap gap-4">
+          <p class="mt-6 font-mono text-label uppercase text-ink-muted">
+            {heroMeta}
+          </p>
+
+          <div class="mt-12 flex flex-wrap items-center gap-4">
             <a
               href="/curriculo.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-sm bg-cta px-6 py-3 font-mono text-label font-medium uppercase tracking-[0.05em] text-canvas transition-colors hover:bg-cta-hover"
+              class="rounded-sm bg-cta px-6 py-3 font-mono text-label font-medium uppercase tracking-wider text-canvas transition-colors hover:bg-cta-hover"
             >
               Ver currículo
             </a>
-            <a
-              href="#contatos"
-              class="rounded-sm border border-line px-6 py-3 font-mono text-label font-medium uppercase tracking-[0.05em] text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              Entrar em contato
-            </a>
+            <ContactIcons />
           </div>
         </div>
 
@@ -97,7 +113,7 @@ const surfaces = [
             }
           </ul>
           <a
-            href="/homelab"
+            href="/server"
             class="mt-6 inline-block font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
           >
             Ver todos os serviços →
@@ -106,7 +122,7 @@ const surfaces = [
       </div>
     </section>
 
-    <section class="mx-auto max-w-[1200px] px-6 pb-24 md:pb-32">
+    <section class="mx-auto max-w-300 px-6 pb-24 md:pb-32">
       <h2 class="text-title">Explore</h2>
 
       <div class="mt-16 grid gap-8 md:grid-cols-2">

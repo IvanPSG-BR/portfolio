@@ -1,8 +1,9 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
-const homelab = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/homelab" }),
+const server = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/server" }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
@@ -11,20 +12,6 @@ const homelab = defineCollection({
       .enum(["operacional", "experimental", "fora de serviço"])
       .default("operacional"),
     publishedAt: z.coerce.date(),
-    order: z.number().default(0),
-    placeholder: z.boolean().default(false),
-  }),
-});
-
-const eventos = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/eventos" }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    role: z.string(),
-    type: z.enum(["seminario", "extensao", "palestra"]).default("seminario"),
-    date: z.coerce.date(),
-    slidesUrl: z.string().url().optional(),
     order: z.number().default(0),
     placeholder: z.boolean().default(false),
   }),
@@ -44,4 +31,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { homelab, eventos, blog };
+export const collections = { server, blog };
