@@ -132,7 +132,7 @@ está lendo a documentação de alguém que sabe o que faz, não a landing page 
 uma startup.
 
 O meio é a mensagem: o site foi construído, documentado e automatizado pelo
-próprio candidato, com as mesmas ferramentas que ele administra no homelab. A
+próprio candidato, com as mesmas ferramentas que ele administra no servidor pessoal. A
 sobriedade visual é a tradução honesta disso.
 
 **Key Characteristics:**
@@ -225,7 +225,7 @@ cor, ícone ou caixa para criar destaque que a tipografia já resolve.
 
 Modelo de coluna única centrada, com largura máxima de leitura confortável. O
 container principal limita-se a ~72ch para prosa e expande para ~1200px em
-grades de cards (Homelab, Blog).
+grades de cards (Servidor Pessoal, Blog).
 
 - **Container:** `max-width: 72ch` para leitura; `max-width: 1200px` para
   grades.
@@ -302,8 +302,8 @@ opcional.
   Body e status em Label mono com um ponto de 8px: `{colors.accent}`
   (operacional), `{colors.cta-hover}` (experimental) ou `{colors.text-muted}`
   (fora de serviço).
-- **Uso:** Hero da Home. Mostra os serviços do homelab de forma funcional, sem
-  terminal cosmético. Alimentado pela coleção `homelab`.
+- **Uso:** Hero da Home. Mostra os serviços do servidor pessoal de forma funcional, sem
+  terminal cosmético. Alimentado pela coleção `server`.
 
 ### Navigation
 

@@ -25,13 +25,13 @@ export default defineConfig({
           return { ...item, changefreq: "daily", priority: 1.0 };
         }
 
-        // Section indexes (homelab, blog).
-        if (/\/(homelab|blog)\/?$/.test(url)) {
+        // Section indexes (server, blog).
+        if (/\/(server|blog)\/?$/.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.8 };
         }
 
         // Individual cases and posts.
-        if (/\/(homelab|blog)\/.+/.test(url)) {
+        if (/\/(server|blog)\/.+/.test(url)) {
           return { ...item, changefreq: "monthly", priority: 0.6 };
         }
 

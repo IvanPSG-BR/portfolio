@@ -27,7 +27,7 @@ formal.
 ## Product Purpose
 
 Portfólio pessoal que substitui a ausência de histórico profissional por prova
-prática: documentação de um homelab real, cases técnicos narrative-driven,
+prática: documentação de um servidor pessoal, cases técnicos narrative-driven,
 registro de palestras e eventos acadêmicos, e um blog que é a fonte canônica de
 conteúdo e distribui seus posts para redes sociais — demonstrando automação e
 integração de sistemas.
@@ -49,7 +49,7 @@ o ciclo: o portfólio prova que o candidato constrói o que documenta.
 
 - Recrutadores acessam o site em desktop ou mobile, durante triagem de
   currículos.
-- Não têm acesso direto aos serviços do homelab (uso pessoal do candidato) —
+- Não têm acesso direto aos serviços do servidor pessoal (uso pessoal do candidato) —
   dependem da documentação interna de cada case.
 - O conteúdo é mantido via Keystatic (local-first, Git-based) ou edição direta
   de MDX; todo post nasce no blog.
@@ -61,7 +61,7 @@ o ciclo: o portfólio prova que o candidato constrói o que documenta.
 **Páginas previstas:**
 
 - Home: pitch de 2 linhas + navegação + CTA (currículo e contatos).
-- Homelab: galeria de cards de serviços → página interna em formato case study
+- Servidor Pessoal: galeria de cards de serviços → página interna em formato case study
   com seções Necessidade, Implementação, Desafios e Aprendizado.
 - Blog: feed cronológico de posts originais do blog, filtros por tag, post
   fixado que documenta o próprio pipeline de distribuição.
@@ -86,7 +86,7 @@ o ciclo: o portfólio prova que o candidato constrói o que documenta.
 
 ## Evidence on Hand
 
-- Homelab pessoal em operação (servidor real, administrado pelo candidato).
+- Servidor pessoal em operação (servidor real, administrado pelo candidato).
 - Presença em redes sociais (LinkedIn) — destino da distribuição dos posts.
 - Sem experiência profissional formal, sem cases públicos anteriores, sem
   testimonials.
@@ -99,7 +99,7 @@ o ciclo: o portfólio prova que o candidato constrói o que documenta.
    (necessidade → decisão → implementação → desafio → aprendizado), não na
    exposição do artefato final.
 3. **Autossuficiência técnica.** O candidato constrói, documenta e automatiza o
-   próprio portfólio com as mesmas ferramentas que administra no homelab — o
+   próprio portfólio com as mesmas ferramentas que administra no servidor pessoal — o
    meio é a mensagem.
 4. **Simplicidade resiliente.** Estático por padrão, automação sob demanda. O
    site nunca quebra porque a distribuição para redes falhou.

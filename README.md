@@ -1,6 +1,6 @@
 # Portfólio IvanPSG
 
-Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas da Informação na UNINASSAU, voltado a recrutadores e gestores de TI. O site substitui a ausência de experiência profissional formal por prova prática: documentação de um homelab real, cases técnicos, eventos e um blog.
+Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas da Informação na UNINASSAU, voltado a recrutadores e gestores de TI. O site substitui a ausência de experiência profissional formal por prova prática: documentação de um servidor pessoal, cases técnicos, eventos e um blog.
 
 O blog é a **fonte canônica** de conteúdo e **distribui posts para redes sociais** (hoje, LinkedIn) quando o post está publicado e etiquetado para uma rede. Este README cobre visão rápida, comandos e o visual do sistema. A arquitetura técnica completa, escrita para consumo por agentes de IA, está em [ARCHITECTURE.md](./ARCHITECTURE.md).
 
@@ -154,7 +154,7 @@ sequenceDiagram
 | `SMTP_*`                 | Notificação por e-mail (pós-MVP)                                 |
 
 Regras:
-- secrets só nos GitHub Secrets, nunca no repositório nem no homelab;
+- secrets só nos GitHub Secrets, nunca no repositório nem no servidor pessoal;
 - `publish` só roda na `main` (nunca em PR aberto);
 - escopo do token: `w_member_social` para publicar, mais `openid` e `profile` para o `/v2/userinfo`;
 
@@ -166,7 +166,7 @@ O modelo de "agregador" original (redes sociais → blog) foi substituído pelo 
 | ------------------- | ----------------------------------- | ------------------------------------ |
 | Direção do fluxo    | Redes → blog (agregar)              | Blog → redes (distribuir)            |
 | Fonte canônica      | Incerta (conteúdo nascia fora)      | Blog (única origem)                  |
-| Executor            | Homelab (cron + webhook)            | GitHub Actions (deploy verde + dispatch) |
+| Executor            | Servidor (cron + webhook)            | GitHub Actions (deploy verde + dispatch) |
 | Relação com a rede  | Destino: recebia conteúdo           | Origem: envia conteúdo (atualmenteLinkedIn)|
 | Papel das tags      | Origem (`#linkedin` = veio de lá)   | Rota + tema (`#linkedin` = vai p/ lá)|
 | Rascunho            | Autogerado, exige aprovação         | Autor escreve e troca `draft`        |

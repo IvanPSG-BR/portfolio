@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import NavBar from "../components/NavBar.astro";
+import ContactIcons from "../components/ContactIcons.astro";
 import Footer from "../components/Footer.astro";
 import { getCollection } from "astro:content";
 import {
@@ -11,7 +12,7 @@ import {
   REGION,
 } from "../data.ts";
 
-const services = (await getCollection("homelab"))
+const services = (await getCollection("server"))
   .sort(
     (a, b) =>
       a.data.order - b.data.order ||
@@ -21,8 +22,8 @@ const services = (await getCollection("homelab"))
 
 const surfaces = [
   {
-    href: "/homelab",
-    title: "Homelab",
+    href: "/server",
+    title: "Servidor Pessoal",
     description:
       "Serviços reais documentados como case studies: contexto, processo e desafios.",
   },
@@ -62,14 +63,14 @@ const heroMeta = [
             {FULL_NAME}
           </h1>
           <p class="mt-8 max-w-[60ch] text-body-lg text-ink-secondary">
-            Homelab, cases técnicos e automação — construídos e documentados por {FULL_NAME}.
+            Servidor Pessoal, cases técnicos e automação — construídos e documentados por {FULL_NAME}.
           </p>
 
           <p class="mt-6 font-mono text-label uppercase text-ink-muted">
             {heroMeta}
           </p>
 
-          <div class="mt-12 flex flex-wrap gap-4">
+          <div class="mt-12 flex flex-wrap items-center gap-4">
             <a
               href="/curriculo.pdf"
               target="_blank"
@@ -78,12 +79,7 @@ const heroMeta = [
             >
               Ver currículo
             </a>
-            <a
-              href="#contatos"
-              class="rounded-sm border border-line px-6 py-3 font-mono text-label font-medium uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
-            >
-              Entrar em contato
-            </a>
+            <ContactIcons />
           </div>
         </div>
 
@@ -117,7 +113,7 @@ const heroMeta = [
             }
           </ul>
           <a
-            href="/homelab"
+            href="/server"
             class="mt-6 inline-block font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
           >
             Ver todos os serviços →

@@ -8,7 +8,7 @@
 
 O blog é a fonte canônica de conteúdo. Posts nascem no repositório, via Keystatic ou edição direta de MDX, e são distribuídos para redes sociais quando atendem simultaneamente a três condições: estão publicados (`draft: false`), não são placeholders (`placeholder` ausente ou `false`) e carregam uma tag de rede (ex.: `linkedin`).
 
-A distribuição roda em GitHub Actions, disparada depois que o deploy da `main` conclui com sucesso (`workflow_run`) e, manualmente, via `workflow_dispatch`. Não existe coleta inbound. O agregador original — cron no homelab monitorando redes via scraping — foi abandonado por limitações técnicas externas: APIs fechadas e scraping instável de LinkedIn/Instagram não sustentam consumo confiável e durável.
+A distribuição roda em GitHub Actions, disparada depois que o deploy da `main` conclui com sucesso (`workflow_run`) e, manualmente, via `workflow_dispatch`. Não existe coleta inbound. O agregador original — cron no servidor pessoal monitorando redes via scraping — foi abandonado por limitações técnicas externas: APIs fechadas e scraping instável de LinkedIn/Instagram não sustentam consumo confiável e durável.
 
 O princípio central é que o Git é a origem de tudo. Cada post publicado é um commit na `main`, e a distribuição é consequência determinística desse commit, nunca um processo paralelo com estado próprio. Site e pipeline são desacoplados: o deploy do blog não espera nem depende da distribuição.
 
@@ -138,7 +138,7 @@ O índice é um objeto `posts` que mapeia slug para um registro por rede. Cada s
 
 ## 9. Segurança e Operações
 
-Secrets ficam só nos GitHub Secrets do repositório, nunca no repositório nem no homelab (ADR D1): o token de acesso ao LinkedIn (vida de 60 dias, renovado manualmente pelo fluxo 3-legged) é o único obrigatório no MVP. Credenciais de refresh só entram se houver refresh via MDP (fase futura), e credenciais SMTP ficam para o pós-MVP, junto da notificação por e-mail.
+Secrets ficam só nos GitHub Secrets do repositório, nunca no repositório nem no servidor pessoal (ADR D1): o token de acesso ao LinkedIn (vida de 60 dias, renovado manualmente pelo fluxo 3-legged) é o único obrigatório no MVP. Credenciais de refresh só entram se houver refresh via MDP (fase futura), e credenciais SMTP ficam para o pós-MVP, junto da notificação por e-mail.
 
 Escopo OAuth do token: permissão de publicação para membro, mais os escopos básicos de identidade necessários para descobrir o autor do post. Escopos de leitura de posts do membro não são usados: são restritos a usuários aprovados e desnecessários aqui.
 
@@ -162,7 +162,7 @@ Notificação por e-mail de falhas fica para o pós-MVP.
 
 ## Apêndice A — Do agregador (inbound) ao distribuidor (outbound)
 
-O plano original em `.agents/INITIAL_CONTEXT.md` (§2–§5) definia o blog como agregador inbound: um script cron no homelab monitorava redes sociais (LinkedIn/Instagram via RSS ou scraper), detectava posts novos, salvava como rascunho no repositório e chamava um webhook do Cloudflare para rebuild. O autor aprovava manualmente, e a tag `linkedin` ou `instagram` marcava a origem.
+O plano original em `.agents/INITIAL_CONTEXT.md` (§2–§5) definia o blog como agregador inbound: um script cron no servidor pessoal monitorava redes sociais (LinkedIn/Instagram via RSS ou scraper), detectava posts novos, salvava como rascunho no repositório e chamava um webhook do Cloudflare para rebuild. O autor aprovava manualmente, e a tag `linkedin` ou `instagram` marcava a origem.
 
 O modelo foi abandonado por depender de APIs sociais fechadas e instáveis (scraping frágil, rate limits, mudanças frequentes).
 

@@ -12,14 +12,14 @@ const educationClause = education ? `, ${education}` : "";
 
 const body = `# ${LOGOTYPE} — Suporte & Infraestrutura
 
-> Portfólio pessoal de ${FULL_NAME}${educationClause}. Documenta um homelab real, cases técnicos, eventos acadêmicos e agrega conteúdo de redes sociais. O site prova capacidade prática em Suporte Técnico e Infraestrutura por meio da narrativa do processo: contexto, decisão, desafio e aprendizado.
+> Portfólio pessoal de ${FULL_NAME}${educationClause}. Documenta um servidor pessoal real, cases técnicos, eventos acadêmicos e agrega conteúdo de redes sociais. O site prova capacidade prática em Suporte Técnico e Infraestrutura por meio da narrativa do processo: contexto, decisão, desafio e aprendizado.
 
 Base URL: https://${domain}/
 
 ## Superfícies
 
 - [Home](https://${domain}/): Pitch, serviços em destaque, currículo e contatos
-- [Homelab](https://${domain}/homelab): Cases técnicos de infraestrutura real — contexto, processo e desafios
+- [Servidor Pessoal](https://${domain}/server): Cases técnicos de infraestrutura real — contexto, processo e desafios
 - [Blog](https://${domain}/blog): Feed unificado de posts originais e conteúdo agregado de redes sociais
 
 ## Documentação do Projeto

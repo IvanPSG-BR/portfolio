@@ -62,8 +62,8 @@ const personSchema = {
     ? `Estudante de ${currentEducation.degree}`
     : "Estudante",
   description: currentEducation
-    ? `${educationStatus} em ${currentEducation.degree} com foco em Suporte Técnico e Infraestrutura, documentando homelab e cases técnicos.`
-    : "Com foco em Suporte Técnico e Infraestrutura, documentando homelab e cases técnicos.",
+    ? `${educationStatus} em ${currentEducation.degree} com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.`
+    : "Com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.",
   email: `mailto:${CONTACTS.email}`,
   sameAs,
   ...(CURRENT_COMPANY
@@ -114,6 +114,8 @@ const breadcrumbSchema = breadcrumbs.length
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="describedby" href="/llms.txt" />
 
     <!-- Open Graph -->

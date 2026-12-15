@@ -1,0 +1,61 @@
+---
+import { CONTACTS } from "../data.ts";
+
+const contacts = [
+  {
+    label: "Email",
+    href: `mailto:${CONTACTS.email}`,
+    paths: [
+      "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+      "m3 7 9 6 9-6",
+    ],
+  },
+  {
+    label: "LinkedIn",
+    href: CONTACTS.linkedin,
+    paths: [
+      "M8 11v5m0-8v.01M12 16v-5m4 5v-3a2 2 0 1 0-4 0",
+      "M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z",
+    ],
+  },
+  {
+    label: "WhatsApp",
+    href: `https://wa.me/${CONTACTS.whatsapp}`,
+    paths: [
+      "m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9z",
+      "M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0za5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1",
+    ],
+  },
+];
+---
+
+<ul class="flex items-center gap-2" aria-label="Canais de contato">
+  {
+    contacts.map((contact) => (
+      <li>
+        <a
+          href={contact.href}
+          aria-label={contact.label}
+          title={contact.label}
+          class="flex h-11 w-11 items-center justify-center rounded-sm border border-line text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            {contact.paths.map((d) => <path d={d} />)}
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ul>

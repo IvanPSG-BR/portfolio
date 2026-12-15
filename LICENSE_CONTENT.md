@@ -5,7 +5,7 @@ O **código** deste repositório é livre, sob a [licença MIT](LICENSE): use, c
 O **conteúdo** não é. © 2026 IvanPSG, todos os direitos reservados. Isso inclui:
 
 - os posts e textos do blog (`src/content/blog/`);
-- os cases do servidor (`src/content/homelab`);
+- os cases do servidor (`src/content/server`);
 - o currículo e os textos sobre o Ivan (`public/curriculo.pdf`, `src/pages/index.astro`);
 - todos os dados únicos de Ivan (`src/data.ts`)
 

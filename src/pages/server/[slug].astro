@@ -6,7 +6,7 @@ import { getCollection, render } from "astro:content";
 import { DOMAINS, FULL_NAME } from "../../data.ts";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("homelab");
+  const entries = await getCollection("server");
   return entries.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
@@ -45,19 +45,19 @@ const techArticleSchema = {
   },
   mainEntityOfPage: {
     "@type": "WebPage",
-    "@id": `${siteUrl}homelab/${entry.id}/`,
+    "@id": `${siteUrl}server/${entry.id}/`,
   },
 };
 
 const breadcrumbs = [
   { name: "Início", url: "/" },
-  { name: "Homelab", url: "/homelab" },
-  { name: entry.data.title, url: `/homelab/${entry.id}` },
+  { name: "Servidor Pessoal", url: "/server" },
+  { name: entry.data.title, url: `/server/${entry.id}` },
 ];
 ---
 
 <BaseLayout
-  title={`${entry.data.title} — Homelab`}
+  title={`${entry.data.title} — Servidor Pessoal`}
   description={entry.data.summary}
   type="article"
   publishedAt={entry.data.publishedAt}
@@ -74,10 +74,10 @@ const breadcrumbs = [
 
   <main id="main" class="mx-auto max-w-[72ch] px-6 py-24 md:py-32">
     <a
-      href="/homelab"
+      href="/server"
       class="font-mono text-label uppercase text-ink-muted transition-colors hover:text-accent"
     >
-      ← Homelab
+      ← Servidor Pessoal
     </a>
 
     <div class="mt-6 flex flex-wrap items-center gap-3">
