@@ -1,10 +1,10 @@
 import type { APIRoute } from "astro";
-import { DOMAINS } from "../data.ts";
+import { WEBSITE } from "../data.ts";
 
 const body = `User-agent: *
 Allow: /
 
-Sitemap: https://${DOMAINS[0]}/sitemap-index.xml
+Sitemap: https://${WEBSITE.domains[0]}/sitemap-index.xml
 `;
 
 export const GET: APIRoute = () =>

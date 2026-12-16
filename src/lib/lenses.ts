@@ -1,4 +1,4 @@
-import { LOGOTYPE } from "./data.ts";
+import { USER } from "../data.ts";
 
 export const LENS_IDS = ["suporte", "dev", "automacao"] as const;
 
@@ -6,7 +6,9 @@ export type LensId = (typeof LENS_IDS)[number];
 
 export const DEFAULT_LENS: LensId = "suporte";
 
-export type ProjectType = "servico" | "software" | "pipeline";
+export const PROJECT_TYPES = ["servico", "software", "pipeline"] as const;
+
+export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 export const PROJECT_TYPE_BY_LENS: Record<LensId, ProjectType> = {
   suporte: "servico",
@@ -46,15 +48,43 @@ export interface LensConfig {
   cards: LensCard[];
 }
 
+interface LensCardSeed {
+  title: string;
+  description: string;
+  target: "projects" | "blog";
+}
+
+interface LensSeed {
+  label: string;
+  type: ProjectType;
+  seo: LensConfig["seo"];
+  painel: Omit<LensConfig["painel"], "ctaHref">;
+  cards: LensCardSeed[];
+}
+
+function defineLens(id: LensId, seed: LensSeed): LensConfig {
+  const homeHref = `/${id}`;
+  const projectsHref = `/${id}/projetos`;
+
+  return {
+    ...seed,
+    id,
+    homeHref,
+    projectsHref,
+    painel: { ...seed.painel, ctaHref: projectsHref },
+    cards: seed.cards.map(({ target, ...card }) => ({
+      ...card,
+      href: target === "projects" ? projectsHref : "/blog",
+    })),
+  };
+}
+
 export const LENSES: Record<LensId, LensConfig> = {
-  suporte: {
-    id: "suporte",
+  suporte: defineLens("suporte", {
     label: "Suporte",
     type: "servico",
-    homeHref: "/suporte",
-    projectsHref: "/suporte/projects",
     seo: {
-      title: `Suporte — ${LOGOTYPE}`,
+      title: `Suporte — ${USER.logotype}`,
       description:
         "Serviços de infraestrutura e suporte documentados com processo, decisões e aprendizados.",
     },
@@ -62,31 +92,27 @@ export const LENSES: Record<LensId, LensConfig> = {
       title: "Serviços em operação",
       limit: 4,
       ctaLabel: "Ver catálogo de serviços",
-      ctaHref: "/suporte/projects",
     },
     cards: [
       {
         title: "Catálogo de projetos",
         description:
           "Inventário de serviços, software e automações, priorizado para Suporte.",
-        href: "/suporte/projects",
+        target: "projects",
       },
       {
         title: "Blog",
         description:
           "Cases técnicos e registros de processo, do problema ao aprendizado.",
-        href: "/blog",
+        target: "blog",
       },
     ],
-  },
-  dev: {
-    id: "dev",
+  }),
+  dev: defineLens("dev", {
     label: "Dev",
     type: "software",
-    homeHref: "/dev",
-    projectsHref: "/dev/projects",
     seo: {
-      title: `Dev — ${LOGOTYPE}`,
+      title: `Dev — ${USER.logotype}`,
       description:
         "Software autoral e decisões de desenvolvimento documentadas com processo e aprendizado.",
     },
@@ -94,31 +120,27 @@ export const LENSES: Record<LensId, LensConfig> = {
       title: "Software em produção",
       limit: 4,
       ctaLabel: "Ver catálogo de software",
-      ctaHref: "/dev/projects",
     },
     cards: [
       {
         title: "Catálogo de projetos",
         description:
           "Inventário de serviços, software e automações, priorizado para Desenvolvimento.",
-        href: "/dev/projects",
+        target: "projects",
       },
       {
         title: "Blog",
         description:
           "Cases técnicos e registros de processo, do problema ao aprendizado.",
-        href: "/blog",
+        target: "blog",
       },
     ],
-  },
-  automacao: {
-    id: "automacao",
+  }),
+  automacao: defineLens("automacao", {
     label: "Automação",
     type: "pipeline",
-    homeHref: "/automacao",
-    projectsHref: "/automacao/projects",
     seo: {
-      title: `Automação — ${LOGOTYPE}`,
+      title: `Automação — ${USER.logotype}`,
       description:
         "Pipelines e automações que removem trabalho manual, documentados com processo e aprendizado.",
     },
@@ -126,26 +148,25 @@ export const LENSES: Record<LensId, LensConfig> = {
       title: "Pipelines em operação",
       limit: 4,
       ctaLabel: "Ver catálogo de automações",
-      ctaHref: "/automacao/projects",
     },
     cards: [
       {
         title: "Catálogo de projetos",
         description:
           "Inventário de serviços, software e automações, priorizado para Automação.",
-        href: "/automacao/projects",
+        target: "projects",
       },
       {
         title: "Blog",
         description:
           "Cases técnicos e registros de processo, do problema ao aprendizado.",
-        href: "/blog",
+        target: "blog",
       },
     ],
-  },
+  }),
 };
 
-export function getLens(id: string | undefined): LensConfig {
+export function getLens(id?: string): LensConfig {
   return LENSES[id as LensId] ?? LENSES[DEFAULT_LENS];
 }
 

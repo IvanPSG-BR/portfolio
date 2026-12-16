@@ -1,16 +1,16 @@
 ---
-import { LOGOTYPE } from "../data.ts";
-import { getLensFromPath } from "../lenses.ts";
+import { USER, WEBSITE } from "../data.ts";
+import { getLensFromPath } from "../lib/lenses.ts";
 
 const lens = getLensFromPath(Astro.url.pathname);
 
 const links = [
   { href: lens.homeHref, label: "Início" },
   { href: lens.projectsHref, label: "Projetos" },
-  { href: "/blog", label: "Blog" },
+  { href: WEBSITE.routes.blog, label: "Blog" },
 ];
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isActive = (href: string) =>
   href === lens.homeHref
     ? path === lens.homeHref
@@ -26,7 +26,7 @@ const isActive = (href: string) =>
       href={lens.homeHref}
       class="font-serif text-[1.375rem] font-bold leading-none tracking-tight text-ink transition-colors hover:text-accent"
     >
-      {LOGOTYPE}
+      {USER.logotype}
     </a>
 
     <!-- Desktop -->
@@ -176,5 +176,8 @@ const isActive = (href: string) =>
     setOpen(false);
   };
 
-  document.addEventListener("astro:page-load", initNav);
+  if (document.documentElement.dataset.navBound !== "true") {
+    document.documentElement.dataset.navBound = "true";
+    document.addEventListener("astro:page-load", initNav);
+  }
 </script>

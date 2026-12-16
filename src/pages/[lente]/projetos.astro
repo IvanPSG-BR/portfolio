@@ -5,9 +5,10 @@ import Footer from "../../components/Footer.astro";
 import LensSwitch from "../../components/LensSwitch.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { getCollection } from "astro:content";
-import { LOGOTYPE } from "../../data.ts";
-import { LENSES, type LensConfig, LENS_IDS } from "../../lenses.ts";
+import { USER, WEBSITE } from "../../data.ts";
+import { LENSES, type LensConfig, LENS_IDS } from "../../lib/lenses.ts";
 import { sortProjects } from "../../lib/projects.ts";
+import { resolveLensRoute } from "../../lib/routes.ts";
 
 export function getStaticPaths() {
   return LENS_IDS.map((lens) => ({
@@ -22,13 +23,19 @@ const projects = sortProjects(await getCollection("projects"), lens.id);
 const posts = await getCollection("blog");
 
 const breadcrumbs = [
-  { name: "Início", url: lens.homeHref },
-  { name: "Projetos", url: lens.projectsHref },
+  {
+    ...WEBSITE.breadcrumbs.home,
+    url: resolveLensRoute(WEBSITE.breadcrumbs.home.url, lens.id),
+  },
+  {
+    ...WEBSITE.breadcrumbs.projects,
+    url: resolveLensRoute(WEBSITE.breadcrumbs.projects.url, lens.id),
+  },
 ];
 ---
 
 <BaseLayout
-  title={`Catálogo de projetos — ${lens.label} — ${LOGOTYPE}`}
+  title={`Catálogo de projetos — ${lens.label} — ${USER.logotype}`}
   description={lens.seo.description}
   image={lens.seo.image}
   breadcrumbs={breadcrumbs}

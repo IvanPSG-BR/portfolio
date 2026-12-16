@@ -45,3 +45,6 @@ Visualização das tarefas simples (usuário/agentes) e planos de implementaçã
       de cores diferentes (talvez título em branco) #15
       `Detalhes: Incômodo pessoal que, novamente, tem relação com "tudo em cor de destaque, nada destaca"`
 - [X] Criar um `src/data.ts` para pôr os valores que atualmente se encontram como variáveis de ambiente secretas sem haver necessidade real. PS: lembrar de incluir o arquivo à [Licença de Conteúdo](LICENSE_CONTENT.md) #19
+- [x] Redesenhar página `/server` e página dos serviços presentes nela #9
+      `Detalhes: substituída por rotas de lente e catálogo de projetos (ADR 0002).`
+- [x] Pensar no ícone favicon e implementá-lo #16

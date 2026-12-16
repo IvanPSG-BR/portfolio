@@ -10,11 +10,12 @@ import { LinkedInAdapter } from "./adapters/linkedin.ts";
 import type { DistributorAdapter } from "./adapters/types.ts";
 import { TerminalError } from "./adapters/types.ts";
 import type { ContentDeliveryTag } from "./routes.ts";
-import { DOMAINS } from "../data.ts";
-
-const BLOG_DIR = "src/content/blog";
-const DIST_BLOG_DIR = "dist/blog";
-const DRY_RUN_DIR = "dist/dry-run";
+import { WEBSITE } from "../data.ts";
+import {
+  BLOG_DIR,
+  BLOG_DIST_DIR,
+  DRY_RUN_DIR,
+} from "../lib/paths.ts";
 
 type LogLevel = "info" | "warn" | "error";
 
@@ -56,7 +57,7 @@ function errorMessage(err: unknown): string {
 }
 
 function resolveSiteUrl(raw?: string): string {
-  const domain = raw?.trim() || DOMAINS[0];
+  const domain = raw?.trim() || WEBSITE.domains[0];
   const base = /^https?:\/\//.test(domain) ? domain : `https://${domain}`;
   return base.replace(/\/+$/, "");
 }
@@ -200,7 +201,7 @@ async function run(): Promise<RunResult> {
   }
 
   for (const { slug, data, redes } of pending) {
-    const htmlPath = `${DIST_BLOG_DIR}/${slug}/index.html`;
+    const htmlPath = `${BLOG_DIST_DIR}/${slug}/index.html`;
     let html: string;
 
     try {

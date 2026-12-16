@@ -1,6 +1,9 @@
 ---
-import type { LensConfig } from "../lenses.ts";
-import type { ProjectEntryLike } from "../lib/projects.ts";
+import type { LensConfig } from "../lib/lenses.ts";
+import {
+  getProjectTitle,
+  type ProjectEntryLike,
+} from "../lib/projects.ts";
 import StatusBadge from "./StatusBadge.astro";
 
 interface Props {
@@ -21,7 +24,9 @@ const { projects, lens } = Astro.props;
           <ul class="mt-5 space-y-4">
             {projects.map((project) => (
               <li class="flex items-center justify-between gap-4">
-                <span class="text-body text-ink">{project.data.title}</span>
+                <span class="text-body text-ink">
+                  {getProjectTitle(project)}
+                </span>
                 <StatusBadge status={project.data.status} />
               </li>
             ))}

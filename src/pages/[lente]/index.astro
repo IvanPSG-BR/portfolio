@@ -6,13 +6,8 @@ import Footer from "../../components/Footer.astro";
 import LensSwitch from "../../components/LensSwitch.astro";
 import ProjectPanel from "../../components/ProjectPanel.astro";
 import { getCollection } from "astro:content";
-import {
-  CURRENT_COMPANY,
-  EDUCATION,
-  FULL_NAME,
-  REGION,
-} from "../../data.ts";
-import { LENSES, type LensConfig, LENS_IDS } from "../../lenses.ts";
+import { USER, WEBSITE } from "../../data.ts";
+import { LENSES, type LensConfig, LENS_IDS } from "../../lib/lenses.ts";
 import { sortProjects } from "../../lib/projects.ts";
 
 export function getStaticPaths() {
@@ -27,26 +22,21 @@ const { lens } = Astro.props as { lens: LensConfig };
 const projects = sortProjects(await getCollection("projects"), lens.id);
 const panelProjects = projects.slice(0, lens.painel.limit);
 
-const education = EDUCATION.map((item) =>
+const education = USER.education.map((item) =>
   `${item.level} em ${item.degree} (${item.inProgress ? "cursando" : "finalizado"})`
 ).join(" · ");
 
 const heroMeta = [
-  REGION,
+  USER.region,
   education,
-  CURRENT_COMPANY && `Atualmente na ${CURRENT_COMPANY}`,
+  USER.currentCompany && `Atualmente na ${USER.currentCompany}`,
 ].filter(Boolean).join(" · ");
-
-const breadcrumbs = [
-  { name: "Início", url: lens.homeHref },
-];
 ---
 
 <BaseLayout
   title={lens.seo.title}
   description={lens.seo.description}
   image={lens.seo.image}
-  breadcrumbs={breadcrumbs}
 >
   <NavBar />
 
@@ -58,11 +48,11 @@ const breadcrumbs = [
             Estagiário em TI · Infraestrutura, Desenvolvimento & Automação
           </p>
           <h1 class="mt-6 text-display text-balance md:text-left">
-            {FULL_NAME}
+            {USER.fullName}
           </h1>
           <p class="mt-8 max-w-[60ch] text-body-lg text-ink-secondary">
             Infraestrutura, desenvolvimento e automação — construídos e
-            documentados por {FULL_NAME}.
+            documentados por {USER.fullName}.
           </p>
 
           <p class="mt-6 font-mono text-label uppercase text-ink-muted">
@@ -71,7 +61,7 @@ const breadcrumbs = [
 
           <div class="mt-12 flex flex-wrap items-center gap-4">
             <a
-              href="/curriculo.pdf"
+              href={WEBSITE.resumePath}
               target="_blank"
               rel="noopener noreferrer"
               class="rounded-sm bg-cta px-6 py-3 font-mono text-label font-medium uppercase tracking-wider text-canvas transition-colors hover:bg-cta-hover"

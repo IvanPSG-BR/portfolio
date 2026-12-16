@@ -4,8 +4,10 @@ import {
   getAccessHref,
   getAccessNote,
   getCaseHref,
+  getProjectTitle,
   type ProjectEntryLike,
   sortProjects,
+  validateProjectRules,
 } from "./projects.ts";
 
 function project(
@@ -15,7 +17,7 @@ function project(
   return {
     id,
     data: {
-      title: `Implantação ${id}`,
+      title: id,
       summary: "Resumo",
       stack: [],
       status: "operacional",
@@ -35,9 +37,9 @@ function post(id: string, draft = false): BlogEntryLike {
 
 Deno.test("ordena o tipo correspondente à lente primeiro sem esconder os demais", () => {
   const entries = [
-    project("software", { type: "software", title: "Desenvolvimento site" }),
-    project("servico", { type: "servico", title: "Implantação servidor" }),
-    project("pipeline", { type: "pipeline", title: "Automação posts" }),
+    project("software", { type: "software", title: "site" }),
+    project("servico", { type: "servico", title: "servidor" }),
+    project("pipeline", { type: "pipeline", title: "posts" }),
   ];
 
   const sorted = sortProjects(entries, "suporte");
@@ -53,27 +55,27 @@ Deno.test("ordena o tipo correspondente à lente primeiro sem esconder os demais
 Deno.test("ordena por pinned, status, título, data e id dentro do grupo", () => {
   const entries = [
     project("a", {
-      title: "Implantação B",
+      title: "B",
       status: "experimental",
       pinned: true,
     }),
     project("b", {
-      title: "Implantação A",
+      title: "A",
       status: "operacional",
       pinned: true,
     }),
     project("c", {
-      title: "Implantação A",
+      title: "A",
       status: "operacional",
       publishedAt: new Date("2026-02-01T00:00:00Z"),
     }),
     project("d", {
-      title: "Implantação A",
+      title: "A",
       status: "operacional",
       publishedAt: new Date("2026-03-01T00:00:00Z"),
     }),
     project("e", {
-      title: "Implantação A",
+      title: "A",
       status: "operacional",
       publishedAt: new Date("2026-03-01T00:00:00Z"),
     }),
@@ -159,4 +161,84 @@ Deno.test("acesso público expõe URL; privado e nenhum não expõem", () => {
   assert.equal(getAccessNote(privateEntry), "operacional · acesso restrito");
   assert.equal(getAccessNote(publicEntry), undefined);
   assert.equal(getAccessNote(noneEntry), undefined);
+});
+
+Deno.test("prefixo do título é derivado do type", () => {
+  assert.equal(
+    getProjectTitle(project("servico", { title: "servidor" })),
+    "Implantação do servidor",
+  );
+  assert.equal(
+    getProjectTitle(
+      project("software", { type: "software", title: "portfólio" }),
+    ),
+    "Desenvolvimento do portfólio",
+  );
+  assert.equal(
+    getProjectTitle(project("pipeline", { type: "pipeline", title: "posts" })),
+    "Automação de posts",
+  );
+});
+
+Deno.test("título guarda só o nome do projeto, sem prefixo hardcoded", () => {
+  const issues = validateProjectRules({
+    title: "Implantação do app",
+    type: "servico",
+    access: "none",
+  });
+
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0].path, "title");
+  assert.match(issues[0].message, /prefixo/);
+});
+
+Deno.test("acesso público exige URL http(s)", () => {
+  const semUrl = validateProjectRules({
+    title: "app",
+    type: "servico",
+    access: "public",
+  });
+
+  assert.equal(semUrl.length, 1);
+  assert.equal(semUrl[0].path, "url");
+
+  const esquemaInvalido = validateProjectRules({
+    title: "app",
+    type: "servico",
+    access: "public",
+    url: "javascript:alert(1)",
+  });
+
+  assert.equal(esquemaInvalido.length, 1);
+  assert.equal(esquemaInvalido[0].path, "url");
+
+  const valido = validateProjectRules({
+    title: "app",
+    type: "servico",
+    access: "public",
+    url: "https://exemplo.ivanpsg.me",
+  });
+
+  assert.deepEqual(valido, []);
+});
+
+Deno.test("repositório opcional deve usar http(s)", () => {
+  const invalido = validateProjectRules({
+    title: "app",
+    type: "servico",
+    access: "none",
+    repository: "git@github.com:IvanPSG-BR/portfolio-suporte.git",
+  });
+
+  assert.equal(invalido.length, 1);
+  assert.equal(invalido[0].path, "repository");
+
+  const valido = validateProjectRules({
+    title: "app",
+    type: "servico",
+    access: "none",
+    repository: "https://github.com/IvanPSG-BR/portfolio-suporte",
+  });
+
+  assert.deepEqual(valido, []);
 });

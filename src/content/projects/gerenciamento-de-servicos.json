@@ -1,0 +1,18 @@
+{
+  "title": "gerenciamento de serviços em servidor Termux",
+  "summary": "Serviços em segundo plano no Termux/Proot com runit, sem depender de systemd.",
+  "stack": [
+    "Termux",
+    "Proot",
+    "runit",
+    "Bash",
+    "tmux"
+  ],
+  "status": "operacional",
+  "type": "servico",
+  "access": "none",
+  "case": "gerenciamento-de-servicos",
+  "publishedAt": "2026-12-14",
+  "pinned": true,
+  "placeholder": false
+}

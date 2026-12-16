@@ -1,0 +1,18 @@
+{
+  "title": "distribuição de posts para o LinkedIn",
+  "summary": "Pipeline CI/CD que publica posts do blog no LinkedIn a partir de push na main.",
+  "stack": [
+    "TypeScript",
+    "Deno",
+    "GitHub Actions",
+    "YAML",
+    "LinkedIn Posts API",
+    "OAuth 2.0"
+  ],
+  "status": "operacional",
+  "type": "pipeline",
+  "access": "none",
+  "publishedAt": "2026-12-16",
+  "pinned": true,
+  "placeholder": false
+}

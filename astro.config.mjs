@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 
-import { DOMAINS } from "./src/data.ts";
+import { WEBSITE } from "./src/data.ts";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import keystatic from "@keystatic/astro";
@@ -11,7 +11,7 @@ import tailwindcss from "@tailwindcss/vite";
 const isBuild = process.env.NODE_ENV === "prod" ||
   process.argv.includes("build");
 
-const baseUrl = `https://${DOMAINS[0]}`;
+const baseUrl = `https://${WEBSITE.domains[0]}`;
 
 export default defineConfig({
   site: baseUrl,
@@ -20,18 +20,13 @@ export default defineConfig({
       serialize(item) {
         const url = item.url;
 
-        // Home: highest priority, changes often.
-        if (/^https?:\/\/[^/]+\/?$/.test(url)) {
-          return { ...item, changefreq: "daily", priority: 1.0 };
-        }
-
         // Lens homes.
         if (/\/(suporte|dev|automacao)\/?$/.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.8 };
         }
 
         // Lens catalogs.
-        if (/\/(suporte|dev|automacao)\/projects\/?$/.test(url)) {
+        if (/\/(suporte|dev|automacao)\/projetos\/?$/.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.7 };
         }
 

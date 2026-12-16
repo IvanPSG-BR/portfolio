@@ -1,7 +1,7 @@
 # Plano de Implementação: Lentes e Catálogo de Projetos
 
 > **Fonte de verdade:** [`.docs/adr/0002-lentes-e-catalogo-de-projetos.md`](../adr/0002-lentes-e-catalogo-de-projetos.md) (D1–D9).
-> **Objetivo:** substituir o posicionamento exclusivo de suporte e a página `/server` por rotas estáticas de lente (`/suporte`, `/dev`, `/automacao`), catálogo aninhado (`/[lente]/projects`) e inventário de projetos em coleção própria, com cases vivendo no blog.
+> **Objetivo:** substituir o posicionamento exclusivo de suporte e a página `/server` por rotas estáticas de lente (`/suporte`, `/dev`, `/automacao`), catálogo aninhado (`/[lente]/projetos`) e inventário de projetos em coleção própria, com cases vivendo no blog.
 > **Branch:** `feat/multi-lens-and-projects-catalog` (já existe; D9).
 > **Regra de ouro:** o agente **não faz `git push`**. Todos os commits ficam locais; o autor revisa e publica. Não mergear em produção antes do gate de conteúdo da D9.
 > **D10 fora do escopo:** suporte long-form no LinkedIn e teaser de IA são pós-MVP e ficam fora desta branch; não alterar o pipeline `src/content-delivery/`.
@@ -14,7 +14,7 @@
 2. Trabalhar na branch `feat/multi-lens-and-projects-catalog`; verificar o worktree antes de começar (já há `ARCHITECTURE.md` modificado e a ADR 0002 não rastreada).
 3. Manter os commits na ordem da §5; cada commit deve passar em `deno fmt`, `deno lint` e `deno run build`.
 4. Usar `rtk` para comandos `git` quando disponível.
-5. Não criar página neutra `/projects`, página de detalhe de projeto nem renderizar corpo MDX de case no catálogo: `/projects` é só redirect e `/projects` de inventário são os cards da lente (D2, D6).
+5. Não criar página neutra `/projetos`, página de detalhe de projeto nem renderizar corpo MDX de case no catálogo: `/projetos` é só redirect e os catálogos de inventário são `/[lente]/projetos`, com cards da lente (D2, D6).
 6. Não alterar `src/content-delivery/`, o schema do blog, o campo `source` do blog nem o workflow de distribuição.
 7. Não fazer `git push`. Ao final, entregar resumo do que foi feito e o resultado do gate de conteúdo D9.
 8. Ao concluir a implementação, mover este plano de `.agents/PLAN.md` para `.docs/plan-history/02-lentes-e-catalogo-de-projetos.md` e indexar em `.docs/plan-history/00-index.md`.
@@ -26,12 +26,12 @@
 ### 1.1 Dentro do escopo
 
 - Configuração única de lentes (`suporte`, `dev`, `automacao`), com painel e cards Explore por lente (D1).
-- Rotas SSG `/suporte`, `/dev`, `/automacao` e `/[lente]/projects` via `getStaticPaths`, com layout compartilhado, título/meta/OG/breadcrumbs por rota (D2).
+- Rotas SSG `/suporte`, `/dev`, `/automacao` e `/[lente]/projetos` via `getStaticPaths`, com layout compartilhado, título/meta/OG/breadcrumbs por rota (D2).
 - Switch de lente como navegação com `ClientRouter` do Astro, URL sempre sincronizada (D3).
 - `public/_redirects` com os três redirects versionados (D4).
 - Ordenação pura em build, parameterizada por lente, no catálogo e no painel da home (D5).
 - Renomear coleção `server` → `projects`; catálogo como inventário; cases como posts do blog com tag temática; `case: reference("blog")` opcional sem botão morto (D6).
-- Schema de projeto com `type` único obrigatório e validação de autoria do título (D7).
+- Schema de projeto com `type` único obrigatório e prefixo de autoria do título derivado do tipo, nunca hardcoded (D7).
 - `access: public | private | none` com renderização condicional e sem link morto (D8).
 - Migração dos conteúdos atuais e gate de conteúdo mínimo real por lente antes de produção (D9).
 - Atualização de documentação afetada e fechamento do TODO #9.
@@ -41,8 +41,8 @@
 - D10: artigos long-form no LinkedIn, publicação via MDP, companheiro gerado por IA, disclaimer e emenda ao invariante POSSE.
 - Qualquer mudança em `src/content-delivery/`, adaptador LinkedIn, workflow `delivery.yml` ou índice `.content-delivery.json`.
 - Alterações no schema do blog (`source`, `draft`, `tags`, `pinned`, `placeholder`) e na busca por tags do blog.
-- Página de detalhe de projeto (`/[lente]/projects/[slug]`): cases vivem no blog.
-- Página neutra `/projects`: apenas redirect.
+- Página de detalhe de projeto (`/[lente]/projetos/[slug]`): cases vivem no blog.
+- Página neutra `/projetos`: apenas redirect.
 - Imagens novas, notificação por e-mail, novas redes sociais.
 - Atualização do Keystatic para as novas coleções (config atual está desatualizada e não cobre `server`/`blog`; registrar como pendência separada se necessário).
 
@@ -79,9 +79,9 @@ Config única em `src/lenses.ts`:
 
 | Lente (`id`) | Label | Tipo correspondente (`type`) | Home | Catálogo |
 |---|---|---|---|---|
-| `suporte` | Suporte | `servico` | `/suporte` | `/suporte/projects` |
-| `dev` | Dev | `software` | `/dev` | `/dev/projects` |
-| `automacao` | Automação | `pipeline` | `/automacao` | `/automacao/projects` |
+| `suporte` | Suporte | `servico` | `/suporte` | `/suporte/projetos` |
+| `dev` | Dev | `software` | `/dev` | `/dev/projetos` |
+| `automacao` | Automação | `pipeline` | `/automacao` | `/automacao/projetos` |
 
 - `DEFAULT_LENS = "suporte"` (D4).
 - Cada lente define `seo` (`title`, `description`, `image?`), `painel` (`title`, `limit`, `ctaLabel`, `ctaHref`) e `cards` (array de cards Explore com `title`, `description`, `href`).
@@ -91,19 +91,20 @@ Config única em `src/lenses.ts`:
 
 ### 3.2 Schema da coleção `projects`
 
-Renomear `src/content/server/` → `src/content/projects/` e a coleção `server` → `projects` em `src/content.config.ts`.
+Renomear `src/content/server/` → `src/content/projects/` e a coleção `server` → `projects` em `src/content.config.ts`. Os projetos são dados puros de inventário, não prosa: cada projeto vive em um arquivo JSON próprio em `src/content/projects/<id>.json`, carregado com `glob({ pattern: "**/*.json", base: "./src/content/projects" })`. O nome do arquivo é o `id` usado na ordenação e em mensagens de erro; `publishedAt` em JSON é uma string ISO convertida por `z.coerce.date()`; `case` continua como `reference("blog")` opcional. Não há corpo MDX a renderizar.
 
 Campos:
 
 | Campo | Schema | Observação |
 |---|---|---|
-| `title` | `z.string()` | Validado contra o verbo de autoria do `type` |
+| `title` | `z.string()` | Guarda apenas o nome do projeto; o prefixo de autoria é derivado do `type` |
 | `summary` | `z.string()` | Descrição breve do inventário |
 | `stack` | `z.array(z.string()).default([])` | Mantém badges atuais |
 | `status` | `z.enum(["operacional", "experimental", "fora de serviço"]).default("operacional")` | Mantém vocabulário atual |
 | `type` | `z.enum(["servico", "software", "pipeline"])` | Obrigatório, único (D7) |
 | `access` | `z.enum(["public", "private", "none"])` | Obrigatório (D8) |
-| `url` | `z.string().url().optional()` | Obrigatório quando `access: public`; não renderizar para `private`/`none` |
+| `url` | `z.url().optional()` | Obrigatório quando `access: public`; não renderizar para `private`/`none` |
+| `repository` | `z.url().optional()` | URL do repositório do projeto; opcional, renderizada como ação própria |
 | `case` | `reference("blog").optional()` | Referência ao post de case no blog (D6) |
 | `publishedAt` | `z.coerce.date()` | Mantém data |
 | `pinned` | `z.boolean().default(false)` | Ordenação secundária (D5) |
@@ -112,7 +113,8 @@ Campos:
 Validações em build (via `superRefine` no schema ou helper de build):
 
 - `access === "public"` exige `url`; `private` e `none` nunca renderizam link de acesso.
-- Título deve começar com o verbo do `type` (D7): `servico` → `Implantação `; `software` → `Desenvolvimento `; `pipeline` → `Automação `. Aceitar artigo `do/da/de` para concordância em português; o verbo é o contrato. Exemplo: `"Implantação do Excalidraw"`, `"Desenvolvimento do portfólio ivanpsg.me"`, `"Automação de distribuição de posts"`.
+- `title` guarda apenas o nome do projeto; o prefixo completo é derivado do `type` (D7): `servico` → `Implantação do`; `software` → `Desenvolvimento do`; `pipeline` → `Automação de`. O schema rejeita `title` que já comece com um desses prefixos, para não duplicar a autoria. Exemplo de dado: `"title": "portfólio ivanpsg.me"`; exibição: `"Desenvolvimento do portfólio ivanpsg.me"`.
+- `repository` é opcional e, quando presente, deve usar `http`/`https`; não é a mesma URL de acesso ao serviço (`url`).
 - `order` é removido do schema; a ordenação passa a ser pela função pura da D5.
 - Referência `case` para post inexistente deve falhar o build (erro explícito); referência para post existente com `draft: true` é válida, mas não renderiza botão até publicar.
 - O schema do blog não muda; cases são posts normais em `src/content/blog/*.mdx` com tag temática. O pipeline de distribuição continua lendo apenas essa pasta (D6).
@@ -131,28 +133,30 @@ Função pura `sortProjects(entries, lensId)` em `src/lib/projects.ts`, sem efei
 
 Card de inventário em `src/components/ProjectCard.astro`:
 
-- Título (já com verbo de autoria), `summary`, status, tipo, stack e badge `exemplo` quando `placeholder: true`.
+- Título exibido como `getProjectTitle(project)` (prefixo derivado do `type` + `title` do JSON), `summary`, status, tipo, stack e badge `exemplo` quando `placeholder: true`.
 - **Case:** botão `Ler case →` para `/blog/<slug>` somente se `case` existir e o post referenciado estiver publicado (`draft: false`). Sem case ou com case em rascunho: nenhum botão (nunca link morto).
 - **Acesso público:** botão `Acessar` para `url` somente quando `access: "public"` (com `target="_blank"` e `rel="noopener noreferrer"`).
+- **Repositório:** botão `Repositório ↗` para `repository` quando presente, independente de `access`, com `target="_blank"` e `rel="noopener noreferrer"`.
 - **Acesso privado:** texto `status · acesso restrito`, sem botão nem link para login/Zero Trust.
 - **Sem acesso:** nenhum botão de acesso.
-- O catálogo não renderiza o corpo MDX do case nem cria rota de detalhe; é inventário de cards.
+- O catálogo não renderiza corpo de case nem cria rota de detalhe; só renderiza os dados JSON do inventário, e o case vive no blog.
 
 ### 3.5 Rotas e redirects
 
 | URL | Comportamento |
 |---|---|
 | `/` | `302` → `/suporte` via `public/_redirects` |
-| `/projects` | `302` → `/suporte/projects` via `public/_redirects` |
-| `/server` | `301` → `/projects` via `public/_redirects` |
+| `/projetos` | `302` → `/suporte/projetos` via `public/_redirects` |
+| `/projects` | `301` → `/projetos` via `public/_redirects` (rota antiga em inglês) |
+| `/server` | `301` → `/projetos` via `public/_redirects` |
 | `/suporte`, `/dev`, `/automacao` | Home da lente, SSG via `getStaticPaths` |
-| `/suporte/projects`, `/dev/projects`, `/automacao/projects` | Catálogo da lente, SSG via `getStaticPaths` |
+| `/suporte/projetos`, `/dev/projetos`, `/automacao/projetos` | Catálogo da lente, SSG via `getStaticPaths` |
 | `/blog`, `/blog/[slug]` | Mantidos como estão |
 | `/server/[slug]` | Removido; cases passam a ser `/blog/[slug]` |
 
 - `public/_redirects` é a única fonte dos redirects (D4); não usar dashboard da Cloudflare nem `redirects` no `astro.config.mjs`.
 - Remover `src/pages/index.astro`, `src/pages/server/index.astro` e `src/pages/server/[slug].astro`.
-- `src/pages/[lente]/index.astro` e `src/pages/[lente]/projects.astro` compartilham layout e usam `getStaticPaths` com as três lentes.
+- `src/pages/[lente]/index.astro` e `src/pages/[lente]/projetos.astro` compartilham layout e usam `getStaticPaths` com as três lentes.
 - Título, meta description, canonical, OG/Twitter e breadcrumbs por rota; `seo.image` por lente com fallback `/og-image.png`.
 - Atualizar `sitemap.serialize` em `astro.config.mjs` para as novas rotas (remover regras de `/server`); redirects não entram no sitemap.
 - Atualizar `src/pages/llms.txt.ts` com as três lentes, catálogos e blog; remover `/server`.
@@ -187,15 +191,15 @@ src/
 ├── pages/
 │   ├── [lente]/
 │   │   ├── index.astro                # novo: home da lente
-│   │   └── projects.astro             # novo: catálogo da lente
+│   │   └── projetos.astro             # novo: catálogo da lente
 │   ├── blog/                          # atualizar scripts transition-safe
 │   ├── index.astro                    # remover
 │   ├── server/                        # remover
 │   └── llms.txt.ts                    # atualizar
 ├── content/
-│   ├── projects/                      # renomeado de server/
+│   ├── projects/                      # renomeado de server/; um JSON por projeto
 │   └── blog/                          # cases novos (sem mudança de schema)
-├── content.config.ts                  # renomear coleção + schema projects
+├── content.config.ts                  # renomear coleção + schema projects + loader JSON
 ├── styles/global.css                  # ajustes de reduced motion se necessário
 public/
 └── _redirects                         # novo: 3 redirects da D4
@@ -213,14 +217,14 @@ Cada commit deve deixar o build verde. Não fazer push.
 
 - Criar `src/lenses.ts` com ids, labels, mapeamento tipo↔lente, `DEFAULT_LENS`, `seo`, `painel`, `cards` e helper `getLens`.
 - Criar `src/lib/projects.ts` com `sortProjects`, resolução de case publicado e regras de exibição de acesso.
-- Criar `src/lib/projects_test.ts` cobrindo: tipo correspondente primeiro, todos os projetos presentes, `pinned`, status, desempate por título/data/id, case rascunho sem botão, case inexistente erro, `access` public/private/none.
+- Criar `src/lib/projects_test.ts` cobrindo: tipo correspondente primeiro, todos os projetos presentes, `pinned`, status, desempate por título/data/id, case rascunho sem botão, case inexistente erro, `access` public/private/none, prefixo de título derivado do tipo e validação de `repository`.
 - Rodar `deno test src/lib/` e `deno run build`.
 
 ### Commit 2 — `feat(content): renomeia coleção server para projects e define schema`
 
-- Mover `src/content/server/*.mdx` para `src/content/projects/`.
-- Atualizar `src/content.config.ts`: remover `server`, criar `projects` com schema da §3.2, manter `blog` inalterado.
-- Migrar frontmatter das 4 entradas atuais: `type: servico`, `access` coerente (`private` ou `none`; nunca `public` sem URL segura), título com prefixo `Implantação ...`, remover `order`, adicionar `pinned: false`, manter `placeholder: true` apenas como transição.
+- Criar um JSON por projeto em `src/content/projects/<id>.json` (sem `.mdx`), com o `id` vindo do nome do arquivo.
+- Atualizar `src/content.config.ts`: remover `server`, criar `projects` com schema da §3.2 e loader `glob({ pattern: "**/*.json", base: "./src/content/projects" })`, manter `blog` inalterado.
+- Migrar os dados das 4 entradas atuais para JSON: `type: "servico"`, `access` coerente (`private` ou `none`; nunca `public` sem URL segura), `title` apenas com o nome do projeto (sem prefixo `Implantação ...`), remover `order`, adicionar `pinned: false`, manter `placeholder: true` apenas como transição; `publishedAt` como string ISO.
 - Criar entradas iniciais de `dev` (projeto do próprio site, `type: software`, `access: public` com URL ou `none` conforme decisão de conteúdo) e `automacao` (pipeline de distribuição, `type: pipeline`, `access: none`), com fatos reais e sem placeholder.
 - Atualizar temporariamente as páginas antigas (`index.astro`, `server/index.astro`, `server/[slug].astro`) para ler `projects` e compilar; elas serão removidas no Commit 3.
 - Rodar `deno fmt`, `deno lint` e `deno run build`.
@@ -234,17 +238,19 @@ Cada commit deve deixar o build verde. Não fazer push.
   - painel da lente com projetos ordenados por `sortProjects` e limitados por `painel.limit`;
   - cards Explore de `lens.cards`;
   - `BaseLayout` com `seo.title`, `seo.description`, `seo.image` e breadcrumbs.
-- Criar `src/pages/[lente]/projects.astro`:
+- Criar `src/pages/[lente]/projetos.astro`:
   - `getStaticPaths` das três lentes;
   - catálogo com todos os projetos ordenados por `sortProjects` (nada escondido);
-  - cards sem corpo MDX, com botões condicionais de case e acesso;
+  - cards sem corpo MDX, com botões condicionais de case, acesso e repositório;
   - título/meta/OG/breadcrumbs da rota.
 - Remover `src/pages/index.astro`, `src/pages/server/index.astro` e `src/pages/server/[slug].astro`.
 - Criar `public/_redirects` com exatamente:
   ```text
   / /suporte 302
-  /projects /suporte/projects 302
-  /server /projects 301
+  /projetos /suporte/projetos 302
+  /projects /projetos 301
+  /server /projetos 301
+  /server/* /suporte/projetos 301
   ```
 - Atualizar `NavBar.astro` para links cientes da lente e script em `astro:page-load`.
 - Adicionar `<ClientRouter />` em `BaseLayout.astro`; atualizar meta default/descrição e Person schema para identidade generalista; adaptar script de links externos para `astro:page-load`.
@@ -260,7 +266,7 @@ Cada commit deve deixar o build verde. Não fazer push.
 - Verificar que cases não alteram o pipeline: sem mudança em `src/content-delivery/`; tag de rede só entra se o autor quiser distribuir o case.
 - Atualizar `ARCHITECTURE.md` (superfícies, rotas, coleção `projects`, cases no blog, referência à ADR 0002).
 - Atualizar `PRODUCT.md` (posicionamento generalista, páginas/lentes/catálogo, usuários).
-- Atualizar `DESIGN.md` (Status List por lente, cards com case/acesso, switch de lente; âmbar continua reservado a CTA).
+- Atualizar `DESIGN.md` (Status List por lente, cards com case/acesso/repositório, switch de lente; âmbar continua reservado a CTA).
 - Marcar `.docs/TODO.md` #9 como concluído e registrar o plano em `.docs/plan-history/` (após implementação).
 - Rodar todas as verificações da §7.
 
@@ -276,7 +282,7 @@ Não mergear na branch de produção (`main`; a ADR cita `prod`) antes de cumpri
 - [ ] Nenhum `placeholder: true` visível em produção.
 - [ ] Nenhum botão de case para post ausente/rascunho.
 - [ ] Nenhum botão de acesso para `access: private`/`none`; nenhum URL inseguro marcado como público.
-- [ ] Títulos de projetos validados pelo verbo do `type`.
+- [ ] Títulos de projetos sem prefixo hardcoded; prefixo de autoria derivado do `type`.
 
 ---
 
@@ -294,11 +300,11 @@ deno run build
 Verificações manuais no build/servidor de desenvolvimento (`deno run dev:bg`, acessar `/suporte`):
 
 - `/suporte`, `/dev`, `/automacao` renderizam; eyebrow/hero fixos; apenas painel e Explore mudam.
-- `/[lente]/projects` renderiza todos os projetos ordenados; tipo da lente primeiro; `pinned` e status respeitados.
+- `/[lente]/projetos` renderiza todos os projetos ordenados; tipo da lente primeiro; `pinned` e status respeitados.
 - Switch entre homes e entre catálogos não recarrega a página, atualiza a URL e funciona por teclado; voltar/avançar do navegador funciona.
 - Menu mobile, filtro de tags do blog e links externos funcionam após navegação client-side.
-- Card público mostra `Acessar`; privado mostra `status · acesso restrito`; `none` não mostra acesso; case publicado mostra `Ler case →`; rascunho/ausente não mostra botão.
-- `dist/_redirects` contém as três linhas; validar redirects em `wrangler dev`/deploy (o `astro dev` não processa `_redirects`).
+- Card público mostra `Acessar`; privado mostra `status · acesso restrito`; `none` não mostra acesso; case publicado mostra `Ler case →`; rascunho/ausente não mostra botão; `repository` presente mostra `Repositório ↗`.
+- `dist/_redirects` contém as cinco linhas; validar redirects em `wrangler dev`/deploy (o `astro dev` não processa `_redirects`).
 - `sitemap` contém as novas rotas e não contém `/server`; `llms.txt` atualizado.
 - Layout responsivo, foco visível, contraste AA, `prefers-reduced-motion` respeitado.
 
@@ -309,10 +315,10 @@ Verificações manuais no build/servidor de desenvolvimento (`deno run dev:bg`, 
 | D1 | Identidade generalista fixa; somente `painel` e `cards` mudam por lente via config |
 | D2 | 3 homes + 3 catálogos SSG; sem página neutra; título/meta/OG por rota |
 | D3 | `ClientRouter` navega entre rotas de lente/catálogo sem reload; URL sincronizada |
-| D4 | `_redirects` com `/→/suporte 302`, `/projects→/suporte/projects 302`, `/server→/projects 301` |
+| D4 | `_redirects` com `/→/suporte 302`, `/projetos→/suporte/projetos 302`, `/projects→/projetos 301`, `/server→/projetos 301` |
 | D5 | `sortProjects` puro, determinístico, parameterizado; nada escondido; blog inalterado |
 | D6 | Coleção `projects`; catálogo inventário; cases no blog com `case: reference("blog")`; sem botão morto |
-| D7 | `type` único obrigatório; título validado pelo verbo do tipo |
+| D7 | `type` único obrigatório; prefixo de autoria derivado do tipo, nunca hardcoded |
 | D8 | `access` condicional; privado sem link; público só com URL segura |
 | D9 | Branch única; gate de conteúdo mínimo antes de produção |
 | D10 | Fora do escopo; pipeline intacto |

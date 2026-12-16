@@ -63,8 +63,9 @@ candidato constrói o que documenta.
 - Serviços públicos são apenas apps seguros e isolados, mantidos no ar. Serviços
   privados ficam atrás de Zero Trust e não são funil de recrutador; a evidência
   vem do catálogo e dos cases.
-- O conteúdo é mantido via Keystatic (local-first, Git-based) ou edição direta
-  de MDX; todo post nasce no blog, e cases são posts com tag temática.
+- Posts são mantidos via Keystatic (local-first, Git-based) ou edição direta de
+  MDX; projetos do catálogo são arquivos JSON versionados. Todo post nasce no
+  blog, e cases são posts com tag temática.
 - O site é 100% estático e o deploy é disparado por push na `main`. O mesmo push
   pode disparar a distribuição para redes, mas os dois fluxos são independentes.
 
@@ -73,9 +74,9 @@ candidato constrói o que documenta.
 **Páginas previstas:**
 
 - Rotas de lente: `/suporte`, `/dev` e `/automacao`, com catálogo aninhado
-  `/[lente]/projects`; todas geradas estaticamente, com título, meta e OG
-  próprios. `/` e `/projects` apontam para a lente padrão (Suporte), e `/server`
-  redireciona permanentemente para o catálogo. Não existe catálogo neutro: toda
+  `/[lente]/projetos`; todas geradas estaticamente, com título, meta e OG
+  próprios. `/` e `/projetos` apontam para a lente padrão (Suporte), e `/projects`
+  e `/server` redirecionam para `/projetos`. Não existe catálogo neutro: toda
   visualização do catálogo é contextual à lente.
 - Home de lente: eyebrow e hero fixos e generalistas, com CTA para currículo e
   contatos; o switch troca o painel e os cards Explore, navegando entre as rotas

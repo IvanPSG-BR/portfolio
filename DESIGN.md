@@ -331,8 +331,9 @@ opcional.
 - **Metadados:** status (Status List) e tipo único (Serviço, Software, Pipeline)
   em pills mono; badge `exemplo` só quando o conteúdo ainda é placeholder.
 - **Ações:** `Ler case →` somente com case publicado; `Acessar ↗` somente com
-  acesso público. Projeto privado mostra `status · acesso restrito` em texto;
-  projeto sem acesso não mostra ação de acesso. Nunca renderizar botão morto.
+  acesso público; `Repositório ↗` quando houver URL de repositório. Projeto
+  privado mostra `status · acesso restrito` em texto; projeto sem acesso não
+  mostra ação de acesso. Nunca renderizar botão morto.
 - **Estilo:** link de ação em teal (The Uptime Rule); âmbar fica reservado ao CTA
   principal do hero.
 
@@ -350,7 +351,7 @@ opcional.
 ### Lens Switch
 
 - **Uso:** Troca entre as home de lente (`/suporte`, `/dev`, `/automacao`) ou
-  entre os catálogos (`/[lente]/projects`). É navegação real com links, não uma
+  entre os catálogos (`/[lente]/projetos`). É navegação real com links, não uma
   ilha de estado; teclado e fallback sem JavaScript funcionam.
 - **Style:** Container em `{colors.bg-surface}` com borda `{colors.border}` e
   raio 8px; cada lente é uma pill mono com alvo mínimo de 44px. A lente ativa usa

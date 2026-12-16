@@ -1,3 +1,5 @@
 / /suporte 302
-/projects /suporte/projects 302
-/server /projects 301
+/projetos /suporte/projetos 302
+/projects /projetos 301
+/server /projetos 301
+/server/* /suporte/projetos 301
