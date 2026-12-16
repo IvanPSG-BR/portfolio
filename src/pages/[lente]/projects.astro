@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import NavBar from "../../components/NavBar.astro";
+import Footer from "../../components/Footer.astro";
+import LensSwitch from "../../components/LensSwitch.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+import { LOGOTYPE } from "../../data.ts";
+import { LENSES, type LensConfig, LENS_IDS } from "../../lenses.ts";
+import { sortProjects } from "../../lib/projects.ts";
+
+export function getStaticPaths() {
+  return LENS_IDS.map((lens) => ({
+    params: { lente: lens },
+    props: { lens: LENSES[lens] },
+  }));
+}
+
+const { lens } = Astro.props as { lens: LensConfig };
+
+const projects = sortProjects(await getCollection("projects"), lens.id);
+const posts = await getCollection("blog");
+
+const breadcrumbs = [
+  { name: "Início", url: lens.homeHref },
+  { name: "Projetos", url: lens.projectsHref },
+];
+---
+
+<BaseLayout
+  title={`Catálogo de projetos — ${lens.label} — ${LOGOTYPE}`}
+  description={lens.seo.description}
+  image={lens.seo.image}
+  breadcrumbs={breadcrumbs}
+>
+  <NavBar />
+
+  <main id="main" class="mx-auto max-w-300 px-6 py-24 md:py-32">
+    <a
+      href={lens.homeHref}
+      class="font-mono text-label uppercase text-ink-muted transition-colors hover:text-accent"
+    >
+      ← {lens.label}
+    </a>
+
+    <h1 class="mt-6 text-headline text-balance md:text-left">
+      Catálogo de projetos
+    </h1>
+    <p class="mt-6 max-w-[65ch] text-body-lg text-ink-secondary">
+      Inventário de serviços, software e automações. A lente {lens.label} coloca
+      o tipo correspondente primeiro, sem esconder os demais.
+    </p>
+
+    <div class="mt-10">
+      <LensSwitch current={lens.id} surface="projects" />
+    </div>
+
+    {
+      projects.length > 0
+        ? (
+            <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <ProjectCard project={project} posts={posts} />
+              ))}
+            </div>
+          )
+        : (
+            <p class="mt-16 max-w-[65ch] text-body text-ink-secondary">
+              Nenhum projeto cadastrado ainda.
+            </p>
+          )
+    }
+  </main>
+
+  <Footer />
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import {
   CONTACTS,
   CURRENT_COMPANY,
@@ -27,7 +28,7 @@ interface Props {
 
 const {
   title,
-  description = "Portfólio de infraestrutura e suporte técnico — a narrativa do processo como prova.",
+  description = "Portfólio de Ivan Pedro Sampaio Gonçalves — infraestrutura, desenvolvimento e automação com narrativa do processo como prova.",
   image = "/og-image.png",
   type = "website",
   publishedAt,
@@ -62,8 +63,8 @@ const personSchema = {
     ? `Estudante de ${currentEducation.degree}`
     : "Estudante",
   description: currentEducation
-    ? `${educationStatus} em ${currentEducation.degree} com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.`
-    : "Com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.",
+    ? `${educationStatus} em ${currentEducation.degree} com prática em infraestrutura, desenvolvimento e automação, documentando projetos e cases técnicos.`
+    : "Com prática em infraestrutura, desenvolvimento e automação, documentando projetos e cases técnicos.",
   email: `mailto:${CONTACTS.email}`,
   sameAs,
   ...(CURRENT_COMPANY
@@ -110,6 +111,7 @@ const breadcrumbSchema = breadcrumbs.length
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
@@ -175,13 +177,16 @@ const breadcrumbSchema = breadcrumbs.length
     <slot />
 
     <script>
-      // Open external links in new tab
-      document.querySelectorAll("a[href^='http']").forEach((a) => {
-        if (!a.hasAttribute("target")) {
-          a.setAttribute("target", "_blank");
-          a.setAttribute("rel", "noopener noreferrer");
-        }
-      });
+      const initExternalLinks = () => {
+        document.querySelectorAll("a[href^='http']").forEach((a) => {
+          if (!a.hasAttribute("target")) {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener noreferrer");
+          }
+        });
+      };
+
+      document.addEventListener("astro:page-load", initExternalLinks);
     </script>
   </body>
 </html>

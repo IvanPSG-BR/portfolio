@@ -1,0 +1,42 @@
+---
+import type { LensConfig } from "../lenses.ts";
+import type { ProjectEntryLike } from "../lib/projects.ts";
+import StatusBadge from "./StatusBadge.astro";
+
+interface Props {
+  projects: ProjectEntryLike[];
+  lens: LensConfig;
+}
+
+const { projects, lens } = Astro.props;
+---
+
+<aside class="rounded-md border border-line bg-surface p-6">
+  <p class="font-mono text-label uppercase text-ink-muted">
+    {lens.painel.title}
+  </p>
+  {
+    projects.length > 0
+      ? (
+          <ul class="mt-5 space-y-4">
+            {projects.map((project) => (
+              <li class="flex items-center justify-between gap-4">
+                <span class="text-body text-ink">{project.data.title}</span>
+                <StatusBadge status={project.data.status} />
+              </li>
+            ))}
+          </ul>
+        )
+      : (
+          <p class="mt-5 text-body text-ink-secondary">
+            Nenhum projeto cadastrado ainda.
+          </p>
+        )
+  }
+  <a
+    href={lens.painel.ctaHref}
+    class="mt-6 inline-block font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
+  >
+    {lens.painel.ctaLabel} →
+  </a>
+</aside>

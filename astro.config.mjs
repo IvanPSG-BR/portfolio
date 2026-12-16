@@ -25,13 +25,23 @@ export default defineConfig({
           return { ...item, changefreq: "daily", priority: 1.0 };
         }
 
-        // Section indexes (server, blog).
-        if (/\/(server|blog)\/?$/.test(url)) {
+        // Lens homes.
+        if (/\/(suporte|dev|automacao)\/?$/.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.8 };
         }
 
-        // Individual cases and posts.
-        if (/\/(server|blog)\/.+/.test(url)) {
+        // Lens catalogs.
+        if (/\/(suporte|dev|automacao)\/projects\/?$/.test(url)) {
+          return { ...item, changefreq: "weekly", priority: 0.7 };
+        }
+
+        // Blog index.
+        if (/\/blog\/?$/.test(url)) {
+          return { ...item, changefreq: "weekly", priority: 0.8 };
+        }
+
+        // Blog posts and cases.
+        if (/\/blog\/.+/.test(url)) {
           return { ...item, changefreq: "monthly", priority: 0.6 };
         }
 

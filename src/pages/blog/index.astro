@@ -129,29 +129,34 @@ const breadcrumbs = [
   <Footer />
 
   <script>
-    const buttons = Array.from(document.querySelectorAll("[data-filter]"));
-    const cards = Array.from(document.querySelectorAll("[data-post]"));
+    const initBlogFilters = () => {
+      const buttons = Array.from(document.querySelectorAll("[data-filter]"));
+      const cards = Array.from(document.querySelectorAll("[data-post]"));
 
-    const apply = () => {
-      const selected = buttons
-        .filter((b) => b.getAttribute("aria-pressed") === "true")
-        .map((b) => b.getAttribute("data-filter") || "")
-        .filter(Boolean);
-
-      cards.forEach((card) => {
-        const cardTags = (card.getAttribute("data-tags") || "")
-          .split(",")
+      const apply = () => {
+        const selected = buttons
+          .filter((b) => b.getAttribute("aria-pressed") === "true")
+          .map((b) => b.getAttribute("data-filter") || "")
           .filter(Boolean);
-        card.hidden = selected.length > 0 && !selected.some((t) => cardTags.includes(t));
+
+        cards.forEach((card) => {
+          const cardTags = (card.getAttribute("data-tags") || "")
+            .split(",")
+            .filter(Boolean);
+          card.hidden = selected.length > 0 &&
+            !selected.some((t) => cardTags.includes(t));
+        });
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const pressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!pressed));
+          apply();
+        });
       });
     };
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const pressed = button.getAttribute("aria-pressed") === "true";
-        button.setAttribute("aria-pressed", String(!pressed));
-        apply();
-      });
-    });
+    document.addEventListener("astro:page-load", initBlogFilters);
   </script>
 </BaseLayout>

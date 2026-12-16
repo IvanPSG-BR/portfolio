@@ -10,17 +10,21 @@ const education = currentEducation
   : "";
 const educationClause = education ? `, ${education}` : "";
 
-const body = `# ${LOGOTYPE} — Suporte & Infraestrutura
+const body = `# ${LOGOTYPE} — Infraestrutura, Desenvolvimento & Automação
 
-> Portfólio pessoal de ${FULL_NAME}${educationClause}. Documenta um servidor pessoal real, cases técnicos, eventos acadêmicos e agrega conteúdo de redes sociais. O site prova capacidade prática em Suporte Técnico e Infraestrutura por meio da narrativa do processo: contexto, decisão, desafio e aprendizado.
+> Portfólio pessoal de ${FULL_NAME}${educationClause}. Documenta projetos reais em três lentes — Suporte, Dev e Automação — com cases técnicos, eventos acadêmicos e agregação de conteúdo de redes sociais. O site prova capacidade prática por meio da narrativa do processo: contexto, decisão, desafio e aprendizado.
 
 Base URL: https://${domain}/
 
 ## Superfícies
 
-- [Home](https://${domain}/): Pitch, serviços em destaque, currículo e contatos
-- [Servidor Pessoal](https://${domain}/server): Cases técnicos de infraestrutura real — contexto, processo e desafios
-- [Blog](https://${domain}/blog): Feed unificado de posts originais e conteúdo agregado de redes sociais
+- [Suporte](https://${domain}/suporte): Home da lente de infraestrutura e suporte técnico
+- [Catálogo de Suporte](https://${domain}/suporte/projects): Inventário de projetos priorizado para Suporte
+- [Dev](https://${domain}/dev): Home da lente de desenvolvimento de software
+- [Catálogo de Dev](https://${domain}/dev/projects): Inventário de projetos priorizado para Dev
+- [Automação](https://${domain}/automacao): Home da lente de pipelines e automações
+- [Catálogo de Automação](https://${domain}/automacao/projects): Inventário de projetos priorizado para Automação
+- [Blog](https://${domain}/blog): Cases técnicos, posts originais e conteúdo agregado de redes sociais
 
 ## Documentação do Projeto
 

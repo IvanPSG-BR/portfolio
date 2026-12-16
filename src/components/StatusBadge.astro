@@ -1,0 +1,31 @@
+---
+import type { ProjectStatus } from "../lib/projects.ts";
+
+interface Props {
+  status: ProjectStatus;
+}
+
+const { status } = Astro.props;
+
+const tone: Record<ProjectStatus, string> = {
+  operacional: "text-accent",
+  experimental: "text-cta-hover",
+  "fora de serviço": "text-ink-muted",
+};
+
+const dot: Record<ProjectStatus, string> = {
+  operacional: "bg-accent",
+  experimental: "bg-cta",
+  "fora de serviço": "bg-ink-muted",
+};
+---
+
+<span
+  class:list={[
+    "inline-flex items-center gap-2 font-mono text-label uppercase",
+    tone[status],
+  ]}
+>
+  <span class:list={["h-2 w-2 rounded-full", dot[status]]}></span>
+  {status}
+</span>
