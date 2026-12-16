@@ -1,6 +1,7 @@
 import type { RemotePostRef } from "./adapters/types.ts";
+import { CONTENT_DELIVERY_INDEX_PATH } from "../lib/paths.ts";
 
-export const DEFAULT_INDEX_PATH = "src/content/blog/.content-delivery.json";
+export const DEFAULT_INDEX_PATH = CONTENT_DELIVERY_INDEX_PATH;
 
 export interface ContentDeliveryIndex {
   posts: Record<string, Record<string, RemotePostRef>>;

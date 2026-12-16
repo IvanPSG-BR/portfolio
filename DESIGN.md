@@ -2,7 +2,7 @@
 
 ---
 name: ivanpsg.me
-description: Portfólio de infraestrutura e suporte técnico — a narrativa do processo como prova.
+description: Portfólio de infraestrutura, desenvolvimento e automação — a narrativa do processo como prova.
 colors:
   bg-base: "#0c0a09"
   bg-surface: "#1c1917"
@@ -109,6 +109,16 @@ components:
     rounded: "{rounded.full}"
     padding: "4px 12px"
     typography: "label"
+  lens-switch:
+    backgroundColor: "{colors.bg-surface}"
+    textColor: "{colors.text-secondary}"
+    rounded: "{rounded.md}"
+    padding: "4px"
+    typography: "label"
+  lens-switch-active:
+    backgroundColor: "{colors.bg-elevated}"
+    textColor: "{colors.accent}"
+    rounded: "{rounded.sm}"
 ---
 
 # Design System: ivanpsg.me
@@ -117,23 +127,23 @@ components:
 
 **Creative North Star: "The Operator's Logbook"**
 
-Este é o caderno de bordo de quem opera infraestrutura de verdade. Não é um
-portfólio que _exibe_ artefatos — é um registro de _processo_: o problema que
-apareceu, a decisão tomada, o que quebrou no meio do caminho, o que se aprendeu.
-A estética serve a essa tese: superfícies escuras como um terminal de madrugada,
-tipografia limpa como um `README` bem escrito, cor de destaque reservada para o
-que está _vivo e funcionando_.
+Este é o caderno de bordo de quem opera infraestrutura, constrói software e
+automatiza processos de verdade. Não é um portfólio que _exibe_ artefatos — é um
+registro de _processo_: o problema que apareceu, a decisão tomada, o que quebrou
+no meio do caminho, o que se aprendeu. A estética serve a essa tese: superfícies
+escuras como um terminal de madrugada, tipografia limpa como um `README` bem
+escrito, cor de destaque reservada para o que está _vivo e funcionando_.
 
 O sistema é deliberadamente austero. Nada de gradiente neon, glassmorphism ou
 ilustração genérica de servidor. A decoração seria promessa vazia; o conteúdo é
 a prova. A hierarquia visual é carregada pela tipografia e pelo ritmo vertical,
-não por enfeite. O visitante — um recrutador de TI em triagem — deve sentir que
-está lendo a documentação de alguém que sabe o que faz, não a landing page de
-uma startup.
+não por enfeite. O visitante — um recrutador ou gestor de TI em triagem, já na
+compreensão de uma lente — deve sentir que está lendo a documentação de alguém
+que sabe o que faz, não a landing page de uma startup.
 
 O meio é a mensagem: o site foi construído, documentado e automatizado pelo
-próprio candidato, com as mesmas ferramentas que ele administra no servidor pessoal. A
-sobriedade visual é a tradução honesta disso.
+próprio candidato, com as mesmas ferramentas que ele administra no servidor
+pessoal. A sobriedade visual é a tradução honesta disso.
 
 **Key Characteristics:**
 
@@ -141,8 +151,18 @@ sobriedade visual é a tradução honesta disso.
 - Tipografia como interface principal; texto carrega a hierarquia.
 - Teal e ciano como vocabulário de terminal funcional; âmbar reservado para
   ação.
+- Identidade generalista única; lentes priorizam evidência sem esconder o resto.
 - Blocos de código/terminal como cidadãos de primeira classe.
 - Mobile-first, leitura longa confortável em ambas as larguras.
+
+## Lentes
+
+A identidade é única e generalista: eyebrow, hero e pitch não mudam entre
+Suporte, Dev e Automação. A lente ativa muda apenas o painel da home e os cards
+Explore; no catálogo aninhado, ela ordena o inventário com o tipo correspondente
+primeiro, sem esconder os demais projetos. A troca de lente é navegação real
+entre rotas, com URL sincronizada e View Transitions; o estado nunca vive em
+memória ou armazenamento local.
 
 ## Colors
 
@@ -159,8 +179,8 @@ sistema saudável, e a ação é âmbar.
 ### Tertiary
 
 - **Action Amber** (#fbbf24): Cor de CTA e foco de ação. Aparece só onde o
-  visitante deve clicar (currículo, contato, "ler case"). Em infra, é o
-  _warning_ que pede atenção — não o erro.
+  visitante deve clicar (currículo e contato). Em infra, é o _warning_ que pede
+  atenção — não o erro.
 - **Action Amber Deep** (#f59e0b): Hover do CTA.
 
 ### Neutral
@@ -201,12 +221,12 @@ localmente, o que reduz dependência externa e mantém a tipografia consistente.
 
 ### Hierarchy
 
-- **Display** (700, 52px, 1.05): Hero da Home. Uma frase, no máximo duas linhas.
-  O pitch.
+- **Display** (700, 52px, 1.05): Hero da home de lente. Uma frase, no máximo
+  duas linhas. O pitch generalista é o mesmo em todas as lentes.
 - **Headline** (700, 49px, 1.1): Título de página e de seção principal.
 - **Title** (600, 39px, 1.2): Título de case study, post de blog, card de
   destaque.
-- **Subtitle** (600, 31px, 1.3): Subtítulos internos, nome de serviço no card.
+- **Subtitle** (600, 31px, 1.3): Subtítulos internos, nome de projeto no card.
 - **Body Large** (400, 20px, 1.6): Parágrafo de abertura, lead de case study.
 - **Body** (400, 16px, 1.65): Corpo de texto padrão. Largura máxima de 65–75ch
   para leitura longa.
@@ -225,7 +245,8 @@ cor, ícone ou caixa para criar destaque que a tipografia já resolve.
 
 Modelo de coluna única centrada, com largura máxima de leitura confortável. O
 container principal limita-se a ~72ch para prosa e expande para ~1200px em
-grades de cards (Servidor Pessoal, Blog).
+grades de cards (Catálogo de projetos, Blog). A home de lente mantém o hero e o
+painel em duas colunas no desktop e empilha no mobile.
 
 - **Container:** `max-width: 72ch` para leitura; `max-width: 1200px` para
   grades.
@@ -256,6 +277,14 @@ resposta a estado (hover de card), nunca em repouso.
 **The Flat-By-Default Rule.** Superfícies são planas em repouso. Profundidade é
 tonal, não sombreada. Se precisar de sombra para separar, a camada tonal está
 errada.
+
+## Motion
+
+Movimento é funcional e curto. A troca de lente e de catálogo usa View
+Transitions (`ClientRouter`) para manter a sensação de continuidade sem recarregar
+a página; a URL continua sendo a fonte do estado. Hover de card e foco são
+respostas discretas. `prefers-reduced-motion` desativa animações de transição e
+scroll suave; nenhum conteúdo depende de movimento para ser lido ou acessado.
 
 ## Shapes
 
@@ -293,25 +322,55 @@ opcional.
 - **Border:** 1px `{colors.border}`.
 - **Internal Padding:** 32px.
 - **Composição:** título (Subtitle), metadados (Label mono), descrição curta
-  (Body), CTA/link. Gap interno de 20px entre título e descrição.
+  (Body), stack em chips, ações no rodapé. Gap interno de 20px entre título e
+  descrição.
+
+### Project Card
+
+- **Uso:** Catálogo de projetos de cada lente. É inventário, não corpo de case.
+- **Metadados:** status (Status List) e tipo único (Serviço, Software, Pipeline)
+  em pills mono; badge `exemplo` só quando o conteúdo ainda é placeholder.
+- **Ações:** `Ler case →` somente com case publicado; `Acessar ↗` somente com
+  acesso público; `Repositório ↗` quando houver URL de repositório. Projeto
+  privado mostra `status · acesso restrito` em texto; projeto sem acesso não
+  mostra ação de acesso. Nunca renderizar botão morto.
+- **Estilo:** link de ação em teal (The Uptime Rule); âmbar fica reservado ao CTA
+  principal do hero.
 
 ### Status List (signature)
 
 - **Style:** Painel de superfície (`{colors.bg-surface}`) com borda
-  `{colors.border}`, raio 8px, padding 24px. Cada linha tem nome do serviço em
+  `{colors.border}`, raio 8px, padding 24px. Cada linha tem nome do projeto em
   Body e status em Label mono com um ponto de 8px: `{colors.accent}`
   (operacional), `{colors.cta-hover}` (experimental) ou `{colors.text-muted}`
   (fora de serviço).
-- **Uso:** Hero da Home. Mostra os serviços do servidor pessoal de forma funcional, sem
-  terminal cosmético. Alimentado pela coleção `server`.
+- **Uso:** Painel da home da lente. Mostra os projetos priorizados pela lente,
+  sem terminal cosmético, alimentado pela coleção `projects`. A lente muda o
+  título, o recorte e o CTA do painel, não o estilo.
+
+### Lens Switch
+
+- **Uso:** Troca entre as home de lente (`/suporte`, `/dev`, `/automacao`) ou
+  entre os catálogos (`/[lente]/projetos`). É navegação real com links, não uma
+  ilha de estado; teclado e fallback sem JavaScript funcionam.
+- **Style:** Container em `{colors.bg-surface}` com borda `{colors.border}` e
+  raio 8px; cada lente é uma pill mono com alvo mínimo de 44px. A lente ativa usa
+  `{colors.bg-elevated}` e `{colors.accent}`; as demais ficam em
+  `{colors.text-secondary}` com hover para `{colors.text-primary}`.
+- **Estado:** `aria-current="page"` na lente ativa; a URL sempre reflete a lente.
+  A navegação preserva o layout comum e usa View Transitions.
 
 ### Navigation
 
 - **Style:** Barra superior fixa ou estática, fundo `{colors.bg-base}` com borda
   inferior `{colors.border}`. Itens em Body, mono para o nome do site. Estado
   ativo em `{colors.accent}`.
+- **Links por lente:** `Início` aponta para a home da lente atual, `Projetos`
+  para o catálogo da lente atual e `Blog` para `/blog`. O logotipo volta para a
+  home da lente atual, com fallback para Suporte fora de uma rota de lente.
 - **Mobile:** Menu colapsado em botão hambúrguer; drawer em tela cheia com fundo
-  `{colors.bg-base}`.
+  `{colors.bg-base}`. Os scripts de menu, filtro de tags e links externos rodam
+  em `astro:page-load` para sobreviver à navegação client-side.
 
 ## Do's and Don'ts
 
@@ -323,6 +382,12 @@ opcional.
 - **Do** manter prosa em no máximo 72ch de largura.
 - **Do** respeitar `prefers-reduced-motion` em qualquer animação.
 - **Do** garantir contraste AA (4.5:1) entre texto e fundo.
+- **Do** manter eyebrow e hero idênticos entre lentes; só painel e cards Explore
+  mudam.
+- **Do** priorizar o tipo correspondente à lente no catálogo sem esconder os
+  demais projetos.
+- **Do** manter a troca de lente como navegação real, com URL sincronizada e
+  funcionamento por teclado.
 
 ### Don't:
 
@@ -335,3 +400,6 @@ opcional.
 - **Don't** usar ícones genéricos de servidor stock como substituto de conteúdo
   real.
 - **Don't** criar destaque visual que a tipografia já resolve.
+- **Don't** criar três heroes ou copy de hero por lente — a identidade é uma só.
+- **Don't** renderizar botão de case ou de acesso sem destino válido; projeto
+  privado mostra status e restrição, nunca um link que cai em login.

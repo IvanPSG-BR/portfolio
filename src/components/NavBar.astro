@@ -1,15 +1,20 @@
 ---
-import { LOGOTYPE } from "../data.ts";
+import { USER, WEBSITE } from "../data.ts";
+import { getLensFromPath } from "../lib/lenses.ts";
+
+const lens = getLensFromPath(Astro.url.pathname);
 
 const links = [
-  { href: "/", label: "Início" },
-  { href: "/server", label: "Servidor Pessoal" },
-  { href: "/blog", label: "Blog" },
+  { href: lens.homeHref, label: "Início" },
+  { href: lens.projectsHref, label: "Projetos" },
+  { href: WEBSITE.routes.blog, label: "Blog" },
 ];
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isActive = (href: string) =>
-  href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`);
+  href === lens.homeHref
+    ? path === lens.homeHref
+    : path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="sticky top-0 z-10 border-b border-line bg-canvas">
@@ -18,10 +23,10 @@ const isActive = (href: string) =>
     aria-label="Navegação principal"
   >
     <a
-      href="/"
+      href={lens.homeHref}
       class="font-serif text-[1.375rem] font-bold leading-none tracking-tight text-ink transition-colors hover:text-accent"
     >
-      {LOGOTYPE}
+      {USER.logotype}
     </a>
 
     <!-- Desktop -->
@@ -125,7 +130,7 @@ const isActive = (href: string) =>
     </ul>
 
     <a
-      href="/#contatos"
+      href="#contatos"
       class="inline-block w-fit rounded-sm border border-line px-4 py-2 font-mono text-label uppercase tracking-wider text-ink transition-colors hover:border-accent hover:text-accent"
     >
       Contatos
@@ -134,35 +139,45 @@ const isActive = (href: string) =>
 </header>
 
 <script>
-  const toggle = document.getElementById("menu-toggle");
-  const drawer = document.getElementById("mobile-drawer");
-  const iconOpen = document.getElementById("menu-icon-open");
-  const iconClose = document.getElementById("menu-icon-close");
+  const initNav = () => {
+    const toggle = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("mobile-drawer");
+    const iconOpen = document.getElementById("menu-icon-open");
+    const iconClose = document.getElementById("menu-icon-close");
 
-  let open = false;
+    if (
+      !toggle || !drawer || !iconOpen || !iconClose ||
+      toggle.dataset.bound === "true"
+    ) {
+      return;
+    }
 
-  toggle?.addEventListener("click", () => {
-    open = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-    drawer?.classList.toggle("hidden", !open);
-    drawer?.classList.toggle("flex", open);
-    iconOpen?.classList.toggle("hidden", open);
-    iconClose?.classList.toggle("hidden", !open);
-    document.body.style.overflow = open ? "hidden" : "";
-  });
+    toggle.dataset.bound = "true";
 
-  // Close drawer when a link is clicked
-  drawer?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      open = false;
-      toggle?.setAttribute("aria-expanded", "false");
-      toggle?.setAttribute("aria-label", "Abrir menu");
-      drawer?.classList.add("hidden");
-      drawer?.classList.remove("flex");
-      iconOpen?.classList.remove("hidden");
-      iconClose?.classList.add("hidden");
-      document.body.style.overflow = "";
+    let open = false;
+
+    const setOpen = (next: boolean) => {
+      open = next;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      drawer.classList.toggle("hidden", !open);
+      drawer.classList.toggle("flex", open);
+      iconOpen.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    toggle.addEventListener("click", () => setOpen(!open));
+
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
     });
-  });
+
+    setOpen(false);
+  };
+
+  if (document.documentElement.dataset.navBound !== "true") {
+    document.documentElement.dataset.navBound = "true";
+    document.addEventListener("astro:page-load", initNav);
+  }
 </script>

@@ -1,12 +1,12 @@
 ---
-import { CONTACTS, DOMAINS, FULL_NAME } from "../data.ts";
+import { USER, WEBSITE } from "../data.ts";
 
 const year = new Date().getFullYear();
 
 const contacts = [
-  { label: "Email", href: `mailto:${CONTACTS.email}` },
-  { label: "LinkedIn", href: CONTACTS.linkedin },
-  { label: "WhatsApp", href: `https://wa.me/${CONTACTS.whatsapp}` },
+  { label: "Email", href: `mailto:${USER.contacts.email}` },
+  { label: "LinkedIn", href: USER.contacts.linkedin },
+  { label: "WhatsApp", href: `https://wa.me/${USER.contacts.whatsapp}` },
 ];
 ---
 
@@ -30,7 +30,7 @@ const contacts = [
     </ul>
 
     <p class="mt-8 text-body text-ink-muted">
-      © {year} · {FULL_NAME} · {DOMAINS[0]}
+      © {year} · {USER.fullName} · {WEBSITE.domains[0]}
     </p>
   </div>
 </footer>

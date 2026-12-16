@@ -1,0 +1,21 @@
+{
+  "title": "portfólio ivanpsg.me",
+  "summary": "Site estático em Astro; documenta o próprio processo de construção.",
+  "stack": [
+    "Astro",
+    "TypeScript",
+    "Tailwind CSS",
+    "JSON",
+    "Keystatic",
+    "Cloudflare Workers",
+    "Deno"
+  ],
+  "status": "operacional",
+  "type": "software",
+  "access": "public",
+  "url": "https://ivanpsg.me",
+  "repository": "https://github.com/IvanPSG-BR/portfolio-suporte",
+  "publishedAt": "2026-12-16",
+  "pinned": true,
+  "placeholder": false
+}

@@ -1,24 +1,42 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
+import { PROJECT_TYPES } from "./lib/lenses.ts";
+import {
+  PROJECT_ACCESSES,
+  PROJECT_STATUSES,
+  validateProjectRules,
+} from "./lib/projects.ts";
+import { BLOG_DIR } from "./lib/paths.ts";
 
-const server = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/server" }),
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.json", base: "./src/content/projects" }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
     stack: z.array(z.string()).default([]),
-    status: z
-      .enum(["operacional", "experimental", "fora de serviço"])
-      .default("operacional"),
+    status: z.enum(PROJECT_STATUSES).default("operacional"),
+    type: z.enum(PROJECT_TYPES),
+    access: z.enum(PROJECT_ACCESSES),
+    url: z.url().optional(),
+    repository: z.url().optional(),
+    case: reference("blog").optional(),
     publishedAt: z.coerce.date(),
-    order: z.number().default(0),
+    pinned: z.boolean().default(false),
     placeholder: z.boolean().default(false),
+  }).superRefine((data, ctx) => {
+    for (const issue of validateProjectRules(data)) {
+      ctx.addIssue({
+        code: "custom",
+        path: [issue.path],
+        message: issue.message,
+      });
+    }
   }),
 });
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
+  loader: glob({ pattern: "**/*.{md,mdx}", base: `./${BLOG_DIR}` }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
@@ -31,4 +49,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { server, blog };
+export const collections = { projects, blog };

@@ -1,0 +1,39 @@
+---
+import { LENS_IDS, LENSES, type LensId } from "../lib/lenses.ts";
+
+interface Props {
+  current: LensId;
+  surface: "home" | "projects";
+}
+
+const { current, surface } = Astro.props;
+
+const hrefFor = (id: LensId) =>
+  surface === "home" ? LENSES[id].homeHref : LENSES[id].projectsHref;
+
+const label = surface === "home"
+  ? "Trocar lente da home"
+  : "Trocar lente do catálogo";
+---
+
+<nav
+  aria-label={label}
+  class="inline-flex flex-wrap gap-1 rounded-md border border-line bg-surface p-1"
+>
+  {
+    LENS_IDS.map((id) => (
+      <a
+        href={hrefFor(id)}
+        aria-current={id === current ? "page" : undefined}
+        class:list={[
+          "inline-flex min-h-11 items-center rounded-sm px-3 font-mono text-label uppercase transition-colors",
+          id === current
+            ? "bg-elevated text-accent"
+            : "text-ink-secondary hover:text-ink",
+        ]}
+      >
+        {LENSES[id].label}
+      </a>
+    ))
+  }
+</nav>

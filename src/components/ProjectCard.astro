@@ -1,0 +1,108 @@
+---
+import { PROJECT_TYPE_LABEL } from "../lib/lenses.ts";
+import {
+  type BlogEntryLike,
+  getAccessHref,
+  getAccessNote,
+  getCaseHref,
+  getProjectTitle,
+  type ProjectEntryLike,
+} from "../lib/projects.ts";
+import StatusBadge from "./StatusBadge.astro";
+
+interface Props {
+  project: ProjectEntryLike;
+  posts: BlogEntryLike[];
+}
+
+const { project, posts } = Astro.props;
+
+const caseHref = getCaseHref(project, posts);
+const accessHref = getAccessHref(project);
+const accessNote = getAccessNote(project);
+const repositoryHref = project.data.repository;
+const title = getProjectTitle(project);
+const typeLabel = PROJECT_TYPE_LABEL[project.data.type];
+---
+
+<article
+  class="flex flex-col rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <StatusBadge status={project.data.status} />
+    <div class="flex flex-wrap items-center gap-2">
+      <span
+        class="rounded-full bg-elevated px-3 py-1 font-mono text-label uppercase text-ink-secondary"
+      >
+        {typeLabel}
+      </span>
+      {
+        project.data.placeholder && (
+          <span class="rounded-full bg-elevated px-2 py-0.5 font-mono text-label text-ink-muted">
+            exemplo
+          </span>
+        )
+      }
+    </div>
+  </div>
+
+  <h2 class="mt-5 text-subtitle text-ink">{title}</h2>
+  <p class="mt-5 flex-1 text-body text-ink-secondary">
+    {project.data.summary}
+  </p>
+
+  {
+    project.data.stack.length > 0 && (
+      <ul class="mt-6 flex flex-wrap gap-2">
+        {project.data.stack.map((tech) => (
+          <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
+            {tech}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    (caseHref || accessHref || repositoryHref || accessNote) && (
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        {caseHref && (
+          <a
+            href={caseHref}
+            aria-label={`Ler case: ${title}`}
+            class="font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
+          >
+            Ler case →
+          </a>
+        )}
+        {accessHref && (
+          <a
+            href={accessHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Acessar ${title}`}
+            class="font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
+          >
+            Acessar ↗
+          </a>
+        )}
+        {repositoryHref && (
+          <a
+            href={repositoryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Repositório: ${title}`}
+            class="font-mono text-label uppercase text-accent transition-colors hover:text-accent-strong"
+          >
+            Repositório ↗
+          </a>
+        )}
+        {accessNote && (
+          <span class="font-mono text-label uppercase text-ink-muted">
+            {accessNote}
+          </span>
+        )}
+      </div>
+    )
+  }
+</article>

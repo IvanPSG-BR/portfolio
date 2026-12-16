@@ -3,7 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavBar from "../../components/NavBar.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
-import { LOGOTYPE } from "../../data.ts";
+import { USER, WEBSITE } from "../../data.ts";
+import { DEFAULT_LENS } from "../../lib/lenses.ts";
+import { formatDate, SOURCE_LABEL } from "../../lib/blog.ts";
+import { resolveLensRoute } from "../../lib/routes.ts";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) =>
@@ -13,19 +16,6 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 
 const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
 
-const sourceLabel: Record<string, string> = {
-  original: "Original",
-  linkedin: "LinkedIn",
-  instagram: "Instagram",
-};
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-
 const filterBtn =
   "rounded-full border border-line bg-elevated px-3 py-1 font-mono text-label uppercase text-accent transition-colors hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-canvas";
 
@@ -33,13 +23,16 @@ const tagPill =
   "rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent";
 
 const breadcrumbs = [
-  { name: "Início", url: "/" },
-  { name: "Blog", url: "/blog" },
+  {
+    ...WEBSITE.breadcrumbs.home,
+    url: resolveLensRoute(WEBSITE.breadcrumbs.home.url, DEFAULT_LENS),
+  },
+  WEBSITE.breadcrumbs.blog,
 ];
 ---
 
 <BaseLayout
-  title={`Blog — ${LOGOTYPE}`}
+  title={`Blog — ${USER.logotype}`}
   description="Feed unificado de posts originais e conteúdo agregado do meu perfil nas redes sociais."
   breadcrumbs={breadcrumbs}
 >
@@ -51,107 +44,128 @@ const breadcrumbs = [
       Posts originais e publicações coletadas do meu perfil em cada rede social.
     </p>
 
-    <div
-      class="mt-10 flex flex-wrap gap-2"
-      role="group"
-      aria-label="Filtrar por tag"
-    >
-      {
-        tags.map((tag) => (
-          <button
-            type="button"
-            data-filter={tag}
-            aria-pressed="false"
-            class={filterBtn}
-          >
-            {tag}
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="mt-16 grid gap-8 md:grid-cols-2">
-      {
-        posts.map((post) => (
-          <a
-            href={`/blog/${post.id}`}
-            data-post
-            data-tags={post.data.tags.join(",")}
-            class:list={[
-              "group block rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated",
-              post.data.pinned && "md:col-span-2 md:p-10",
-            ]}
-          >
-            <div class="flex flex-wrap items-center gap-2 font-mono text-label uppercase">
-              {post.data.pinned && (
-                <span class="inline-flex items-center rounded-full bg-cta px-2 py-0.5 text-canvas" aria-label="Post fixado">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
-                  </svg>
-                </span>
-              )}
-              {post.data.placeholder && (
-                <span class="rounded-full bg-elevated px-2 py-0.5 text-ink-muted">
-                  exemplo
-                </span>
-              )}
-              <time
-                datetime={post.data.publishedAt.toISOString()}
-                class="text-ink-muted"
+    {
+      posts.length > 0
+        ? (
+            <>
+              <div
+                class="mt-10 flex flex-wrap gap-2"
+                role="group"
+                aria-label="Filtrar por tag"
               >
-                {formatDate(post.data.publishedAt)}
-              </time>
-            </div>
+                {tags.map((tag) => (
+                  <button
+                    type="button"
+                    data-filter={tag}
+                    aria-pressed="false"
+                    class={filterBtn}
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
 
-            <h2 class:list={["mt-5 text-subtitle text-ink", post.data.pinned && "md:text-title"]}>{post.data.title}</h2>
-            <p class:list={["mt-5 text-body text-ink-secondary", post.data.pinned && "md:text-body-lg"]}>{post.data.summary}</p>
+              <div class="mt-16 grid gap-8 md:grid-cols-2">
+                {posts.map((post) => (
+                  <a
+                    href={`${WEBSITE.routes.blog}/${post.id}`}
+                    data-post
+                    data-tags={post.data.tags.join(",")}
+                    class:list={[
+                      "group block rounded-md border border-line bg-surface p-8 transition-colors hover:border-accent hover:bg-elevated",
+                      post.data.pinned && "md:col-span-2 md:p-10",
+                    ]}
+                  >
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-label uppercase">
+                      {post.data.pinned && (
+                        <span class="inline-flex items-center rounded-full bg-cta px-2 py-0.5 text-canvas" aria-label="Post fixado">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
+                          </svg>
+                        </span>
+                      )}
+                      {post.data.placeholder && (
+                        <span class="rounded-full bg-elevated px-2 py-0.5 text-ink-muted">
+                          exemplo
+                        </span>
+                      )}
+                      <time
+                        datetime={post.data.publishedAt.toISOString()}
+                        class="text-ink-muted"
+                      >
+                        {formatDate(post.data.publishedAt)}
+                      </time>
+                    </div>
 
-            <ul class="mt-6 flex flex-wrap gap-2">
-              <li class={tagPill}>
-                {sourceLabel[post.data.source]}
-              </li>
-              {post.data.tags.map((tag) => (
-                <li class={tagPill}>
-                  {tag}
-                </li>
-              ))}
-            </ul>
+                    <h2 class:list={["mt-5 text-subtitle text-ink", post.data.pinned && "md:text-title"]}>{post.data.title}</h2>
+                    <p class:list={["mt-5 text-body text-ink-secondary", post.data.pinned && "md:text-body-lg"]}>{post.data.summary}</p>
 
-            <span class="mt-6 inline-block font-mono text-label uppercase text-ink-secondary transition-colors group-hover:text-ink">
-              Ler Publicação →
-            </span>
-          </a>
-        ))
-      }
-    </div>
+                    <ul class="mt-6 flex flex-wrap gap-2">
+                      <li class={tagPill}>
+                        {SOURCE_LABEL[post.data.source]}
+                      </li>
+                      {post.data.tags.map((tag) => (
+                        <li class={tagPill}>
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <span class="mt-6 inline-block font-mono text-label uppercase text-ink-secondary transition-colors group-hover:text-ink">
+                      Ler Publicação →
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </>
+          )
+        : (
+            <p class="mt-16 max-w-[65ch] text-body text-ink-secondary">
+              Nenhum post publicado ainda.
+            </p>
+          )
+    }
   </main>
 
   <Footer />
 
   <script>
-    const buttons = Array.from(document.querySelectorAll("[data-filter]"));
-    const cards = Array.from(document.querySelectorAll("[data-post]"));
+    const initBlogFilters = () => {
+      const buttons = Array.from(document.querySelectorAll("[data-filter]"));
+      const cards = Array.from(document.querySelectorAll("[data-post]"));
 
-    const apply = () => {
-      const selected = buttons
-        .filter((b) => b.getAttribute("aria-pressed") === "true")
-        .map((b) => b.getAttribute("data-filter") || "")
-        .filter(Boolean);
-
-      cards.forEach((card) => {
-        const cardTags = (card.getAttribute("data-tags") || "")
-          .split(",")
+      const apply = () => {
+        const selected = buttons
+          .filter((b) => b.getAttribute("aria-pressed") === "true")
+          .map((b) => b.getAttribute("data-filter") || "")
           .filter(Boolean);
-        card.hidden = selected.length > 0 && !selected.some((t) => cardTags.includes(t));
+
+        cards.forEach((card) => {
+          const cardTags = (card.getAttribute("data-tags") || "")
+            .split(",")
+            .filter(Boolean);
+          card.hidden = selected.length > 0 &&
+            !selected.some((t) => cardTags.includes(t));
+        });
+      };
+
+      buttons.forEach((button) => {
+        if (button.dataset.bound === "true") {
+          return;
+        }
+
+        button.dataset.bound = "true";
+        button.addEventListener("click", () => {
+          const pressed = button.getAttribute("aria-pressed") === "true";
+          button.setAttribute("aria-pressed", String(!pressed));
+          apply();
+        });
       });
     };
 
-    buttons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const pressed = button.getAttribute("aria-pressed") === "true";
-        button.setAttribute("aria-pressed", String(!pressed));
-        apply();
-      });
-    });
+    if (document.documentElement.dataset.blogFiltersBound !== "true") {
+      document.documentElement.dataset.blogFiltersBound = "true";
+      document.addEventListener("astro:page-load", initBlogFilters);
+    }
   </script>
 </BaseLayout>

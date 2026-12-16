@@ -76,8 +76,8 @@ O deploy do blog nunca espera a distribuição, mas a distribuição só começa
 | Camada      | Tecnologia              | Papel                                          |
 | ----------- | ----------------------- | ---------------------------------------------- |
 | Runtime     | Deno                    | Tooling, scripts, `astro check`                |
-| Framework   | Astro (SSG)             | HTML estático gerado a partir de MDX           |
-| Conteúdo    | MDX + Keystatic         | Posts versionados no Git; CMS local-first      |
+| Framework   | Astro (SSG)             | HTML estático gerado a partir de MDX e JSON    |
+| Conteúdo    | MDX, JSON + Keystatic   | Posts e projetos versionados no Git; CMS local-first |
 | Estilo      | Tailwind CSS            | Utility-first, tree-shaken                     |
 | Hospedagem  | Cloudflare Workers      | Assets estáticos; deploy a cada push `main`    |
 | Distribuição| GitHub Actions (Deno)   | Publica posts etiquetados para a rede          |

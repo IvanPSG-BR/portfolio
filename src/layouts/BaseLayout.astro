@@ -1,18 +1,7 @@
 ---
 import "../styles/global.css";
-import {
-  CONTACTS,
-  CURRENT_COMPANY,
-  DOMAINS,
-  EDUCATION,
-  FULL_NAME,
-  LOGOTYPE,
-} from "../data.ts";
-
-interface Breadcrumb {
-  name: string;
-  url: string;
-}
+import { ClientRouter } from "astro:transitions";
+import { type Breadcrumb, USER, WEBSITE } from "../data.ts";
 
 interface Props {
   title: string;
@@ -27,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = "Portfólio de infraestrutura e suporte técnico — a narrativa do processo como prova.",
+  description = "Portfólio de Ivan Pedro Sampaio Gonçalves — infraestrutura, desenvolvimento e automação com narrativa do processo como prova.",
   image = "/og-image.png",
   type = "website",
   publishedAt,
@@ -36,7 +25,7 @@ const {
   breadcrumbs = [],
 } = Astro.props;
 
-const siteUrl = Astro.site?.href ?? `https://${DOMAINS[0]}/`;
+const siteUrl = Astro.site?.href ?? `https://${WEBSITE.domains[0]}/`;
 
 const canonicalURL = Astro.site
   ? new URL(Astro.url.pathname, Astro.site)
@@ -44,33 +33,28 @@ const canonicalURL = Astro.site
 
 const absoluteImage = Astro.site ? new URL(image, Astro.site).href : image;
 
-const whatsapp = `https://wa.me/${CONTACTS.whatsapp}`;
-const sameAs = [CONTACTS.linkedin, whatsapp];
-const currentEducation = EDUCATION.find((item) => item.inProgress) ??
-  EDUCATION[0];
-const educationStatus = currentEducation?.inProgress
-  ? "Graduando"
-  : "Formado";
+const whatsapp = `https://wa.me/${USER.contacts.whatsapp}`;
+const sameAs = [USER.contacts.linkedin, whatsapp];
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: FULL_NAME,
-  alternateName: LOGOTYPE,
+  name: USER.fullName,
+  alternateName: USER.logotype,
   url: siteUrl,
-  jobTitle: currentEducation
-    ? `Estudante de ${currentEducation.degree}`
+  jobTitle: USER.currentEducation
+    ? `Estudante de ${USER.currentEducation.degree}`
     : "Estudante",
-  description: currentEducation
-    ? `${educationStatus} em ${currentEducation.degree} com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.`
-    : "Com foco em Suporte Técnico e Infraestrutura, documentando servidor pessoal e cases técnicos.",
-  email: `mailto:${CONTACTS.email}`,
+  description: USER.currentEducation
+    ? `${USER.educationStatus} em ${USER.currentEducation.degree} com prática em infraestrutura, desenvolvimento e automação, documentando projetos e cases técnicos.`
+    : "Com prática em infraestrutura, desenvolvimento e automação, documentando projetos e cases técnicos.",
+  email: `mailto:${USER.contacts.email}`,
   sameAs,
-  ...(CURRENT_COMPANY
+  ...(USER.currentCompany
     ? {
         worksFor: {
           "@type": "Organization",
-          name: CURRENT_COMPANY,
+          name: USER.currentCompany,
         },
       }
     : {}),
@@ -79,13 +63,13 @@ const personSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: `${LOGOTYPE} — Portfolio`,
+  name: `${USER.logotype} — Portfolio`,
   url: siteUrl,
   description,
-  inLanguage: "pt-BR",
+  inLanguage: WEBSITE.locale,
   publisher: {
     "@type": "Person",
-    name: FULL_NAME,
+    name: USER.fullName,
     url: siteUrl,
   },
 };
@@ -105,11 +89,12 @@ const breadcrumbSchema = breadcrumbs.length
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={WEBSITE.locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+    <ClientRouter />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
@@ -124,8 +109,8 @@ const breadcrumbSchema = breadcrumbs.length
     <meta property="og:image" content={absoluteImage} />
     {canonicalURL && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={`${LOGOTYPE} — Portfolio`} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={`${USER.logotype} — Portfolio`} />
+    <meta property="og:locale" content={WEBSITE.ogLocale} />
     {
       publishedAt && (
         <meta
@@ -175,13 +160,19 @@ const breadcrumbSchema = breadcrumbs.length
     <slot />
 
     <script>
-      // Open external links in new tab
-      document.querySelectorAll("a[href^='http']").forEach((a) => {
-        if (!a.hasAttribute("target")) {
-          a.setAttribute("target", "_blank");
-          a.setAttribute("rel", "noopener noreferrer");
-        }
-      });
+      const initExternalLinks = () => {
+        document.querySelectorAll("a[href^='http']").forEach((a) => {
+          if (!a.hasAttribute("target")) {
+            a.setAttribute("target", "_blank");
+            a.setAttribute("rel", "noopener noreferrer");
+          }
+        });
+      };
+
+      if (document.documentElement.dataset.linksBound !== "true") {
+        document.documentElement.dataset.linksBound = "true";
+        document.addEventListener("astro:page-load", initExternalLinks);
+      }
     </script>
   </body>
 </html>

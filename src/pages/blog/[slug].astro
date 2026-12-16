@@ -3,7 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavBar from "../../components/NavBar.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection, render } from "astro:content";
-import { DOMAINS, FULL_NAME } from "../../data.ts";
+import { USER, WEBSITE } from "../../data.ts";
+import { DEFAULT_LENS } from "../../lib/lenses.ts";
+import { formatDate, SOURCE_LABEL } from "../../lib/blog.ts";
+import { resolveLensRoute } from "../../lib/routes.ts";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -16,20 +19,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const sourceLabel: Record<string, string> = {
-  original: "Original",
-  linkedin: "LinkedIn",
-  instagram: "Instagram",
-};
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  });
-
-const siteUrl = Astro.site?.href ?? `https://${DOMAINS[0]}/`;
+const siteUrl = Astro.site?.href ?? `https://${WEBSITE.domains[0]}/`;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -37,16 +27,16 @@ const articleSchema = {
   headline: post.data.title,
   description: post.data.summary,
   datePublished: post.data.publishedAt.toISOString(),
-  inLanguage: "pt-BR",
+  inLanguage: WEBSITE.locale,
   ...(post.data.tags.length ? { keywords: post.data.tags.join(", ") } : {}),
   author: {
     "@type": "Person",
-    name: FULL_NAME,
+    name: USER.fullName,
     url: siteUrl,
   },
   publisher: {
     "@type": "Person",
-    name: FULL_NAME,
+    name: USER.fullName,
     url: siteUrl,
   },
   mainEntityOfPage: {
@@ -56,9 +46,12 @@ const articleSchema = {
 };
 
 const breadcrumbs = [
-  { name: "Início", url: "/" },
-  { name: "Blog", url: "/blog" },
-  { name: post.data.title, url: `/blog/${post.id}` },
+  {
+    ...WEBSITE.breadcrumbs.home,
+    url: resolveLensRoute(WEBSITE.breadcrumbs.home.url, DEFAULT_LENS),
+  },
+  WEBSITE.breadcrumbs.blog,
+  { name: post.data.title, url: `${WEBSITE.routes.blog}/${post.id}` },
 ];
 ---
 
@@ -81,7 +74,7 @@ const breadcrumbs = [
 
   <main id="main" class="mx-auto max-w-[72ch] px-6 py-24 md:py-32">
     <a
-      href="/blog"
+      href={WEBSITE.routes.blog}
       class="font-mono text-label uppercase text-ink-muted transition-colors hover:text-accent"
     >
       ← Blog
@@ -105,7 +98,11 @@ const breadcrumbs = [
         )
       }
       <time datetime={post.data.publishedAt.toISOString()} class="text-ink-muted">
-        {formatDate(post.data.publishedAt)}
+        {formatDate(post.data.publishedAt, {
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+        })}
       </time>
     </div>
 
@@ -114,7 +111,7 @@ const breadcrumbs = [
 
     <ul class="mt-6 flex flex-wrap gap-2">
       <li class="rounded-full bg-elevated px-3 py-1 font-mono text-label text-accent">
-        {sourceLabel[post.data.source]}
+        {SOURCE_LABEL[post.data.source]}
       </li>
       {
         post.data.tags.map((tag) => (

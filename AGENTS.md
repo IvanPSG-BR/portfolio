@@ -23,4 +23,4 @@ Manage the background server with `[deno run dev:bg:stop`, `[deno run dev:bg:sta
 - [Política e Instruções de Commit](./.agents/COMMIT_POLICY.md)
 - [Contexto e Objetivo do Projeto](./.agents/PRODUCT.md)
 - [Tarefas Imediatas](./.agents/TODO.md)
-- [Plano de Implementação Atual](./.agents/PLAN.md)
+- [Planos de Implementação](./.docs/plan-history/00-index.md)
