@@ -12,13 +12,7 @@ import {
   REGION,
 } from "../data.ts";
 
-const services = (await getCollection("server"))
-  .sort(
-    (a, b) =>
-      a.data.order - b.data.order ||
-      b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
-  )
-  .slice(0, 4);
+const services = (await getCollection("projects")).slice(0, 4);
 
 const surfaces = [
   {

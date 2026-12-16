@@ -5,11 +5,7 @@ import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
 import { LOGOTYPE } from "../../data.ts";
 
-const cases = (await getCollection("server")).sort(
-  (a, b) =>
-    a.data.order - b.data.order ||
-    b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
-);
+const cases = await getCollection("projects");
 
 const breadcrumbs = [
   { name: "Início", url: "/" },

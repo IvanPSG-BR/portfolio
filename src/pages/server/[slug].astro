@@ -6,7 +6,7 @@ import { getCollection, render } from "astro:content";
 import { DOMAINS, FULL_NAME } from "../../data.ts";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("server");
+  const entries = await getCollection("projects");
   return entries.map((entry) => ({
     params: { slug: entry.id },
     props: { entry },
