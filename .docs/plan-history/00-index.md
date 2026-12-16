@@ -5,6 +5,7 @@ Visualização das tarefas simples (usuário/agentes) e planos de implementaçã
 ## Planos de Implementação
 
 - [Distribuição de Posts](./01-post-delivery.md)
+- [Lentes e Catálogo de Projetos](./02-lentes-e-catalogo-de-projetos.md)
 
 ## Tarefas Simples
 

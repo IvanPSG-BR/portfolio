@@ -20,6 +20,8 @@ O diagrama do fluxo completo e a comparação com o modelo anterior estão em ./
 
 Site público 100% estático. Stack: Deno como runtime de tooling e scripts, Astro (SSG) para gerar HTML a partir de MDX, Keystatic como CMS file-based local-first, e Cloudflare Workers com assets estáticos para hospedagem com CDN global e deploy automático a cada push na `main`. O site não conhece o pipeline de distribuição; a única interface entre os dois é o repositório Git.
 
+O site se organiza em três lentes de subárea — Suporte, Dev e Automação — com home própria (`/suporte`, `/dev`, `/automacao`) e catálogo aninhado (`/[lente]/projects`). Eyebrow e hero são fixos e generalistas; a lente ativa troca apenas o painel e os cards Explore, via configuração única, e vive na URL. O switch é navegação real entre rotas, com `ClientRouter` (View Transitions) e scripts inicializados em `astro:page-load`. Não existe catálogo neutro nem página de detalhe de projeto: o catálogo é inventário de cards, e cases vivem no blog. Os redirects versionados em `public/_redirects` fazem `/` e `/projects` apontarem para Suporte e `/server` redirecionar para `/projects`. Decisões em [`./.docs/adr/0002-lentes-e-catalogo-de-projetos.md`](./.docs/adr/0002-lentes-e-catalogo-de-projetos.md).
+
 ### 2.2 Pipeline de distribuição
 
 Workflow no GitHub Actions, disparado depois que o deploy da `main` conclui com sucesso (`workflow_run`) e, manualmente, por `workflow_dispatch` com `slug` opcional. Seis etapas: (1) varrer todos os posts do blog e aplicar o gate de cada um (§3.3); (2) pular os já registrados no índice (§3.4, §6.4); (3) converter o HTML renderizado do post para o formato da rede (§4); (4) publicar via API com retry e backoff (§6); (5) reportar com log estruturado e step summary (notificação por e-mail: pós-MVP); (6) registrar a distribuição (§3.4).
@@ -106,7 +108,7 @@ A conversão (§4) produz um post convertido independente de rede: slug, título
 
 ### 6.1 Estratégia
 
-Retry com backoff progressivo e, depois, falha terminal reportada no step summary (notificação por e-mail: pós-MVP). Uma tentativa inicial mais três retries, com esperas progressivas. Quando a API informa um tempo mínimo de espera, ele é respeitado se for maior que o backoff local. Erro de conteúdo (limite excedido, payload inválido) não faz retry, porque retry não resolve problema de conteúdo. Falha de escopo ou permissão é terminal, com diagnóstico explícito. Token expirado é falha terminal com instrução de renovação; o MVP não tenta refresh programático, que só existe com aprovação no MDP (ADR D5). Falha transitória do servidor é retryável.
+Retry com backoff progressivo e, depois, falha terminal reportada no step summary (notificação por e-mail: pós-MVP). Uma tentativa inicial mais três retries, com esperas progressivas. Quando a API informa um tempo mínimo de espera, ele é respeitado se for maior que o backoff local. Erro de conteúdo (limite excedido, payload inválido) não faz retry, porque retry não resolve problema de conteúdo. Falha de escopo ou permissão é terminal, com diagnóstico explícito. Token expirado é falha terminal com instrução de renovação; o MVP não tenta refresh programático, que só existe com aprovação no MDP (ADR-0001 D5). Falha transitória do servidor é retryável.
 
 ### 6.2 Graceful degradation
 
@@ -126,6 +128,8 @@ O orquestrador lê o índice e pula posts que já têm registro naquela rede. Re
 
 As decisões que moldaram a distribuição — motor no Actions, tags como rotas, post de texto no LinkedIn, deploy concluído como gatilho e token de 60 dias — estão registradas em [`./.docs/adr/0001-distribuicao-de-posts.md`](./.docs/adr/0001-distribuicao-de-posts.md).
 
+As decisões de interface — identidade generalista, lentes em rotas estáticas, catálogo aninhado, ordenação por lente, inventário de projetos e cases no blog — estão registradas em [`./.docs/adr/0002-lentes-e-catalogo-de-projetos.md`](./.docs/adr/0002-lentes-e-catalogo-de-projetos.md).
+
 ## 8. Modelo de Dados
 
 ### 8.1 Frontmatter do post
@@ -136,9 +140,15 @@ Campos que o blog e a distribuição leem: `title` e `summary` (texto), `publish
 
 O índice é um objeto `posts` que mapeia slug para um registro por rede. Cada slug pode ter registro em 0, 1 ou N redes; a ausência da chave significa ainda não distribuído. Cada registro guarda o identificador do post na rede, a URL pública e o timestamp de entrega em ISO-8601.
 
+### 8.3 Coleção `projects`
+
+O catálogo é alimentado pela coleção `projects`, separada da coleção `blog`. Cada projeto tem `title` validado contra o verbo do `type` único (`servico` → `Implantação`, `software` → `Desenvolvimento`, `pipeline` → `Automação`), `summary`, `stack`, `status`, `type`, `access` (`public`, `private` ou `none`), `url` obrigatória apenas para acesso público, `case` opcional com `reference("blog")`, `publishedAt`, `pinned` e `placeholder`.
+
+A ordenação por lente é pura e acontece em build: tipo correspondente à lente primeiro, nada escondido, depois `pinned`, status (`operacional` > `experimental` > `fora de serviço`), título, data e id. O card só renderiza `Ler case` quando o post referenciado existe e está publicado (`draft: false`); case em rascunho ou ausente não gera botão. O acesso privado exibe `status · acesso restrito`; o público só renderiza URL quando o projeto é seguro e isolado. O blog permanece cronológico e não é reordenado por lente.
+
 ## 9. Segurança e Operações
 
-Secrets ficam só nos GitHub Secrets do repositório, nunca no repositório nem no servidor pessoal (ADR D1): o token de acesso ao LinkedIn (vida de 60 dias, renovado manualmente pelo fluxo 3-legged) é o único obrigatório no MVP. Credenciais de refresh só entram se houver refresh via MDP (fase futura), e credenciais SMTP ficam para o pós-MVP, junto da notificação por e-mail.
+Secrets ficam só nos GitHub Secrets do repositório, nunca no repositório nem no servidor pessoal (ADR-0001 D1): o token de acesso ao LinkedIn (vida de 60 dias, renovado manualmente pelo fluxo 3-legged) é o único obrigatório no MVP. Credenciais de refresh só entram se houver refresh via MDP (fase futura), e credenciais SMTP ficam para o pós-MVP, junto da notificação por e-mail.
 
 Escopo OAuth do token: permissão de publicação para membro, mais os escopos básicos de identidade necessários para descobrir o autor do post. Escopos de leitura de posts do membro não são usados: são restritos a usuários aprovados e desnecessários aqui.
 
