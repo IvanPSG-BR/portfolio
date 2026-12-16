@@ -145,9 +145,14 @@ const isActive = (href: string) =>
     const iconOpen = document.getElementById("menu-icon-open");
     const iconClose = document.getElementById("menu-icon-close");
 
-    if (!toggle || !drawer || !iconOpen || !iconClose) {
+    if (
+      !toggle || !drawer || !iconOpen || !iconClose ||
+      toggle.dataset.bound === "true"
+    ) {
       return;
     }
+
+    toggle.dataset.bound = "true";
 
     let open = false;
 

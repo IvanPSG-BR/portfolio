@@ -186,7 +186,10 @@ const breadcrumbSchema = breadcrumbs.length
         });
       };
 
-      document.addEventListener("astro:page-load", initExternalLinks);
+      if (document.documentElement.dataset.linksBound !== "true") {
+        document.documentElement.dataset.linksBound = "true";
+        document.addEventListener("astro:page-load", initExternalLinks);
+      }
     </script>
   </body>
 </html>
