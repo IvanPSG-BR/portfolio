@@ -1,5 +1,7 @@
 # Portfólio IvanPSG
 
+[DESENVOLVIMENTO TEMPORARIAMENTE PAUSADO POR MOTIVOS DE: **Fim de Ano**. RETORNO PLANEJADO: **04/01/2027**]
+
 Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas da Informação na UNINASSAU, voltado a recrutadores e gestores de TI. O site substitui a ausência de experiência profissional formal por prova prática: documentação de um servidor pessoal, cases técnicos, eventos e um blog.
 
 O blog é a **fonte canônica** de conteúdo e **distribui posts para redes sociais** (hoje, LinkedIn) quando o post está publicado e etiquetado para uma rede. Este README cobre visão rápida, comandos e o visual do sistema. A arquitetura técnica completa, escrita para consumo por agentes de IA, está em [ARCHITECTURE.md](./ARCHITECTURE.md).
