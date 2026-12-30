@@ -1,6 +1,10 @@
 import { WEBSITE } from "../data.ts";
 
-export const SOURCE_LABEL: Record<string, string> = {
+export const BLOG_SOURCES = ["original", "linkedin", "instagram"] as const;
+
+export type BlogSource = (typeof BLOG_SOURCES)[number];
+
+export const SOURCE_LABEL: Record<BlogSource, string> = {
   original: "Original",
   linkedin: "LinkedIn",
   instagram: "Instagram",

@@ -1,7 +1,5 @@
 # Portfólio IvanPSG
 
-[DESENVOLVIMENTO TEMPORARIAMENTE PAUSADO POR MOTIVOS DE: **Fim de Ano**. RETORNO PLANEJADO: **04/01/2027**]
-
 Portfólio pessoal de Ivan Pedro Sampaio Gonçalves, graduando em Sistemas da Informação na UNINASSAU, voltado a recrutadores e gestores de TI. O site substitui a ausência de experiência profissional formal por prova prática: documentação de um servidor pessoal, cases técnicos, eventos e um blog.
 
 O blog é a **fonte canônica** de conteúdo e **distribui posts para redes sociais** (hoje, LinkedIn) quando o post está publicado e etiquetado para uma rede. Este README cobre visão rápida, comandos e o visual do sistema. A arquitetura técnica completa, escrita para consumo por agentes de IA, está em [ARCHITECTURE.md](./ARCHITECTURE.md).
@@ -164,7 +162,7 @@ Regras:
 
 O modelo de "agregador" original (redes sociais → blog) foi substituído pelo modelo de distribuição (blog → redes sociais). Comparação:
 
-| Dimensão            | Antes (`INITIAL_CONTEXT.md`)        | Agora                                |
+| Dimensão            | Antes (plano inicial)               | Agora                                |
 | ------------------- | ----------------------------------- | ------------------------------------ |
 | Direção do fluxo    | Redes → blog (agregar)              | Blog → redes (distribuir)            |
 | Fonte canônica      | Incerta (conteúdo nascia fora)      | Blog (única origem)                  |

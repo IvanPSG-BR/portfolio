@@ -172,7 +172,7 @@ Notificação por e-mail de falhas fica para o pós-MVP.
 
 ## Apêndice A — Do agregador (inbound) ao distribuidor (outbound)
 
-O plano original em `.agents/INITIAL_CONTEXT.md` (§2–§5) definia o blog como agregador inbound: um script cron no servidor pessoal monitorava redes sociais (LinkedIn/Instagram via RSS ou scraper), detectava posts novos, salvava como rascunho no repositório e chamava um webhook do Cloudflare para rebuild. O autor aprovava manualmente, e a tag `linkedin` ou `instagram` marcava a origem.
+O plano original do projeto definia o blog como agregador inbound: um script cron no servidor pessoal monitorava redes sociais (LinkedIn/Instagram via RSS ou scraper), detectava posts novos, salvava como rascunho no repositório e chamava um webhook do Cloudflare para rebuild. O autor aprovava manualmente, e a tag `linkedin` ou `instagram` marcava a origem.
 
 O modelo foi abandonado por depender de APIs sociais fechadas e instáveis (scraping frágil, rate limits, mudanças frequentes).
 

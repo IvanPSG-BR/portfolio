@@ -1,17 +1,19 @@
 import { defineConfig } from "astro/config";
 
 import { WEBSITE } from "./src/data.ts";
+import { LENS_IDS } from "./src/lib/lenses.ts";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 import keystatic from "@keystatic/astro";
 import tailwindcss from "@tailwindcss/vite";
 
-// Keystatic local mode adds server routes for the admin UI. Include it only in
-// dev so the production build stays fully static (no adapter required).
 const isBuild = process.env.NODE_ENV === "prod" ||
   process.argv.includes("build");
 
 const baseUrl = `https://${WEBSITE.domains[0]}`;
+const lensPattern = LENS_IDS.join("|");
+const lensHomePattern = new RegExp(`/(${lensPattern})/?$`);
+const lensProjectsPattern = new RegExp(`/(${lensPattern})/projetos/?$`);
 
 export default defineConfig({
   site: baseUrl,
@@ -20,22 +22,18 @@ export default defineConfig({
       serialize(item) {
         const url = item.url;
 
-        // Lens homes.
-        if (/\/(suporte|dev|automacao)\/?$/.test(url)) {
+        if (lensHomePattern.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.8 };
         }
 
-        // Lens catalogs.
-        if (/\/(suporte|dev|automacao)\/projetos\/?$/.test(url)) {
+        if (lensProjectsPattern.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.7 };
         }
 
-        // Blog index.
         if (/\/blog\/?$/.test(url)) {
           return { ...item, changefreq: "weekly", priority: 0.8 };
         }
 
-        // Blog posts and cases.
         if (/\/blog\/.+/.test(url)) {
           return { ...item, changefreq: "monthly", priority: 0.6 };
         }

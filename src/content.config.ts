@@ -7,6 +7,7 @@ import {
   PROJECT_STATUSES,
   validateProjectRules,
 } from "./lib/projects.ts";
+import { BLOG_SOURCES } from "./lib/blog.ts";
 import { BLOG_DIR } from "./lib/paths.ts";
 
 const projects = defineCollection({
@@ -42,7 +43,7 @@ const blog = defineCollection({
     summary: z.string(),
     publishedAt: z.coerce.date(),
     tags: z.array(z.string()).default([]),
-    source: z.enum(["original", "linkedin", "instagram"]).default("original"),
+    source: z.enum(BLOG_SOURCES).default("original"),
     draft: z.boolean(),
     pinned: z.boolean().default(false),
     placeholder: z.boolean().default(false),

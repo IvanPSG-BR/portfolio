@@ -26,9 +26,5 @@ pnpm-debug.log*
 # vscode setting folder
 .vscode/
 
-# misc
-.agents/INITIAL_CONTEXT.md
-graphify-out/cache/
-
 # archify: artefatos de iteração/revisão
 .archify/**/review-*/

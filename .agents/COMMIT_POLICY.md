@@ -1,4 +1,4 @@
-# Política de Commit
+# Política de Commit (MVP)
 
 1. **NUNCA** executar `git push` sem permissão explícita do usuário, apenas
    `git commit -m`
@@ -11,7 +11,7 @@
 
 ## Modelos de Mensagem
 
-### Padrão (MVP)
+### Padrão
 
 Modelo
 
