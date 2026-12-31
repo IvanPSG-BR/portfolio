@@ -132,7 +132,9 @@ As decisões de interface — identidade generalista, lentes em rotas estáticas
 
 ## 8. Modelo de Dados
 
-### 8.1 Frontmatter do post
+### 8.1 Post e frontmatter
+
+Cada post vive em `src/content/blog/<slug>/index.mdx`, com seus assets em `src/content/blog/<slug>/assets/`; o nome da pasta é o slug e o id do conteúdo no Astro, preservando a rota `/blog/<slug>`. Decisão em [`./.docs/adr/0003-organizacao-de-posts-por-pasta.md`](./.docs/adr/0003-organizacao-de-posts-por-pasta.md).
 
 Campos que o blog e a distribuição leem: `title` e `summary` (texto), `publishedAt` (data), `draft` (booleano obrigatório: publicar é ato intencional), `pinned` (fixa o post na timeline, default `false`), `placeholder` (demonstração; nunca distribui, default `false`) e `tags` (temáticas + distribuição, §5). O campo `source` ainda existe no schema atual; a remoção é Fase 3 (§10).
 

@@ -40,7 +40,7 @@ flowchart TD
 
     D --> F[🖥️ Site online com o post]
 
-    E --> G[🔎 Varredura de src/content/blog/*.mdx]
+    E --> G[🔎 Varredura de src/content/blog/*/index.mdx]
     G --> H{✅ Gate de disparo?<br/>draft: false explícito<br/>placeholder: false/ausente<br/>tag de rede}
     H -->|Não| I[⏭️ Ignora post]
     H -->|Sim| J{📒 Já está no índice?}
@@ -124,7 +124,7 @@ sequenceDiagram
     Note over Site: post online
     Site-->>Git: deploy concluído com sucesso
     Git->>+Actions: workflow_run (ou dispatch manual)
-    Actions->>Actions: varredura de src/content/blog/*.mdx
+    Actions->>Actions: varredura de src/content/blog/*/index.mdx
     Actions->>Actions: gate: draft, placeholder e tag
 
     alt Post não elegível ou já distribuído

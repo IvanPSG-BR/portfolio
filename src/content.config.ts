@@ -37,7 +37,11 @@ const projects = defineCollection({
 });
 
 const blog = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: `./${BLOG_DIR}` }),
+  loader: glob({
+    pattern: "*/index.{md,mdx}",
+    base: `./${BLOG_DIR}`,
+    generateId: ({ entry }) => entry.replace(/\/index\.(md|mdx)$/, ""),
+  }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),

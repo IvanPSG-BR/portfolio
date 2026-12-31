@@ -11,11 +11,7 @@ import type { DistributorAdapter } from "./adapters/types.ts";
 import { TerminalError } from "./adapters/types.ts";
 import type { ContentDeliveryTag } from "./routes.ts";
 import { WEBSITE } from "../data.ts";
-import {
-  BLOG_DIR,
-  BLOG_DIST_DIR,
-  DRY_RUN_DIR,
-} from "../lib/paths.ts";
+import { BLOG_DIR, BLOG_DIST_DIR, DRY_RUN_DIR } from "../lib/paths.ts";
 
 type LogLevel = "info" | "warn" | "error";
 
@@ -74,14 +70,21 @@ function parseRetryDelays(raw?: string): number[] | undefined {
   return values;
 }
 
-async function listCandidateSlugs(slugInput?: string): Promise<string[]> {
+export function postSourcePath(slug: string, blogDir = BLOG_DIR): string {
+  return `${blogDir}/${slug}/index.mdx`;
+}
+
+export async function listCandidateSlugs(
+  slugInput?: string,
+  blogDir = BLOG_DIR,
+): Promise<string[]> {
   const slug = slugInput?.trim().replace(/\.mdx$/i, "");
 
   if (slug) {
     if (slug.includes("/") || slug.includes("\\") || slug.includes("..")) {
       throw new TerminalError(`Slug inválido: "${slug}"`);
     }
-    const path = `${BLOG_DIR}/${slug}.mdx`;
+    const path = postSourcePath(slug, blogDir);
     try {
       const stat = await Deno.stat(path);
       if (!stat.isFile) throw new Deno.errors.NotFound(path);
@@ -95,9 +98,13 @@ async function listCandidateSlugs(slugInput?: string): Promise<string[]> {
   }
 
   const slugs: string[] = [];
-  for await (const entry of Deno.readDir(BLOG_DIR)) {
-    if (entry.isFile && entry.name.endsWith(".mdx")) {
-      slugs.push(entry.name.slice(0, -".mdx".length));
+  for await (const entry of Deno.readDir(blogDir)) {
+    if (!entry.isDirectory) continue;
+    try {
+      const stat = await Deno.stat(postSourcePath(entry.name, blogDir));
+      if (stat.isFile) slugs.push(entry.name);
+    } catch (err) {
+      if (!(err instanceof Deno.errors.NotFound)) throw err;
     }
   }
   return slugs.sort();
@@ -110,7 +117,7 @@ async function loadEligiblePosts(
   const eligible: EligiblePost[] = [];
 
   for (const slug of slugs) {
-    const source = await Deno.readTextFile(`${BLOG_DIR}/${slug}.mdx`);
+    const source = await Deno.readTextFile(postSourcePath(slug));
     const { data } = parseFrontmatter(source);
 
     if (!shouldDistribute(data)) {
